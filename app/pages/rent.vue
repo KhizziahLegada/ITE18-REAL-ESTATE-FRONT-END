@@ -3,7 +3,6 @@
 import { properties } from '~/data/properties'
 
 const { submissions } = usePropertySubmissions()
-console.log('RENT PAGE SUBMISSIONS:', submissions.value)
 const { isFavorite, toggleFavorite } = useDemoAccount()
 const { isLoggedIn } = useAuth()
 
