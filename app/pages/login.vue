@@ -1,6 +1,7 @@
 
 <script setup>
 const { login, homeRoute } = useAuth()
+const route = useRoute()
 
 const email = ref('')
 const password = ref('')
@@ -23,8 +24,15 @@ function submitLogin() {
   // Sign in using the temporary frontend authentication
   login(email.value.trim())
 
-  // Redirect according to the assigned role
-  navigateTo(homeRoute.value)
+  // Return to the page that requested sign-in, or the role dashboard.
+  const requestedPath = typeof route.query.redirect === 'string'
+    ? route.query.redirect
+    : ''
+  const safeRedirect = requestedPath.startsWith('/') && !requestedPath.startsWith('//')
+    ? requestedPath
+    : homeRoute.value
+
+  navigateTo(safeRedirect)
 }
 </script>
 
