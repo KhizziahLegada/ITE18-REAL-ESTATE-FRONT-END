@@ -9,6 +9,7 @@ function createStableUserId(email) {
   return Math.abs(hash) + 1
 }
 
+// Legacy LocalStorage keys are retained so existing demo data is not lost.
 // Demo account registry (no passwords are stored)
 function readAccounts() {
   try {
@@ -19,6 +20,14 @@ function readAccounts() {
 }
 
 export function useAuth() {
+  // New Atelier test addresses and legacy addresses resolve to the same demo roles.
+  const demoEmailAliases = {
+    'customer@atelier.test': 'customer@prima.test',
+    'seller@atelier.test': 'seller@prima.test',
+    'agent@atelier.test': 'agent@prima.test',
+    'admin@atelier.test': 'admin@prima.test'
+  }
+
   const user = useState('prima-auth-user', () => null)
   const ready = useState('prima-auth-ready', () => false)
 
@@ -82,11 +91,12 @@ export function useAuth() {
   // Temporary frontend demo login
   function login(email) {
     const normalizedEmail = email.trim().toLowerCase()
-
-    const saved = readAccounts()[normalizedEmail]
+    const demoEmail = demoEmailAliases[normalizedEmail] || normalizedEmail
+    const accounts = readAccounts()
+    const saved = accounts[normalizedEmail] || accounts[demoEmail]
     const reserved = ['admin@prima.test', 'seller@prima.test', 'agent@prima.test']
 
-    if (saved && !reserved.includes(normalizedEmail)) {
+    if (saved && !reserved.includes(normalizedEmail) && !reserved.includes(demoEmail)) {
       saveUser(saved)
       return saved
     }
@@ -95,17 +105,17 @@ export function useAuth() {
     let roleName = 'Customer'
     let userId = createStableUserId(normalizedEmail)
 
-    if (normalizedEmail === 'admin@prima.test') {
+    if (demoEmail === 'admin@prima.test') {
       roleId = 3
       roleName = 'Admin'
       userId = 3
-    } else if (normalizedEmail === 'seller@prima.test') {
+    } else if (demoEmail === 'seller@prima.test') {
       roleId = 2
       roleName = 'Seller'
 
       // Preserve the ID used by existing Seller submissions
       userId = 1797097242512
-    } else if (normalizedEmail === 'agent@prima.test') {
+    } else if (demoEmail === 'agent@prima.test') {
       roleId = 4
       roleName = 'Agent'
       userId = 4
@@ -147,7 +157,7 @@ export function useAuth() {
       phone: '',
       roleId,
       roleName,
-      ...(demoProfiles[normalizedEmail] || {})
+      ...(demoProfiles[demoEmail] || {})
     }
 
     // Demo accounts keep their edited profile, never a stored role.
