@@ -133,7 +133,7 @@ export function useAuth() {
         serviceAreas: 'Butuan City, Agusan del Norte'
       },
       'admin@prima.test': {
-        firstName: 'Prima',
+        firstName: 'Avery',
         lastName: 'Administrator',
         bio: ''
       }
