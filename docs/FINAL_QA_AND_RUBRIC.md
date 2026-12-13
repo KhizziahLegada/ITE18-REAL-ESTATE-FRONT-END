@@ -24,7 +24,7 @@ This is a frontend demonstration/release candidate, not a production-connected r
 Run from the project root using Node.js 22 LTS (or another Nuxt-compatible supported LTS):
 
 ```bash
-npm ci
+npm install
 npm run build
 npm run preview
 ```
@@ -34,6 +34,8 @@ For development:
 ```bash
 npm run dev
 ```
+
+The current committed lockfile does not include all declared development dependencies, so `npm ci` is not reliable until the lockfile is regenerated. After running `npm install`, commit the updated `package-lock.json` so clean installs can use `npm ci` again. The GitHub Actions workflow currently uses `npm install` for this reason.
 
 The local preview is normally available at `http://localhost:3000` unless Nuxt reports a different port.
 
