@@ -48,7 +48,7 @@ function statusMessage(status) {
     'Approved':
       'Your property has been approved and is eligible for publication.',
     'Published':
-      'Your property has been published on Prima Estate and is now available to visitors.',
+      'Your property has been published on Atelier Estate and is now available to visitors.',
     'Rejected':
       'Your submission was not approved. Please check the administrator feedback below.',
     'Needs Revision':
