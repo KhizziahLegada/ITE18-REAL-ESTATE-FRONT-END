@@ -27,6 +27,8 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+After pulling dependency changes, run `npm install` (not `npm ci`) once to synchronize the package lockfile before starting the app.
+
 Create a production build:
 
 ```bash
@@ -68,7 +70,7 @@ Route middleware improves the demonstration experience only. NestJS must enforce
 
 The sign-in form currently checks that a password is entered and is at least eight characters long, but it does **not** verify a password. Special demo emails select the corresponding demo role:
 
-- `customer@example.com` — Customer (or register a new Customer)
+- `customer@prima.test` — Customer
 - `seller@prima.test` — Seller
 - `agent@prima.test` — Agent
 - `admin@prima.test` — Admin
