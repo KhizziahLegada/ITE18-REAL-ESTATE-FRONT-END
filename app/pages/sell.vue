@@ -1194,16 +1194,36 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Readable hero message and balanced guest view */
+/* Integrate the supporting message into the hero instead of boxing it */
 .hero-note {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(245, 158, 11, 0.28) !important;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24) !important;
+  padding: 12px 0 12px 30px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(245, 158, 11, 0.75) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
-.hero-note h2 { color: #0F172A !important; }
-.hero-note > p:not(.eyebrow) { color: #475569 !important; }
-.hero-note > span { color: #334155 !important; }
-.hero-note .gold-text { color: #B45309 !important; }
+.hero-note h2 {
+  color: #FFFFFF !important;
+  font: 500 clamp(30px, 3.2vw, 42px)/1.15 'Playfair Display', serif !important;
+  letter-spacing: -0.5px;
+}
+.hero-note > p:not(.eyebrow) {
+  max-width: 340px;
+  color: #E2E8F0 !important;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.hero-note > span {
+  color: #CBD5E1 !important;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+.hero-note .gold-text { color: #FBBF24 !important; }
+.note-line {
+  width: 42px;
+  margin: 25px 0 17px;
+}
 
 .option-grid.guest-options {
   grid-template-columns: minmax(0, 520px) !important;
@@ -1226,7 +1246,11 @@ onBeforeUnmount(() => {
 .option-grid.guest-options .option-link {
   font-size: 11px !important;
 }
+@media (max-width: 850px) {
+  .hero-note { padding: 8px 0 8px 22px !important; }
+}
 @media (max-width: 600px) {
+  .hero-note { padding: 0 0 0 18px !important; }
   .option-grid.guest-options { grid-template-columns: minmax(0, 1fr) !important; }
   .option-grid.guest-options .option-card { min-height: 230px; padding: 27px !important; }
   .hero-note { padding: 25px !important; }
