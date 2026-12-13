@@ -40,7 +40,7 @@ function handleLogout() {
 <template>
   <header class="navbar">
     <NuxtLink to="/" class="brand" aria-label="Atelier Estate home" @click="closeMenus">
-      <span class="brand-name">PRIMA<span>.</span></span>
+      <span class="brand-name">ATELIER<span>.</span></span>
       <span class="brand-subtitle">ESTATE & PROPERTY</span>
     </NuxtLink>
 
