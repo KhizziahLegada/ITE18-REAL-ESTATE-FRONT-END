@@ -723,7 +723,7 @@ onBeforeUnmount(() => {
 }
 
 .gold-text {
-  color: #b78631;
+  color: #F59E0B;
 }
 
 .hero-note h2 {
@@ -764,7 +764,7 @@ onBeforeUnmount(() => {
 }
 
 .dark-eyebrow {
-  color: #b78631;
+  color: #F59E0B;
 }
 
 .section-heading h2,
@@ -814,7 +814,7 @@ onBeforeUnmount(() => {
 }
 
 .option-number {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 10px;
   letter-spacing: 1.5px;
   font-weight: 700;
@@ -842,7 +842,7 @@ onBeforeUnmount(() => {
 }
 
 .option-link {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 12px;
   font-weight: 700;
   margin-top: auto;
@@ -983,7 +983,7 @@ onBeforeUnmount(() => {
 }
 
 .upload-heading > span {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1008,7 +1008,7 @@ onBeforeUnmount(() => {
 }
 
 .upload-symbol {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 30px;
   line-height: 1;
 }
