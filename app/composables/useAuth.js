@@ -111,6 +111,34 @@ export function useAuth() {
       userId = 4
     }
 
+    const demoProfiles = {
+      'customer@prima.test': {
+        firstName: 'Jordan',
+        lastName: 'Reyes',
+        bio: ''
+      },
+      'seller@prima.test': {
+        firstName: 'Alex',
+        lastName: 'Morgan',
+        businessName: 'Alex Morgan Properties',
+        businessDescription: 'Sample seller business profile for the Prima Estate demonstration.'
+      },
+      'agent@prima.test': {
+        firstName: 'Maria',
+        lastName: 'Santos',
+        bio: 'Sample property professional profile for the Prima Estate demonstration.',
+        specializations: 'Residential property sales and leasing',
+        experience: 'Sample profile — experience not verified',
+        credentials: 'Not provided',
+        serviceAreas: 'Butuan City, Agusan del Norte'
+      },
+      'admin@prima.test': {
+        firstName: 'Prima',
+        lastName: 'Administrator',
+        bio: ''
+      }
+    }
+
     const newUser = {
       id: userId,
       firstName: normalizedEmail.split('@')[0],
@@ -118,10 +146,12 @@ export function useAuth() {
       email: normalizedEmail,
       phone: '',
       roleId,
-      roleName
+      roleName,
+      ...(demoProfiles[normalizedEmail] || {})
     }
 
-    // Demo accounts keep their edited profile, never a stored role
+    // Demo accounts keep their edited profile, never a stored role.
+    // The role and ID are always restored from the selected demo account.
     if (saved) Object.assign(newUser, saved, { id: userId, roleId, roleName })
 
     saveUser(newUser)
