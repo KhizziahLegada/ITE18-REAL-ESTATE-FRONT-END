@@ -5,10 +5,18 @@ definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
 
 const { user } = useAuth()
 const { account } = useDemoAccount()
-const listings = properties.filter(property => property.agent.name === 'Maria Santos')
-const listingIds = listings.map(property => Number(property.id))
+
+// The demo Agent account is seeded as Maria Santos. In live mode, the API
+// should return listings by the authenticated agent's server-side agent ID.
+const agentName = computed(() =>
+  [user.value?.firstName, user.value?.lastName].filter(Boolean).join(' ').trim()
+)
+const listings = computed(() =>
+  properties.filter(property => property.agent.name === agentName.value)
+)
+const listingIds = computed(() => listings.value.map(property => Number(property.id)))
 const inquiries = computed(() =>
-  account.value.inquiries.filter(item => listingIds.includes(Number(item.propertyId)))
+  account.value.inquiries.filter(item => listingIds.value.includes(Number(item.propertyId)))
 )
 const pendingInquiries = computed(() => inquiries.value.filter(item => (item.status || 'Pending') === 'Pending').length)
 </script>
