@@ -1586,4 +1586,28 @@ onBeforeUnmount(() => {
   .hero-stats { gap: 20px 27px; margin-top: 30px; }
   .hero-note { padding-left: 22px !important; }
 }
+
+
+/* Keep seller service choices side-by-side on desktop */
+.option-grid:not(.guest-options) {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.option-grid:not(.guest-options) .option-card {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .option-grid:not(.guest-options) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .option-grid:not(.guest-options) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>
