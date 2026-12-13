@@ -3,13 +3,32 @@
 import { properties } from '~/data/properties'
 
 const { account, toggleFavorite } = useDemoAccount()
+const { submissions } = usePropertySubmissions()
 
 const favoriteProperties = computed(() => {
-  const savedIds = account.value.favorites.map(Number)
-
-  return properties.filter(property =>
-    savedIds.includes(Number(property.id))
+  const savedIds = new Set(account.value.favorites.map(String))
+  const savedStatic = properties.filter(property =>
+    savedIds.has(String(property.id))
   )
+
+  const savedSellerListings = submissions.value
+    .filter(item =>
+      item.status?.trim() === 'Published' &&
+      savedIds.has(`seller-${item.id}`)
+    )
+    .map(item => ({
+      id: `seller-${item.id}`,
+      title: item.title,
+      type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
+      price: Number(item.price),
+      location: item.address,
+      bedrooms: item.bedrooms,
+      bathrooms: item.bathrooms,
+      area: item.area,
+      images: [properties[0]?.images?.[0]]
+    }))
+
+  return [...savedStatic, ...savedSellerListings]
 })
 
 function formatPrice(price, type) {
@@ -19,9 +38,7 @@ function formatPrice(price, type) {
     maximumFractionDigits: 0
   }).format(price)
 
-  return type === 'For Rent'
-    ? `${formatted} / month`
-    : formatted
+  return type === 'For Rent' ? `${formatted} / month` : formatted
 }
 </script>
 
@@ -118,7 +135,7 @@ function formatPrice(price, type) {
   min-height: 75vh;
   margin: auto;
   padding: 75px 6%;
-  background: #f8f7f3;
+  background: #F8FAFC;
 }
 
 .page-heading {
@@ -126,7 +143,7 @@ function formatPrice(price, type) {
 }
 
 .eyebrow {
-  color: #bd8731;
+  color: #D97706;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -134,12 +151,12 @@ function formatPrice(price, type) {
 
 .page-heading h1 {
   margin: 13px 0;
-  color: #142238;
+  color: #0F172A;
   font: 42px 'Playfair Display', serif;
 }
 
 .page-heading > p:last-child {
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -150,13 +167,13 @@ function formatPrice(price, type) {
   margin-bottom: 22px;
   padding-bottom: 14px;
   border-bottom: 1px solid #e5e1d8;
-  color: #142238;
+  color: #0F172A;
   font-size: 12px;
   font-weight: 600;
 }
 
 .results-heading span:last-child {
-  color: #bd8731;
+  color: #D97706;
   font-size: 9px;
   letter-spacing: 2px;
 }
@@ -170,20 +187,20 @@ function formatPrice(price, type) {
 .property-card {
   overflow: hidden;
   background: #fff;
-  border: 1px solid #eeeae2;
+  border: 1px solid #E2E8F0;
   transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .property-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px #14223812;
+  box-shadow: 0 15px 35px #0F172A12;
 }
 
 .property-image {
   position: relative;
   height: 230px;
   overflow: hidden;
-  background: #e9e6df;
+  background: #E2E8F0;
 }
 
 .property-image img {
@@ -202,7 +219,7 @@ function formatPrice(price, type) {
   top: 15px;
   left: 15px;
   padding: 8px 12px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   font-size: 9px;
   letter-spacing: 1px;
@@ -218,14 +235,14 @@ function formatPrice(price, type) {
   border: none;
   border-radius: 50%;
   background: white;
-  color: #bd8731;
+  color: #D97706;
   font-size: 19px;
   cursor: pointer;
   transition: background .2s, color .2s;
 }
 
 .favorite-button:hover {
-  background: #142238;
+  background: #0F172A;
   color: white;
 }
 
@@ -235,14 +252,14 @@ function formatPrice(price, type) {
 
 .price {
   margin-bottom: 10px;
-  color: #bd8731;
+  color: #D97706;
   font-size: 15px;
   font-weight: 700;
 }
 
 .property-content h2 {
   margin-bottom: 8px;
-  color: #142238;
+  color: #0F172A;
   font: 20px 'Playfair Display', serif;
 }
 
@@ -257,8 +274,8 @@ function formatPrice(price, type) {
   gap: 15px;
   margin: 20px 0;
   padding: 14px 0;
-  border-top: 1px solid #eeeae2;
-  border-bottom: 1px solid #eeeae2;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
   color: #697586;
   font-size: 11px;
 }
@@ -268,7 +285,7 @@ function formatPrice(price, type) {
   justify-content: space-between;
   align-items: center;
   padding: 13px 15px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   font-size: 11px;
   letter-spacing: .5px;
@@ -277,7 +294,7 @@ function formatPrice(price, type) {
 }
 
 .view-button:hover {
-  background: #bd8731;
+  background: #D97706;
 }
 
 .view-button span {
@@ -292,21 +309,21 @@ function formatPrice(price, type) {
 
 .empty-icon {
   margin-bottom: 20px;
-  color: #bd8731;
+  color: #D97706;
   font-size: 55px;
   line-height: 1;
 }
 
 .empty-state h2 {
   margin: 13px 0;
-  color: #142238;
+  color: #0F172A;
   font: 30px 'Playfair Display', serif;
 }
 
 .empty-state > p:not(.eyebrow) {
   max-width: 430px;
   margin: 0 auto;
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -321,16 +338,16 @@ function formatPrice(price, type) {
 
 .empty-actions a {
   padding: 13px 20px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   font-size: 11px;
   text-decoration: none;
 }
 
 .empty-actions a:last-child {
-  border: 1px solid #142238;
+  border: 1px solid #0F172A;
   background: white;
-  color: #142238;
+  color: #0F172A;
 }
 
 @media (max-width: 900px) {
