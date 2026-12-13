@@ -121,12 +121,12 @@ export function useAuth() {
         firstName: 'Alex',
         lastName: 'Morgan',
         businessName: 'Alex Morgan Properties',
-        businessDescription: 'Sample seller business profile for the Prima Estate demonstration.'
+        businessDescription: 'Sample seller business profile for the Atelier Estate demonstration.'
       },
       'agent@prima.test': {
         firstName: 'Maria',
         lastName: 'Santos',
-        bio: 'Sample property professional profile for the Prima Estate demonstration.',
+        bio: 'Sample property professional profile for the Atelier Estate demonstration.',
         specializations: 'Residential property sales and leasing',
         experience: 'Sample profile — experience not verified',
         credentials: 'Not provided',
