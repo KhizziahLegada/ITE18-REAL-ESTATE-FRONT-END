@@ -105,7 +105,7 @@ function statusClass(status) {
 
 .eyebrow,
 .inquiry-label {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -113,12 +113,12 @@ function statusClass(status) {
 
 .page-heading h1 {
   margin: 12px 0;
-  color: #142238;
+  color: #0F172A;
   font: 36px 'Playfair Display', serif;
 }
 
 .page-heading > p:last-child {
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -132,7 +132,7 @@ function statusClass(status) {
   padding: 25px;
   background: white;
   border-radius: 8px;
-  box-shadow: 0 5px 25px #14223810;
+  box-shadow: 0 5px 25px #0F172A10;
 }
 
 .history-top,
@@ -145,7 +145,7 @@ function statusClass(status) {
 
 .history-top h2 {
   margin-top: 8px;
-  color: #142238;
+  color: #0F172A;
   font-size: 19px;
 }
 
@@ -185,12 +185,12 @@ function statusClass(status) {
 }
 
 .history-bottom span {
-  color: #7c8795;
+  color: #64748B;
   font-size: 11px;
 }
 
 .history-bottom a {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 12px;
 }
 
@@ -202,18 +202,18 @@ function statusClass(status) {
 }
 
 .empty-state h2 {
-  color: #142238;
+  color: #0F172A;
   font: 25px 'Playfair Display', serif;
 }
 
 .empty-state p {
   margin: 12px 0 20px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
 }
 
 .empty-state a {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 13px;
 }
 
