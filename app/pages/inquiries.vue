@@ -9,6 +9,7 @@ import { properties } from '~/data/properties'
 
 const { user } = useAuth()
 const { account } = useDemoAccount()
+const { submissions } = usePropertySubmissions()
 
 const inquiryHistory = computed(() =>
   account.value.inquiries
@@ -18,7 +19,9 @@ const inquiryHistory = computed(() =>
     .map(inquiry => ({
       ...inquiry,
       property: properties.find(
-        property => property.id === inquiry.propertyId
+        property => String(property.id) === String(inquiry.propertyId)
+      ) || submissions.value.find(
+        item => `seller-${item.id}` === String(inquiry.propertyId) && item.status?.trim() === 'Published'
       )
     }))
 )
