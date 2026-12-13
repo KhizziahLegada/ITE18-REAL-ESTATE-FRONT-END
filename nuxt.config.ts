@@ -2,6 +2,14 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  app: {
+    head: {
+      title: 'Atelier Estate | Property, Considered',
+      meta: [
+        { name: 'description', content: 'Discover thoughtfully selected homes and connect with property professionals at Atelier Estate.' }
+      ]
+    }
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
