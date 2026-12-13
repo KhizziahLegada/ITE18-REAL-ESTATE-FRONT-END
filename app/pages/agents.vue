@@ -3,9 +3,10 @@
 import { properties } from '~/data/properties'
 
 const selected = ref('')
-const listingsFor = name => properties.filter(p => p.agent.name === name)
+const listingsFor = id => properties.filter(p => Number(p.agent.id) === Number(id))
 const agents = [
   {
+    id: 4,
     name: 'Maria Santos',
     role: 'Property Consultant',
     location: 'Butuan City',
@@ -13,6 +14,7 @@ const agents = [
     summary: 'Sample residential property consultant profile for the Prima Estate demonstration.'
   },
   {
+    id: 5,
     name: 'John Reyes',
     role: 'Real Estate Agent',
     location: 'Agusan del Norte',
@@ -20,6 +22,7 @@ const agents = [
     summary: 'Sample real-estate agent profile serving the Agusan del Norte area.'
   },
   {
+    id: 6,
     name: 'Angela Cruz',
     role: 'Property Specialist',
     location: 'Butuan City',
@@ -39,19 +42,19 @@ const agents = [
     </div>
 
     <div class="agents-grid">
-      <article v-for="agent in agents" :key="agent.name" class="agent-card">
+      <article v-for="agent in agents" :key="agent.id" class="agent-card">
         <div class="agent-avatar">{{ agent.initials }}</div>
         <h2>{{ agent.name }}</h2>
         <p>{{ agent.role }}</p>
         <small>{{ agent.location }}</small>
         <p class="agent-summary">{{ agent.summary }}</p>
         <span class="sample-tag">SAMPLE PROFILE</span>
-        <button type="button" :aria-expanded="selected === agent.name"
-          @click="selected = selected === agent.name ? '' : agent.name">
+        <button type="button" :aria-expanded="selected === String(agent.id)"
+          @click="selected = selected === String(agent.id) ? '' : String(agent.id)">
           {{ selected === agent.name ? 'Close profile' : 'View profile' }}
         </button>
         <div v-if="selected === agent.name">
-          <p v-for="p in listingsFor(agent.name)" :key="p.id">
+          <p v-for="p in listingsFor(agent.id)" :key="p.id">
             <NuxtLink :to="`/property/${p.id}`">{{ p.title }}</NuxtLink><br />
             Sample contact: {{ p.agent.email }}, {{ p.agent.phone }}
           </p>
