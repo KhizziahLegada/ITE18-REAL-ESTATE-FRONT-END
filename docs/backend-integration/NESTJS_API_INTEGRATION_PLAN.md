@@ -1,4 +1,4 @@
-# Prima Estate frontend ↔ NestJS API integration plan
+# Atelier Estate frontend ↔ NestJS API integration plan
 
 ## Confirmed project stack
 
@@ -35,7 +35,7 @@ The API base URL must include the route prefix confirmed by the NestJS team (the
 
 These are suggested resource routes only. The NestJS team must confirm or adjust them.
 
-| Prima Estate feature | Suggested operations |
+| Atelier Estate feature | Suggested operations |
 | --- | --- |
 | Authentication | register, login, current user, logout, refresh/session |
 | Profile | get and update current user's profile |
