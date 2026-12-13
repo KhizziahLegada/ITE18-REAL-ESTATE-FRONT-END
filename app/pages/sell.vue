@@ -276,7 +276,7 @@ onBeforeUnmount(() => {
         <p>Choose the service that best matches your property goals.</p>
       </div>
 
-      <div v-if="!activeOption" class="option-grid">
+      <div v-if="!activeOption" class="option-grid" :class="{ 'guest-options': !canListProperty }">
         <button
           type="button"
           class="option-card"
@@ -1193,4 +1193,43 @@ onBeforeUnmount(() => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Readable hero message and balanced guest view */
+.hero-note {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(245, 158, 11, 0.28) !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24) !important;
+}
+.hero-note h2 { color: #0F172A !important; }
+.hero-note > p:not(.eyebrow) { color: #475569 !important; }
+.hero-note > span { color: #334155 !important; }
+.hero-note .gold-text { color: #B45309 !important; }
+
+.option-grid.guest-options {
+  grid-template-columns: minmax(0, 520px) !important;
+  justify-content: center;
+}
+.option-grid.guest-options .option-card {
+  min-height: 265px;
+  padding: 34px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+}
+.option-grid.guest-options .option-title {
+  font-size: 28px !important;
+  margin-bottom: 14px;
+}
+.option-grid.guest-options .option-description {
+  font-size: 14px !important;
+  line-height: 1.8;
+}
+.option-grid.guest-options .option-link {
+  font-size: 11px !important;
+}
+@media (max-width: 600px) {
+  .option-grid.guest-options { grid-template-columns: minmax(0, 1fr) !important; }
+  .option-grid.guest-options .option-card { min-height: 230px; padding: 27px !important; }
+  .hero-note { padding: 25px !important; }
+}
+
 </style>
