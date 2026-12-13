@@ -1,5 +1,7 @@
 
 <script setup>
+definePageMeta({ middleware: ['auth'] })
+
 import { properties } from '~/data/properties'
 
 const route = useRoute()
@@ -62,6 +64,10 @@ const error = ref('')
 
 function submitInquiry() {
   error.value = ''
+
+  if (!user.value) {
+    return navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
+  }
   submitted.value = false
 
   if (!property.value) {
@@ -89,7 +95,7 @@ function submitInquiry() {
     return
   }
 
-  addInquiry({
+  const savedInquiry = addInquiry({
     propertyId: property.value.id,
     propertyTitle: property.value.title,
     customerName: fullName.value.trim(),
@@ -97,6 +103,11 @@ function submitInquiry() {
     customerPhone: phone.value.trim(),
     message: message.value.trim()
   })
+
+  if (!savedInquiry) {
+    error.value = 'Please sign in before submitting an inquiry.'
+    return
+  }
 
   submitted.value = true
 
