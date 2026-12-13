@@ -34,7 +34,7 @@ const property = computed(() => {
   return {
     id: `seller-${submission.id}`,
     title: submission.title,
-    type: 'For Sale',
+    type: submission.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
     price: Number(submission.price),
     location: submission.address,
     bedrooms: submission.bedrooms,
@@ -244,13 +244,13 @@ watch(() => route.params.id, () => {
 }
 
 .back-link {
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
   text-decoration: none;
 }
 
 .back-link:hover {
-  color: #bd8731;
+  color: #D97706;
 }
 
 .details-heading {
@@ -262,7 +262,7 @@ watch(() => route.params.id, () => {
 }
 
 .details-eyebrow {
-  color: #bd8731;
+  color: #D97706;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -270,18 +270,18 @@ watch(() => route.params.id, () => {
 }
 
 .details-heading h1 {
-  color: #142238;
+  color: #0F172A;
   font: 36px 'Playfair Display', serif;
   margin: 10px 0;
 }
 
 .details-location {
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
 .details-heading h2 {
-  color: #bd8731;
+  color: #D97706;
   font-size: 23px;
 }
 
@@ -296,7 +296,7 @@ watch(() => route.params.id, () => {
   height: 480px;
   overflow: hidden;
   border-radius: 8px;
-  background: #e9e6df;
+  background: #E2E8F0;
 }
 
 .main-photo {
@@ -310,7 +310,7 @@ watch(() => route.params.id, () => {
   place-items: center;
   width: 100%;
   height: 100%;
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -323,7 +323,7 @@ watch(() => route.params.id, () => {
   border: none;
   border-radius: 50%;
   background: white;
-  color: #142238;
+  color: #0F172A;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -341,7 +341,7 @@ watch(() => route.params.id, () => {
 }
 
 .heart-button.active {
-  color: #bd8731;
+  color: #D97706;
 }
 
 .photo-counter {
@@ -350,7 +350,7 @@ watch(() => route.params.id, () => {
   left: 18px;
   padding: 9px 12px;
   color: white;
-  background: #142238bb;
+  background: #0F172Abb;
   font-size: 10px;
   letter-spacing: 1px;
 }
@@ -373,7 +373,7 @@ watch(() => route.params.id, () => {
 }
 
 .thumbnail-list button.selected {
-  border-color: #bd8731;
+  border-color: #D97706;
 }
 
 .thumbnail-list img {
@@ -391,7 +391,7 @@ watch(() => route.params.id, () => {
 
 .details-main h2,
 .agent-panel h2 {
-  color: #142238;
+  color: #0F172A;
   font-family: 'Playfair Display', serif;
 }
 
@@ -401,7 +401,7 @@ watch(() => route.params.id, () => {
 }
 
 .description {
-  color: #7c8795;
+  color: #64748B;
   line-height: 1.8;
   margin-top: 15px;
 }
@@ -420,12 +420,12 @@ watch(() => route.params.id, () => {
 }
 
 .specifications strong {
-  color: #142238;
+  color: #0F172A;
   font-size: 20px;
 }
 
 .specifications span {
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
 }
 
@@ -433,7 +433,7 @@ watch(() => route.params.id, () => {
   padding: 25px;
   background: white;
   border-radius: 8px;
-  box-shadow: 0 5px 25px #14223812;
+  box-shadow: 0 5px 25px #0F172A12;
 }
 
 .agent-panel h2 {
@@ -442,7 +442,7 @@ watch(() => route.params.id, () => {
 }
 
 .agent-panel > p:not(.details-eyebrow) {
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -454,7 +454,7 @@ watch(() => route.params.id, () => {
   padding: 14px;
   border: none;
   border-radius: 4px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   text-align: center;
   cursor: pointer;
@@ -478,7 +478,7 @@ watch(() => route.params.id, () => {
 .not-found a {
   display: inline-block;
   margin-top: 20px;
-  color: #bd8731;
+  color: #D97706;
 }
 
 @media (max-width: 700px) {
