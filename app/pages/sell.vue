@@ -396,15 +396,16 @@ onBeforeUnmount(() => {
 
               <div class="form-group">
                 <label for="bedrooms">Bedrooms</label>
-                <select id="bedrooms" v-model="bedrooms" required>
-                  <option value="" disabled>Select</option>
-                  <option>Studio</option>
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                  <option>5+</option>
-                </select>
+                <input
+                  id="bedrooms"
+                  v-model.number="bedrooms"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="1"
+                  placeholder="Enter number of bedrooms"
+                  required
+                />
               </div>
             </div>
 
