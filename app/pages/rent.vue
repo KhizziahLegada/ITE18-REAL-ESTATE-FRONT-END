@@ -73,7 +73,7 @@ function handleFavorite(propertyId) {
         />
         <div class="image-caption">
           <span>YOUR NEXT CHAPTER STARTS HERE</span>
-          <span>PRIMA ESTATE</span>
+          <span>ATELIER ESTATE</span>
         </div>
       </div>
     </section>
@@ -183,7 +183,7 @@ function handleFavorite(propertyId) {
     </section>
 
     <section class="rent-closing">
-      <p class="eyebrow">THE PRIMA ESTATE EXPERIENCE</p>
+      <p class="eyebrow">THE ATELIER ESTATE EXPERIENCE</p>
       <h2>More than a place.<br />A place to call home.</h2>
       <NuxtLink to="/agents">MEET OUR AGENTS ↗</NuxtLink>
     </section>
