@@ -1,10 +1,10 @@
-# Prima Estate — frontend finalization and demonstration guide
+# Atelier Estate — frontend finalization and demonstration guide
 
 Last reviewed: 2026-12-13
 
 ## 1. Project overview
 
-Prima Estate is a real-estate frontend for visitors, customers, sellers, agents, and administrators. The intended experience covers public property discovery, account/profile management, property inquiries, seller listing submissions, agent-facing workspaces, reviews, and administrator moderation.
+Atelier Estate is a real-estate frontend for visitors, customers, sellers, agents, and administrators. The intended experience covers public property discovery, account/profile management, property inquiries, seller listing submissions, agent-facing workspaces, reviews, and administrator moderation.
 
 **Current delivery state:** The Nuxt frontend and its demo workflows are present. The backend group has confirmed NestJS, PostgreSQL on Neon, and deployment on Render, but the backend is not yet complete. The current application must therefore be presented as a frontend prototype with a planned API integration—not as a live real-estate transaction platform.
 
