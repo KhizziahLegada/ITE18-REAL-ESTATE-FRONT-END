@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
         <h1>Your property deserves the right opportunity.</h1>
         <p class="hero-description">
           Whether you want to sell, rent, or understand your property's value,
-          Prima Estate is here to help you take the next step with confidence.
+          Prima Estate is here to help.
         </p>
 
         <div class="hero-stats">
@@ -260,16 +260,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=90"
-          alt="Bright contemporary home with a welcoming living space"
-        />
-        <div class="hero-image-caption">
-          <p>YOUR NEXT CHAPTER STARTS HERE</p>
-          <h2>Every property has a story.</h2>
-          <span>PRIMA ESTATE · PROPERTY SERVICES</span>
-        </div>
+      <div class="hero-note">
+        <p class="eyebrow gold-text">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Every property has a story.</h2>
+        <p>Let us help you find the right direction for yours.</p>
+        <div class="note-line"></div>
+        <span>PRIMA ESTATE · PROPERTY SERVICES</span>
       </div>
     </section>
 
@@ -1485,5 +1481,109 @@ onBeforeUnmount(() => {
   .hero-stats strong { font-size: 17px; }
   .hero-image { height: 285px; }
   .hero-image-caption { padding: 55px 6% 22px; }
+}
+
+
+/* Full-bleed navy hero: preserve the split layout without empty page edges */
+.sell-page {
+  padding: 0;
+  background: #F8FAFC;
+}
+.sell-hero {
+  width: 100%;
+  max-width: none;
+  min-height: 570px;
+  margin: 0;
+  padding: 76px 7%;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .75fr);
+  align-items: center;
+  gap: clamp(45px, 7vw, 110px);
+  background: #0F172A;
+}
+.hero-content {
+  max-width: 650px;
+  color: #FFFFFF;
+}
+.hero-content .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #FBBF24;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+}
+.hero-content .eyebrow::before {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: #F59E0B;
+}
+.hero-content h1 {
+  max-width: 680px;
+  color: #FFFFFF;
+  font-size: clamp(42px, 5.2vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.hero-description {
+  max-width: 520px;
+  color: #CBD5E1;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.hero-stats {
+  gap: clamp(22px, 3vw, 42px);
+  margin-top: 42px;
+}
+.hero-stats strong { color: #FFFFFF; }
+.hero-stats span { color: #CBD5E1; }
+.hero-note {
+  padding: 12px 0 12px 34px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(245, 158, 11, .8) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.hero-note h2 {
+  color: #FFFFFF !important;
+  font: 500 clamp(32px, 3.5vw, 45px)/1.15 'Playfair Display', serif !important;
+  letter-spacing: -.5px;
+}
+.hero-note > p:not(.eyebrow) {
+  max-width: 350px;
+  color: #CBD5E1 !important;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.hero-note > span {
+  color: #CBD5E1 !important;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+.hero-note .gold-text { color: #FBBF24 !important; }
+.note-line {
+  width: 44px;
+  height: 2px;
+  margin: 27px 0 18px;
+  background: #F59E0B;
+}
+@media (max-width: 850px) {
+  .sell-hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 62px 6%;
+    gap: 38px;
+  }
+  .hero-content { max-width: 720px; }
+  .hero-note { max-width: 620px; }
+}
+@media (max-width: 600px) {
+  .sell-hero { padding: 48px 6%; gap: 32px; }
+  .hero-content h1 { font-size: clamp(38px, 10vw, 50px); }
+  .hero-stats { gap: 20px 27px; margin-top: 30px; }
+  .hero-note { padding-left: 22px !important; }
 }
 </style>
