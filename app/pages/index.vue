@@ -28,7 +28,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
 </script>
 
 <template>
-  <main class="prima-home">
+  <main class="atelier-home">
     <section class="home-hero">
       <div class="hero-copy">
         <p class="home-kicker"><span></span> A BETTER WAY TO FIND HOME</p>
@@ -118,7 +118,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
 </template>
 
 <style scoped>
-.prima-home{background:#F8FAFC;color:#0F172A;overflow:hidden}
+.atelier-home{background:#F8FAFC;color:#0F172A;overflow:hidden}
 .home-hero{min-height:610px;padding:76px 7% 86px;display:grid;grid-template-columns:.92fr 1.08fr;gap:6%;align-items:center;position:relative;background:#F8FAFC}
 .hero-copy{max-width:560px;padding:12px 0 24px;position:relative;z-index:2}
 .home-kicker{display:flex;align-items:center;gap:11px;color:#F59E0B;font-size:10px;font-weight:800;letter-spacing:2.2px}
