@@ -261,7 +261,7 @@ function statusClass(status) {
 }
 
 .eyebrow {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -290,7 +290,7 @@ function statusClass(status) {
   text-decoration: none;
   color: var(--navy);
   background: white;
-  border: 1px solid #e9e5dd;
+  border: 1px solid #E2E8F0;
   border-radius: 5px;
   padding: 11px 16px;
   font-size: 12px;
@@ -312,7 +312,7 @@ function statusClass(status) {
 
 .stat-card {
   background: white;
-  border: 1px solid #e9e5dd;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 22px;
 }
@@ -332,7 +332,7 @@ function statusClass(status) {
 
 .inquiries-section {
   background: white;
-  border: 1px solid #e9e5dd;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   margin-top: 30px;
   overflow: hidden;
