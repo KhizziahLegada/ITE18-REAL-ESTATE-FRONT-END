@@ -1,5 +1,5 @@
 /**
- * Prima Estate REST API client.
+ * Atelier Estate REST API client.
  *
  * Keep page components independent from the backend transport.
  * Configure the API origin with NUXT_PUBLIC_API_BASE.
