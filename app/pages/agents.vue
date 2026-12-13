@@ -57,82 +57,14 @@ const agents = [
 </template>
 
 <style scoped>
-.agents-page {
-  padding: 75px 7%;
-  min-height: 75vh;
-}
-
-.agents-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.agents-heading > p {
-  color: #F59E0B;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.agents-heading h1 {
-  font: 42px 'Playfair Display', serif;
-  color: #0F172A;
-  margin: 12px 0;
-}
-
-.agents-heading span {
-  color: #64748B;
-}
-
-.agents-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-}
-
-.agent-card {
-  background: white;
-  padding: 35px 20px;
-  text-align: center;
-  border-radius: 8px;
-  box-shadow: 0 5px 25px #0F172A12;
-}
-
-.agent-avatar {
-  width: 85px;
-  height: 85px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #e9dfce;
-  color: #0F172A;
-  font: 25px 'Playfair Display', serif;
-}
-
-.agent-card h2 {
-  color: #0F172A;
-  font-size: 19px;
-}
-
-.agent-card p {
-  color: #F59E0B;
-  margin: 8px 0;
-}
-
-.agent-card small {
-  color: #64748B;
-}
-
-.agent-card button {
-  display: block;
-  width: 100%;
-  margin-top: 22px;
-  padding: 12px;
-  background: #0F172A;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
+.agents-page{min-height:75vh;padding:65px 7% 85px;background:#F8FAFC;color:#0F172A}
+.agents-heading{text-align:left;max-width:1200px;margin:0 auto 34px;padding:38px;background:#0F172A;color:white}
+.agents-heading>p{color:#F59E0B;letter-spacing:2px;font-size:9px;font-weight:800}.agents-heading h1{font:500 clamp(35px,4.5vw,52px) 'Playfair Display',serif;margin:13px 0}.agents-heading span{font-size:12px;color:#CBD5E1}
+.agents-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:17px}
+.agent-card{background:white;padding:28px 22px;text-align:left;border:1px solid #E2E8F0;transition:.2s}.agent-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #0F172A10}
+.agent-avatar{width:65px;height:65px;display:grid;place-items:center;margin-bottom:18px;border-radius:50%;background:#FEF3C7;color:#92400E;font:500 21px 'Playfair Display',serif}
+.agent-card h2{font:500 21px 'Playfair Display',serif;color:#0F172A}.agent-card>p{color:#B45309;margin:7px 0;font-size:10px;font-weight:800}.agent-card small{color:#64748B;font-size:10px}
+.agent-card button{display:block;width:100%;margin-top:20px;padding:12px;background:#0F172A;color:white;border:0;font-size:10px;font-weight:800;cursor:pointer}.agent-card button:hover{background:#F59E0B;color:#0F172A}
+.agent-card>div:last-child:not(.agent-avatar){margin-top:15px;padding-top:14px;border-top:1px solid #E2E8F0}.agent-card>div:last-child p{font-size:10px;line-height:1.7;color:#64748B;margin:10px 0}.agent-card a{color:#B45309;font-weight:800}
+@media(max-width:600px){.agents-page{padding:40px 5%}.agents-heading{padding:25px}.agents-grid{grid-template-columns:1fr}}
 </style>
