@@ -4,7 +4,7 @@
       <div class="footer-brand-block">
         <NuxtLink to="/" class="footer-logo">PRIMA<span>.</span></NuxtLink>
         <p class="footer-tagline">Thoughtful spaces. Meaningful beginnings.</p>
-        <p class="footer-description">Discover a place to call home with Prima Estate. Explore properties, connect with our team, and take your next step with confidence.</p>
+        <p class="footer-description">Discover a place to call home with Atelier Estate. Explore properties, connect with our team, and take your next step with confidence.</p>
       </div>
 
       <div class="footer-column">
@@ -31,7 +31,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 Prima Estate. All rights reserved.</span>
+      <span>© 2026 Atelier Estate. All rights reserved.</span>
       <span>Designed for better property discoveries.</span>
     </div>
   </footer>
