@@ -1,27 +1,98 @@
 <script setup>
 import { properties } from '~/data/properties'
+
 definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
+
 const { user } = useAuth()
 const { account } = useDemoAccount()
-// Demo assignment: the agent test account represents Maria Santos
-const listings = properties.filter(p => p.agent.name === 'Maria Santos')
+const listings = properties.filter(property => property.agent.name === 'Maria Santos')
+const listingIds = listings.map(property => Number(property.id))
 const inquiries = computed(() =>
-  account.value.inquiries.filter(i => listings.some(p => p.id === Number(i.propertyId))))
+  account.value.inquiries.filter(item => listingIds.includes(Number(item.propertyId)))
+)
+const pendingInquiries = computed(() => inquiries.value.filter(item => (item.status || 'Pending') === 'Pending').length)
 </script>
 
 <template>
-  <section class="agent">
-    <h1>Agent dashboard</h1>
-    <p>Welcome, {{ user?.firstName }}. <NuxtLink to="/profile">Edit your profile</NuxtLink></p>
-    <h2>Assigned listings (sample)</h2>
-    <p v-for="p in listings" :key="p.id"><NuxtLink :to="`/property/${p.id}`">{{ p.title }}</NuxtLink>, {{ p.location }}</p>
-    <h2>Inquiries</h2>
-    <p v-if="!inquiries.length">No inquiries for your listings in this browser.</p>
-    <p v-for="i in inquiries" :key="i.id">{{ i.customerName }} about {{ i.propertyTitle }}: {{ i.message }} ({{ i.status }})</p>
-    <ReviewSection target="agent:Maria Santos" own />
-  </section>
+  <main class="agent-dashboard">
+    <header class="agent-welcome">
+      <div>
+        <p class="agent-kicker">PRIMA ESTATE / PROFESSIONAL PORTAL</p>
+        <h1>Good day, {{ user?.firstName || 'Agent' }}.</h1>
+        <p>Your assigned property activity and customer inquiries at a glance.</p>
+      </div>
+      <NuxtLink to="/profile" class="agent-profile-link">Edit profile <span>↗</span></NuxtLink>
+    </header>
+
+    <section class="agent-stats">
+      <article><span>Assigned listings</span><strong>{{ listings.length }}</strong><small>Sample agent portfolio</small></article>
+      <article><span>Customer inquiries</span><strong>{{ inquiries.length }}</strong><small>Across assigned properties</small></article>
+      <article><span>Awaiting review</span><strong>{{ pendingInquiries }}</strong><small>Pending customer messages</small></article>
+    </section>
+
+    <section class="agent-panel">
+      <div class="agent-section-head"><div><p class="agent-kicker">YOUR PORTFOLIO</p><h2>Assigned listings</h2></div><span>{{ listings.length }} properties</span></div>
+      <div class="agent-listings">
+        <article v-for="property in listings" :key="property.id" class="agent-listing">
+          <img :src="property.images?.[0]" :alt="property.title">
+          <div class="agent-listing-copy"><span>{{ property.type }}</span><h3>{{ property.title }}</h3><p>{{ property.location }}</p><NuxtLink :to="`/property/${property.id}`">Open property <b>↗</b></NuxtLink></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="agent-panel">
+      <div class="agent-section-head"><div><p class="agent-kicker">CUSTOMER RELATIONSHIPS</p><h2>Recent inquiries</h2></div><span>{{ inquiries.length }} records</span></div>
+      <div v-if="inquiries.length" class="agent-inquiry-list">
+        <article v-for="item in inquiries" :key="item.id">
+          <div><strong>{{ item.customerName || 'Customer' }}</strong><span>{{ item.propertyTitle }}</span><p>{{ item.message }}</p></div>
+          <span class="agent-status">{{ item.status || 'Pending' }}</span>
+        </article>
+      </div>
+      <div v-else class="agent-empty"><strong>No inquiries yet</strong><p>Customer messages about your assigned sample listings will appear here.</p></div>
+    </section>
+
+    <section class="agent-panel agent-reviews">
+      <div class="agent-section-head"><div><p class="agent-kicker">CLIENT FEEDBACK</p><h2>Agent reviews</h2></div></div>
+      <ReviewSection target="agent:Maria Santos" own />
+    </section>
+  </main>
 </template>
 
 <style scoped>
-.agent { max-width: 56rem; margin: 0 auto; padding: 7rem 1.25rem 4rem; overflow-wrap: anywhere; }
+.agent-dashboard{min-height:80vh;background:#F8FAFC;padding:64px 7% 85px;color:#0F172A}
+.agent-welcome{display:flex;justify-content:space-between;align-items:end;gap:25px;margin:0 auto 32px;max-width:1200px}
+.agent-kicker{color:#D97706;font-size:9px;font-weight:800;letter-spacing:2px}
+.agent-welcome h1{font:500 clamp(34px,4vw,48px)/1.15 'Playfair Display',serif;margin:13px 0 8px}
+.agent-welcome>div>p:last-child{color:#64748B;font-size:13px}
+.agent-profile-link{background:#F59E0B;color:#0F172A;padding:13px 17px;font-size:11px;font-weight:800;white-space:nowrap}
+.agent-profile-link span{margin-left:12px}
+.agent-stats{max-width:1200px;margin:0 auto 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent-stats article{padding:22px;background:#fff;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:8px}
+.agent-stats article>span{font-size:11px;color:#64748B}
+.agent-stats strong{font:500 34px 'Playfair Display',serif}
+.agent-stats small{font-size:10px;color:#94A3B8}
+.agent-panel{max-width:1200px;margin:0 auto 22px;padding:27px;background:#fff;border:1px solid #E2E8F0}
+.agent-section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.agent-section-head h2{font:500 26px 'Playfair Display',serif;margin-top:7px}
+.agent-section-head>span{color:#64748B;font-size:10px}
+.agent-listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.agent-listing{display:grid;grid-template-columns:130px 1fr;gap:16px;border:1px solid #E2E8F0;padding:12px}
+.agent-listing img{width:130px;height:125px;object-fit:cover}
+.agent-listing-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-width:0}
+.agent-listing-copy>span{font-size:8px;font-weight:800;letter-spacing:1px;color:#D97706}
+.agent-listing-copy h3{font:500 17px 'Playfair Display',serif}
+.agent-listing-copy p{font-size:10px;color:#64748B}
+.agent-listing-copy a{font-size:10px;font-weight:800;color:#0F172A;margin-top:5px}
+.agent-listing-copy a b{color:#D97706;margin-left:5px}
+.agent-inquiry-list{display:flex;flex-direction:column}
+.agent-inquiry-list article{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #E2E8F0}
+.agent-inquiry-list article>div{display:flex;flex-direction:column;gap:6px}
+.agent-inquiry-list strong{font-size:12px}
+.agent-inquiry-list article>div>span{font-size:10px;color:#D97706;font-weight:700}
+.agent-inquiry-list p{font-size:12px;color:#64748B;line-height:1.6}
+.agent-status{align-self:flex-start;padding:6px 9px;background:#FEF3C7;color:#92400E;font-size:9px;font-weight:800}
+.agent-empty{padding:25px;background:#F8FAFC;text-align:center}
+.agent-empty p{font-size:11px;color:#64748B;margin-top:7px}
+.agent-reviews{overflow:hidden}
+@media(max-width:700px){.agent-dashboard{padding:45px 5%}.agent-welcome{align-items:flex-start;flex-direction:column}.agent-stats{grid-template-columns:1fr}.agent-panel{padding:19px}.agent-listings{grid-template-columns:1fr}.agent-listing{grid-template-columns:105px 1fr}.agent-listing img{width:105px;height:110px}.agent-inquiry-list article{flex-direction:column}}
 </style>
