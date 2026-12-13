@@ -102,9 +102,6 @@ function formatDate(date) {
         My Submissions
       </NuxtLink>
 
-      <NuxtLink to="/" class="seller-nav-link">
-        View Website
-      </NuxtLink>
     </nav>
 
     <section class="stats-grid">
@@ -239,9 +236,6 @@ function formatDate(date) {
         <p class="account-role">Registered as a Seller</p>
       </div>
 
-      <button class="logout-button" @click="logout">
-        Log Out
-      </button>
     </section>
   </div>
 </template>
