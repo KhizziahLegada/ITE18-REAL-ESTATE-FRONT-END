@@ -43,7 +43,7 @@ const property = computed(() => {
     description: submission.description,
     images: [properties[0]?.images?.[0]],
     agent: {
-      name: 'Prima Estate Seller',
+      name: 'Atelier Estate Seller',
       role: 'Property Owner',
       email: submission.contactEmail,
       phone: ''
@@ -209,7 +209,7 @@ watch(() => route.params.id, () => {
       <aside class="agent-panel">
         <p class="details-eyebrow">PROPERTY CONTACT</p>
 
-        <h2>{{ property.agent?.name || 'Prima Estate Team' }}</h2>
+        <h2>{{ property.agent?.name || 'Atelier Estate Team' }}</h2>
         <p>{{ property.agent?.role || 'Property Representative' }}</p>
 
         <button
