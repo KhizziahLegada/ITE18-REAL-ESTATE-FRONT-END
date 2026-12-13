@@ -78,6 +78,6 @@ function submit() {
 .profile { max-width: 40rem; margin: 0 auto; padding: 7rem 1.25rem 4rem; }
 label { display: block; margin: 1rem 0; }
 input, textarea { display: block; width: 100%; box-sizing: border-box; padding: .7rem; margin-top: .3rem; font: inherit; border: 1px solid #bbb; }
-button { padding: .7rem 1.4rem; margin-right: .5rem; border: 1px solid #14213d; background: #14213d; color: #fff; cursor: pointer; }
+button { padding: .7rem 1.4rem; margin-right: .5rem; border: 1px solid #0F172A; background: #0F172A; color: #fff; cursor: pointer; }
 button[type=button] { background: transparent; color: inherit; }
 </style>
