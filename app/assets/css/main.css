@@ -281,3 +281,307 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .catalog-card, .rental-card { border-radius: 7px; }
   .auth-card { padding: 30px 22px !important; }
 }
+
+
+/* =========================================================
+   PRIMA ESTATE — COMPLETE CROSS-PAGE VISUAL REFINEMENT
+   Shared polish for catalogues, services, dashboards and forms.
+========================================================= */
+:root {
+  --prima-radius: 14px;
+  --prima-shadow: 0 18px 48px rgba(15, 23, 42, .075);
+  --prima-shadow-hover: 0 24px 55px rgba(15, 23, 42, .13);
+}
+body { background: #F8FAFC; }
+::selection { background: #FDE68A; color: #0F172A; }
+
+/* Shared page rhythm and headings */
+.catalog-page, .rent-page, .sell-page, .agents-page,
+.agent-dashboard, .inquiries-page, .dashboard-page,
+.seller-dashboard, .favorites-page, .submissions-page,
+.profile-page, .property-page {
+  color: #0F172A;
+}
+.catalog-heading {
+  min-height: 285px !important;
+  padding: 65px 8% 82px !important;
+  display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; text-align: left !important;
+  background: linear-gradient(112deg, #0F172A 0%, #17243A 68%, #26364D 100%) !important;
+  position: relative; overflow: hidden;
+}
+.catalog-heading::after {
+  content: ""; position: absolute; width: 380px; height: 380px;
+  right: 7%; top: -205px; border: 1px solid rgba(245,158,11,.28);
+  border-radius: 50%; box-shadow: 0 0 0 35px rgba(245,158,11,.035), 0 0 0 75px rgba(245,158,11,.025);
+}
+.catalog-heading .eyebrow { position: relative; z-index: 1; }
+.catalog-heading h1 {
+  position: relative; z-index: 1; max-width: 760px;
+  font: 600 clamp(38px, 5vw, 62px)/1.08 'Playfair Display', serif !important;
+  letter-spacing: -.8px; color: #fff; margin: 0 0 18px !important;
+}
+.catalog-heading > p:last-child {
+  position: relative; z-index: 1; max-width: 560px;
+  color: #CBD5E1 !important; font-size: 14px; line-height: 1.85;
+}
+.catalog-section { padding: 62px 7% 90px !important; }
+.section-top { margin-bottom: 26px !important; align-items: end; }
+.section-top h2, .rentals-section .section-heading h2 {
+  font: 600 clamp(28px, 3vw, 38px)/1.2 'Playfair Display', serif !important;
+  letter-spacing: -.35px;
+}
+.section-top > span, .listing-count {
+  padding: 9px 12px; border-radius: 99px;
+  background: #FFF7E6; color: #92400E !important;
+  font-size: 9px !important; font-weight: 800; letter-spacing: 1px;
+}
+.catalog-grid { gap: 24px !important; }
+.catalog-card, .rental-card {
+  border-radius: var(--prima-radius) !important;
+  border: 1px solid #E7ECF2 !important;
+  box-shadow: 0 8px 28px rgba(15,23,42,.055) !important;
+  overflow: hidden; background: #fff;
+}
+.catalog-card:hover, .rental-card:hover {
+  transform: translateY(-6px); box-shadow: var(--prima-shadow-hover) !important;
+}
+.catalog-card .property-image { height: 245px !important; }
+.catalog-card .property-image img, .rental-image img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.catalog-card:hover .property-image img, .rental-card:hover .rental-image img { transform: scale(1.045); }
+.sale-label, .property-tag {
+  border-radius: 99px !important; padding: 8px 12px !important;
+  font-size: 9px !important; letter-spacing: .7px;
+}
+.heart-button {
+  width: 40px !important; height: 40px !important; border-radius: 50% !important;
+  background: rgba(255,255,255,.95) !important; box-shadow: 0 4px 15px #0f172a20;
+  display: grid; place-items: center;
+}
+.heart-button svg { width: 18px; height: 18px; }
+.catalog-content { padding: 22px !important; }
+.catalog-content h3, .rental-info h3 {
+  font: 600 21px/1.3 'Playfair Display', serif !important;
+  margin: 8px 0 9px !important;
+}
+.catalog-content .property-location, .rental-location { line-height: 1.6; }
+.property-details, .rental-specs {
+  display: flex; flex-wrap: wrap; gap: 9px 15px;
+  padding: 15px 0; border-top: 1px solid #EEF2F6;
+  border-bottom: 1px solid #EEF2F6;
+}
+.property-details span, .rental-specs span {
+  font-size: 10px !important; color: #64748B !important;
+}
+.property-button, .details-link {
+  min-height: 44px; display: flex !important; justify-content: space-between;
+  align-items: center; padding: 0 16px !important; margin-top: 16px;
+  border-radius: 7px !important; font-size: 10px !important;
+  letter-spacing: .45px; font-weight: 800;
+}
+.property-button span, .details-link span { font-size: 15px; }
+.empty-listings, .empty-rentals {
+  padding: 55px 25px !important; border: 1px dashed #CBD5E1;
+  border-radius: var(--prima-radius); background: #fff; text-align: center;
+}
+.empty-listings h3, .empty-rentals h3 {
+  font: 600 24px 'Playfair Display',serif; color: #0F172A;
+}
+.empty-listings p, .empty-rentals p { color: #64748B; font-size: 13px; }
+
+/* Rental landing section */
+.rent-intro {
+  max-width: 1440px; margin: 0 auto; padding: 76px 7% 70px !important;
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: 7%;
+  align-items: center;
+}
+.intro-content h1 {
+  font: 600 clamp(40px, 5vw, 61px)/1.08 'Playfair Display',serif !important;
+  letter-spacing: -.8px; margin: 0 0 22px !important;
+}
+.intro-content h1 em { color: #D97706; }
+.intro-description { max-width: 430px; font-size: 14px !important; line-height: 1.9 !important; }
+.explore-link {
+  display: inline-flex; gap: 20px; align-items: center; margin-top: 22px;
+  color: #0F172A !important; font-size: 10px !important; font-weight: 900;
+  letter-spacing: 1.1px; border-bottom: 2px solid #F59E0B; padding-bottom: 11px;
+}
+.intro-image { min-height: 410px; border-radius: 18px !important; position: relative; }
+.intro-image img { min-height: 410px; object-fit: cover; }
+.image-caption { border-radius: 0 0 18px 18px; }
+.rentals-section { max-width: 1440px; margin: 0 auto; padding: 40px 7% 90px !important; }
+.rentals-section .section-heading { margin-bottom: 30px !important; }
+.rental-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px !important; }
+.rental-image { height: 255px !important; overflow: hidden; position: relative; }
+.rental-info { padding: 22px !important; }
+.rental-topline { align-items: center; gap: 12px; }
+.rental-type { color: #B45309 !important; font-size: 9px !important; font-weight: 800; letter-spacing: .8px; }
+.rental-price { font-size: 17px !important; font-weight: 800; }
+.rental-price small { font-size: 10px !important; font-weight: 500; }
+.rental-bottom { padding-top: 17px; gap: 12px; }
+.rent-closing {
+  padding: 78px 7% !important; text-align: center;
+  background: radial-gradient(circle at 85% 15%, #26364D 0, #0F172A 48%) !important;
+}
+.rent-closing h2 { font: 600 clamp(32px,4vw,46px)/1.2 'Playfair Display',serif !important; }
+.rent-closing a {
+  display: inline-flex; padding: 14px 19px; border: 1px solid #F59E0B;
+  border-radius: 6px; font-size: 10px !important; font-weight: 800;
+}
+
+/* Sell / valuation experience */
+.sell-hero {
+  padding: 76px 7% !important; min-height: 475px;
+  background: linear-gradient(115deg, rgba(15,23,42,.98), rgba(15,23,42,.86)),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800') center/cover !important;
+  gap: 6%;
+}
+.sell-hero .hero-content h1 {
+  font: 600 clamp(40px,5vw,60px)/1.1 'Playfair Display',serif !important;
+  letter-spacing: -.7px; max-width: 660px;
+}
+.sell-hero .hero-description { max-width: 510px; line-height: 1.9; }
+.hero-stats { gap: 20px !important; }
+.hero-stats > div { border-left: 2px solid #F59E0B; padding-left: 13px; }
+.hero-note {
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 14px !important; background: rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(14px); padding: 28px !important;
+}
+.submission-section { padding: 76px 7% 95px !important; }
+.submission-section > .section-heading { max-width: 800px; margin: 0 auto 32px; }
+.submission-section > .section-heading h2 {
+  font: 600 clamp(30px,3.5vw,42px)/1.2 'Playfair Display',serif !important;
+}
+.option-grid { max-width: 1180px; margin: 0 auto; gap: 18px !important; }
+.option-card {
+  min-height: 230px; border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important; background: #fff !important;
+  padding: 27px !important; text-align: left;
+  box-shadow: 0 8px 25px rgba(15,23,42,.045);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.option-card:hover { transform: translateY(-5px); border-color: #F59E0B !important; box-shadow: var(--prima-shadow); }
+.option-number { color: #B45309 !important; letter-spacing: 1px; font-size: 9px !important; font-weight: 900; }
+.option-title { font: 600 23px 'Playfair Display',serif !important; color: #0F172A !important; }
+.option-description { color: #64748B !important; line-height: 1.75; font-size: 12px !important; }
+.option-link { color: #92400E !important; font-size: 10px !important; font-weight: 900; }
+.form-container {
+  max-width: 800px !important; padding: 34px !important; margin: 0 auto;
+  border: 1px solid #E2E8F0; border-radius: 16px; background: #fff;
+  box-shadow: var(--prima-shadow);
+}
+.form-heading h2 { font: 600 31px/1.2 'Playfair Display',serif !important; }
+.form-container .form-group input, .form-container .form-group select,
+.form-container .form-group textarea {
+  min-height: 46px; border: 1px solid #DCE3EB !important; border-radius: 7px !important;
+  background: #FBFCFE; padding: 12px 14px !important;
+}
+.form-container .form-group textarea { min-height: 120px; }
+.form-container .form-group label { color: #334155; font-size: 11px; font-weight: 800; }
+.upload-box { border: 1.5px dashed #CBD5E1 !important; border-radius: 10px !important; background: #F8FAFC !important; }
+.submit-button { min-height: 48px; border-radius: 7px !important; font-weight: 900 !important; }
+
+/* Agents directory */
+.agents-page { min-height: 80vh; padding: 72px 7% 95px !important; background: #F8FAFC !important; }
+.agents-heading {
+  max-width: 1220px; margin: 0 auto 35px !important; padding: 45px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(115deg,#0F172A,#1E293B) !important;
+  box-shadow: var(--prima-shadow);
+}
+.agents-heading p { color: #F59E0B !important; font-size: 10px !important; letter-spacing: 2px; font-weight: 900; }
+.agents-heading h1 { font: 600 clamp(36px,4vw,48px) 'Playfair Display',serif !important; color: white !important; margin: 12px 0 !important; }
+.agents-heading span { color: #CBD5E1 !important; font-size: 13px !important; }
+.agents-grid { max-width: 1220px; margin: 0 auto; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 20px !important; }
+.agent-card {
+  padding: 27px !important; border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important; background: #fff !important;
+  box-shadow: 0 7px 24px rgba(15,23,42,.045);
+  transition: transform .2s, box-shadow .2s;
+}
+.agent-card:hover { transform: translateY(-4px); box-shadow: var(--prima-shadow); }
+.agent-avatar { width: 64px !important; height: 64px !important; border: 5px solid #FFF3D6; background: #0F172A !important; color: #F59E0B !important; font: 600 22px 'Playfair Display',serif !important; }
+.agent-card h2 { font: 600 22px 'Playfair Display',serif !important; margin: 16px 0 5px !important; }
+.agent-card > p { color: #B45309 !important; font-weight: 800; font-size: 10px !important; }
+.agent-card small { color: #64748B !important; }
+.agent-card button {
+  width: 100%; margin-top: 19px; min-height: 42px; border-radius: 6px !important;
+  background: #0F172A !important; color: white !important; font-size: 10px !important;
+  font-weight: 800; transition: background .2s;
+}
+.agent-card button:hover { background: #F59E0B !important; color: #0F172A !important; }
+
+/* Dashboards, profile and admin workspaces */
+.agent-dashboard, .inquiries-page, .dashboard-page, .seller-dashboard {
+  padding-top: 64px !important; padding-bottom: 90px !important;
+}
+.agent-welcome, .page-heading { margin-bottom: 35px !important; }
+.agent-welcome h1, .page-heading h1 {
+  font: 600 clamp(34px,4vw,48px)/1.15 'Playfair Display',serif !important;
+}
+.agent-stats article, .stat-card {
+  border-radius: 11px !important; padding: 23px !important;
+  border: 1px solid #E5EAF0 !important; box-shadow: 0 6px 20px rgba(15,23,42,.035);
+}
+.agent-stats strong, .stat-card strong { color: #0F172A; }
+.agent-panel, .inquiries-section {
+  border-radius: 13px !important; padding: 27px !important;
+  box-shadow: 0 7px 24px rgba(15,23,42,.04);
+}
+.agent-listing { border-radius: 10px; overflow: hidden; background: #FBFCFE; }
+.agent-listing img { border-radius: 7px; }
+.agent-inquiry-list article { padding: 18px 0 !important; }
+.admin-navigation { gap: 10px !important; }
+.admin-nav-link { border-radius: 6px !important; padding: 12px 16px !important; }
+.admin-nav-link.active { background: #0F172A !important; border-color: #0F172A; }
+.stats-grid { gap: 14px !important; }
+.table-wrapper { border: 1px solid #E8EDF3; border-radius: 9px; }
+table th { padding: 15px !important; }
+table td { padding: 16px 14px !important; }
+.view-button { border-radius: 5px; padding: 9px 13px !important; }
+.review-modal { border-radius: 15px; }
+
+/* Common page controls */
+button, .property-button, .details-link, .submit-button, .auth-button {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+}
+button:active, .property-button:active, .details-link:active { transform: translateY(1px); }
+input, select, textarea { accent-color: #F59E0B; }
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: #F59E0B !important;
+  box-shadow: 0 0 0 3px rgba(245,158,11,.13);
+}
+
+/* Responsive refinements */
+@media (max-width: 900px) {
+  .rent-intro { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .rental-list { grid-template-columns: 1fr 1fr; }
+  .agents-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .sell-hero { gap: 25px; }
+}
+@media (max-width: 650px) {
+  .catalog-heading { min-height: 260px !important; padding: 50px 6% 65px !important; }
+  .catalog-section { padding: 45px 5% 65px !important; }
+  .section-top { align-items: flex-start !important; flex-direction: column; gap: 12px; }
+  .catalog-grid, .rental-list { grid-template-columns: 1fr !important; }
+  .catalog-card .property-image, .rental-image { height: 225px !important; }
+  .rent-intro { grid-template-columns: 1fr; padding: 50px 6% !important; gap: 30px; }
+  .intro-image, .intro-image img { min-height: 270px !important; }
+  .rentals-section { padding: 35px 5% 65px !important; }
+  .rental-bottom { align-items: flex-start; flex-direction: column; }
+  .rent-closing { padding: 58px 6% !important; }
+  .sell-hero { padding: 55px 6% !important; grid-template-columns: 1fr; }
+  .sell-hero .hero-content h1 { font-size: 40px !important; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-note { margin-top: 15px; }
+  .submission-section { padding: 55px 5% 70px !important; }
+  .option-grid { grid-template-columns: 1fr !important; }
+  .form-container { padding: 23px !important; }
+  .agents-page { padding: 48px 5% 65px !important; }
+  .agents-heading { padding: 28px !important; }
+  .agents-grid { grid-template-columns: 1fr !important; }
+  .agent-dashboard, .inquiries-page { padding: 45px 5% 65px !important; }
+  .agent-panel, .inquiries-section { padding: 19px !important; }
+  .agent-stats { grid-template-columns: 1fr !important; }
+}
