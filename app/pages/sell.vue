@@ -1233,82 +1233,108 @@ onBeforeUnmount(() => {
 }
 
 
-/* Stronger service-selection introduction */
+/* Match the clean editorial section style used on the homepage */
 .submission-section {
-  max-width: 1160px;
-  margin: 82px auto 0;
-  padding: 0 0 12px;
+  max-width: none;
+  margin: 0;
+  padding: 100px 7% 90px;
+  background: #F8FAFC;
 }
 .section-heading {
-  position: relative;
-  max-width: 790px;
-  margin: 0 auto 42px;
-  padding: 34px 38px 31px;
-  text-align: center;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  max-width: none;
+  margin: 0 0 35px;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-.section-heading::after {
+.section-heading::after { display: none; }
+.section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  color: #64748B;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+.section-heading .eyebrow::before {
   content: "";
-  display: block;
-  width: 64px;
-  height: 4px;
-  margin: 23px auto 0;
-  border-radius: 99px;
+  display: inline-block;
+  width: 27px;
+  height: 2px;
   background: #F59E0B;
 }
-.section-heading .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 17px;
-  padding: 8px 13px;
-  color: #92400E;
-  background: #FEF3C7;
-  border: 1px solid #FDE68A;
-  border-radius: 99px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
 .section-heading h2 {
-  max-width: 680px;
-  margin: 0 auto 13px;
+  margin: 16px 0 0;
   color: #0F172A;
-  font: 700 clamp(30px, 4vw, 43px)/1.14 'Playfair Display', Georgia, serif;
-  letter-spacing: -0.6px;
+  font: 500 clamp(38px, 4.5vw, 56px)/1.12 'Playfair Display', serif;
+  letter-spacing: -1px;
 }
 .section-heading > p:last-child {
-  max-width: 550px;
-  margin: 0 auto;
+  max-width: 390px;
+  margin: 0;
   color: #64748B;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.85;
 }
-.option-grid {
-  gap: 22px;
-}
+.option-grid { gap: 24px; }
 .option-card {
-  min-height: 270px;
-  padding: 32px;
-  border-radius: 15px;
-  border-color: #E2E8F0;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+  min-height: 255px;
+  padding: 25px 23px;
+  border: 1px solid #E2E8F0;
+  border-radius: 0;
+  background: #FFFFFF;
+  box-shadow: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.option-card:focus-visible {
-  outline: 3px solid rgba(245, 158, 11, 0.55);
-  outline-offset: 3px;
+.option-card:hover {
+  transform: translateY(-5px);
+  border-color: #CBD5E1;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
 }
-@media (max-width: 600px) {
-  .submission-section { margin-top: 54px; }
+.option-number { margin-bottom: 27px; }
+.option-title { font-size: 23px; }
+.option-description { font-size: 13px; line-height: 1.8; }
+.option-link { font-size: 11px; }
+.option-grid.guest-options {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
+  justify-content: start;
+}
+.option-grid.guest-options .option-card {
+  min-height: 235px;
+  padding: 27px;
+}
+@media (max-width: 900px) {
+  .submission-section { padding-left: 5%; padding-right: 5%; }
+  .section-heading { align-items: flex-start; }
+  .section-heading > p:last-child { max-width: 330px; }
+}
+@media (max-width: 650px) {
+  .submission-section { padding: 70px 6%; }
   .section-heading {
-    padding: 27px 20px 25px;
-    margin-bottom: 27px;
-    border-radius: 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
   }
-  .section-heading h2 { font-size: 30px; }
+  .section-heading h2 { font-size: 36px; }
   .section-heading > p:last-child { font-size: 13px; }
+  .option-grid { grid-template-columns: 1fr; }
+  .option-grid.guest-options { max-width: none; }
+  .option-card { min-height: 220px; }
 }
-
 </style>
