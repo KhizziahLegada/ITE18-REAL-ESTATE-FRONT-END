@@ -6,13 +6,10 @@ definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
 const { user } = useAuth()
 const { account } = useDemoAccount()
 
-// The demo Agent account is seeded as Maria Santos. In live mode, the API
-// should return listings by the authenticated agent's server-side agent ID.
-const agentName = computed(() =>
-  [user.value?.firstName, user.value?.lastName].filter(Boolean).join(' ').trim()
-)
+// Demo listings use the same stable agent ID as the sample Agent account.
+// In live mode, retrieve assignments by the authenticated server-side agent ID.
 const listings = computed(() =>
-  properties.filter(property => property.agent.name === agentName.value)
+  properties.filter(property => Number(property.agent?.id) === Number(user.value?.id))
 )
 const listingIds = computed(() => listings.value.map(property => Number(property.id)))
 const inquiries = computed(() =>
