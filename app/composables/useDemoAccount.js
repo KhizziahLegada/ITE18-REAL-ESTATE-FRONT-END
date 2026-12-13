@@ -69,15 +69,17 @@ export function useDemoAccount() {
   )
 
   function isFavorite(propertyId) {
-    return account.value.favorites.includes(Number(propertyId))
+    return account.value.favorites.some(item => String(item) === String(propertyId))
   }
 
   function toggleFavorite(propertyId) {
-    const id = Number(propertyId)
+    const id = String(propertyId)
+    const alreadySaved = isFavorite(id)
 
-    if (isFavorite(id)) {
-      account.value.favorites =
-        account.value.favorites.filter(item => item !== id)
+    if (alreadySaved) {
+      account.value.favorites = account.value.favorites.filter(
+        item => String(item) !== id
+      )
     } else {
       account.value.favorites.push(id)
     }
