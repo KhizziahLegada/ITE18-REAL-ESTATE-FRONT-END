@@ -75,9 +75,17 @@ function submit() {
 </template>
 
 <style scoped>
-.profile { max-width: 40rem; margin: 0 auto; padding: 7rem 1.25rem 4rem; }
-label { display: block; margin: 1rem 0; }
-input, textarea { display: block; width: 100%; box-sizing: border-box; padding: .7rem; margin-top: .3rem; font: inherit; border: 1px solid #bbb; }
-button { padding: .7rem 1.4rem; margin-right: .5rem; border: 1px solid #0F172A; background: #0F172A; color: #fff; cursor: pointer; }
-button[type=button] { background: transparent; color: inherit; }
+.profile{max-width:880px;min-height:75vh;margin:55px auto;padding:38px;background:white;border:1px solid #E2E8F0;box-shadow:0 16px 45px #0F172A0A;color:#0F172A}
+.profile h1{font:500 38px 'Playfair Display',serif;margin-bottom:8px}.profile>p:first-of-type{color:#64748B;font-size:12px;margin-bottom:25px}.profile>p:first-of-type a{color:#B45309;font-weight:800;margin-left:8px}
+.profile form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.profile form>img{grid-column:1/-1;width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #FEF3C7}
+.profile label{display:flex;flex-direction:column;gap:8px;color:#334155;font-size:11px;font-weight:700}
+.profile label:first-of-type{grid-column:1/-1}
+.profile input,.profile textarea{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:inherit;font-size:12px;outline:none}
+.profile input:focus,.profile textarea:focus{border-color:#F59E0B;box-shadow:0 0 0 3px #F59E0B20}
+.profile form>p{grid-column:1/-1;padding:11px 13px;font-size:11px;background:#FEF2F2;color:#991B1B}.profile form>p[role=status]{background:#F0FDF4;color:#166534}
+.profile button{padding:12px 18px;background:#F59E0B;border:1px solid #F59E0B;color:#0F172A;font-size:10px;font-weight:800;cursor:pointer}
+.profile button[type=button]{background:white;border-color:#CBD5E1;color:#334155}
+.profile>p:last-child{margin-top:25px;padding-top:18px;border-top:1px solid #E2E8F0;color:#64748B;font-size:10px;line-height:1.7}
+@media(max-width:600px){.profile{margin:30px 5%;padding:23px}.profile form{grid-template-columns:1fr}.profile form>*{grid-column:1/-1}.profile h1{font-size:32px}}
 </style>
