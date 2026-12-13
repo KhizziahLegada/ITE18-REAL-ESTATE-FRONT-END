@@ -174,7 +174,7 @@ function statusClass(status) {
   min-height: 75vh;
   margin: auto;
   padding: 70px 6%;
-  color: #142238;
+  color: #0F172A;
 }
 
 .welcome-section {
@@ -186,7 +186,7 @@ function statusClass(status) {
 }
 
 .eyebrow {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -198,13 +198,13 @@ function statusClass(status) {
 }
 
 .welcome-description {
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
 .explore-button {
   padding: 14px 20px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   font-size: 12px;
   white-space: nowrap;
@@ -230,7 +230,7 @@ function statusClass(status) {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #142238;
+  background: #0F172A;
   color: #e1b66e;
   font: 21px 'Playfair Display', serif;
 }
@@ -240,7 +240,7 @@ function statusClass(status) {
 }
 
 .account-label {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 9px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -253,7 +253,7 @@ function statusClass(status) {
 
 .account-info p {
   margin-top: 4px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
 }
 
@@ -270,7 +270,7 @@ function statusClass(status) {
   align-items: center;
   gap: 18px;
   margin: 45px 0 18px;
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -296,19 +296,19 @@ function statusClass(status) {
 }
 
 .stat-card:hover {
-  border-color: #bd8731;
+  border-color: #F59E0B;
   transform: translateY(-3px);
 }
 
 .stat-top {
   display: flex;
   justify-content: space-between;
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
 }
 
 .stat-icon {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 22px;
 }
 
@@ -319,7 +319,7 @@ function statusClass(status) {
 }
 
 .stat-card small {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 11px;
 }
 
@@ -342,7 +342,7 @@ function statusClass(status) {
 }
 
 .view-all {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 12px;
 }
 
@@ -407,7 +407,7 @@ function statusClass(status) {
 }
 
 .empty-icon {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 30px;
 }
 
@@ -418,12 +418,12 @@ function statusClass(status) {
 
 .empty-state p {
   margin-bottom: 15px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
 }
 
 .empty-state a {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 12px;
 }
 
@@ -441,12 +441,12 @@ function statusClass(status) {
   justify-content: space-between;
   padding: 14px 0;
   border-bottom: 1px solid #e4ddd1;
-  color: #142238;
+  color: #0F172A;
   font-size: 12px;
 }
 
 .quick-link-list a span:last-child {
-  color: #bd8731;
+  color: #F59E0B;
 }
 
 .dashboard-footer {
@@ -465,7 +465,7 @@ function statusClass(status) {
 }
 
 .dashboard-footer button {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 12px;
 }
 
