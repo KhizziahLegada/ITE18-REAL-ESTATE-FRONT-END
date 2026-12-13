@@ -34,7 +34,7 @@ git --version
 Clone the repository using the URL shared by the project owner:
 
 ```bash
-git clone <REPOSITORY-URL>
+git clone https://github.com/KhizziahLegada/ITE18-REAL-ESTATE-FRONT-END.git
 cd ITE18-REAL-ESTATE-FRONT-END
 npm install
 npm run dev
