@@ -237,11 +237,11 @@ onBeforeUnmount(() => {
   <div class="sell-page">
     <section class="sell-hero">
       <div class="hero-content">
-        <p class="eyebrow">SELL OR RENT WITH PRIMA ESTATE</p>
+        <p class="eyebrow">SELL OR RENT WITH ATELIER ESTATE</p>
         <h1>Your property deserves the right opportunity.</h1>
         <p class="hero-description">
           Whether you want to sell, rent, or understand your property's value,
-          Prima Estate is here to help.
+          Atelier Estate is here to help.
         </p>
 
         <div class="hero-stats">
@@ -265,7 +265,7 @@ onBeforeUnmount(() => {
         <h2>Every property has a story.</h2>
         <p>Let us help you find the right direction for yours.</p>
         <div class="note-line"></div>
-        <span>PRIMA ESTATE · PROPERTY SERVICES</span>
+        <span>ATELIER ESTATE · PROPERTY SERVICES</span>
       </div>
     </section>
 
@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
           <span class="option-number">02 / SALE LISTING</span>
           <span class="option-title">List Property for Sale</span>
           <span class="option-description">
-            Submit your property for review by the Prima Estate team.
+            Submit your property for review by the Atelier Estate team.
           </span>
           <span class="option-link">List for sale →</span>
         </button>
