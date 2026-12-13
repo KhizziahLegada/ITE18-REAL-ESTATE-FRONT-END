@@ -99,7 +99,7 @@ function listingPurpose(item) {
   <main class="admin-page">
     <header class="admin-header">
       <div>
-        <p class="eyebrow">PRIMA ESTATE / ADMINISTRATION</p>
+        <p class="eyebrow">ATELIER ESTATE / ADMINISTRATION</p>
         <h1>Admin Dashboard</h1>
         <p>Welcome, {{ user?.firstName || 'Administrator' }}.</p>
       </div>
