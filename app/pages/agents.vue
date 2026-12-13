@@ -51,9 +51,9 @@ const agents = [
         <span class="sample-tag">SAMPLE PROFILE</span>
         <button type="button" :aria-expanded="selected === String(agent.id)"
           @click="selected = selected === String(agent.id) ? '' : String(agent.id)">
-          {{ selected === agent.name ? 'Close profile' : 'View profile' }}
+          {{ selected === String(agent.id) ? 'Close profile' : 'View profile' }}
         </button>
-        <div v-if="selected === agent.name">
+        <div v-if="selected === String(agent.id)">
           <p v-for="p in listingsFor(agent.id)" :key="p.id">
             <NuxtLink :to="`/property/${p.id}`">{{ p.title }}</NuxtLink><br />
             Sample contact: {{ p.agent.email }}, {{ p.agent.phone }}
