@@ -1,0 +1,1196 @@
+<script setup>
+import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+
+const { addValuationRequest } = useDemoAccount()
+const { user } = useAuth()
+const { submissions } = usePropertySubmissions()
+
+const canListProperty = computed(
+  () => user.value?.roleName === 'Seller'
+)
+
+const activeOption = ref('')
+const error = ref('')
+const submitted = ref(false)
+const submissionType = ref('')
+const listingPurpose = ref('Sale')
+
+const propertyAddress = ref('')
+const propertyType = ref('')
+const bedrooms = ref('')
+const email = ref('')
+
+const listing = reactive({
+  title: '',
+  address: '',
+  type: '',
+  price: '',
+  bedrooms: '',
+  bathrooms: '',
+  area: '',
+  description: '',
+  contactEmail: '',
+  leaseDuration: ''
+})
+
+const selectedFiles = ref([])
+const previewImages = ref([])
+
+const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+const maxFileSize = 5 * 1024 * 1024
+const maxFiles = 10
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+}
+
+function revokePreview(photo) {
+  if (photo?.url) {
+    URL.revokeObjectURL(photo.url)
+  }
+}
+
+function chooseOption(option) {
+  if (option === 'listing' && !canListProperty.value) {
+    error.value = 'Only signed-in Seller accounts can submit property listings.'
+    return
+  }
+
+  activeOption.value = option
+  error.value = ''
+  submitted.value = false
+  submissionType.value = ''
+}
+
+function submitValuation() {
+  error.value = ''
+  submitted.value = false
+
+  if (
+    !propertyAddress.value.trim() ||
+    !propertyType.value ||
+    !bedrooms.value ||
+    !email.value.trim()
+  ) {
+    error.value = 'Please complete all fields.'
+    return
+  }
+
+  if (!isValidEmail(email.value.trim())) {
+    error.value = 'Please enter a valid email address.'
+    return
+  }
+
+  addValuationRequest({
+    propertyAddress: propertyAddress.value.trim(),
+    propertyType: propertyType.value,
+    bedrooms: bedrooms.value,
+    email: email.value.trim()
+  })
+
+  submitted.value = true
+  submissionType.value = 'valuation'
+
+  propertyAddress.value = ''
+  propertyType.value = ''
+  bedrooms.value = ''
+  email.value = ''
+}
+
+function handleFileUpload(event) {
+  error.value = ''
+
+  const files = Array.from(event.target.files || [])
+  const uploadErrors = []
+
+  for (const file of files) {
+    if (selectedFiles.value.length >= maxFiles) {
+      uploadErrors.push('You can upload a maximum of 10 photos.')
+      break
+    }
+
+    if (!allowedTypes.includes(file.type)) {
+      uploadErrors.push(`${file.name} is not a supported image type.`)
+      continue
+    }
+
+    if (file.size > maxFileSize) {
+      uploadErrors.push(`${file.name} is larger than 5 MB.`)
+      continue
+    }
+
+    selectedFiles.value.push(file)
+
+    previewImages.value.push({
+      name: file.name,
+      url: URL.createObjectURL(file)
+    })
+  }
+
+  if (uploadErrors.length) {
+    error.value = uploadErrors.join(' ')
+  }
+
+  event.target.value = ''
+}
+
+function removePhoto(index) {
+  revokePreview(previewImages.value[index])
+  previewImages.value.splice(index, 1)
+  selectedFiles.value.splice(index, 1)
+}
+
+function resetListing() {
+  Object.keys(listing).forEach(key => {
+    listing[key] = ''
+  })
+
+  previewImages.value.forEach(revokePreview)
+
+  selectedFiles.value = []
+  previewImages.value = []
+  listingPurpose.value = 'Sale'
+}
+
+function submitListing() {
+  error.value = ''
+  submitted.value = false
+
+  if (!canListProperty.value) {
+    error.value = 'Only signed-in Seller accounts can submit property listings.'
+    return
+  }
+
+  if (
+    !listing.title.trim() ||
+    !listing.address.trim() ||
+    !listing.type ||
+    !listing.price ||
+    !listing.bedrooms ||
+    !listing.bathrooms ||
+    !listing.area ||
+    !listing.description.trim() ||
+    !listing.contactEmail.trim()
+  ) {
+    error.value = 'Please complete all property details.'
+    return
+  }
+
+  if (!isValidEmail(listing.contactEmail.trim())) {
+    error.value = 'Please enter a valid contact email address.'
+    return
+  }
+
+  const price = Number(listing.price)
+  const area = Number(listing.area)
+
+  if (!Number.isFinite(price) || price <= 0) {
+    error.value = 'Price must be greater than zero.'
+    return
+  }
+
+  if (!Number.isFinite(area) || area <= 0) {
+    error.value = 'Floor area must be greater than zero.'
+    return
+  }
+
+  if (selectedFiles.value.length === 0) {
+    error.value = 'Please upload at least one property photo.'
+    return
+  }
+
+  const newSubmission = {
+    id: Date.now(),
+    userId: user.value.id,
+    title: listing.title.trim(),
+    address: listing.address.trim(),
+    type: listing.type,
+    listingPurpose: listingPurpose.value,
+    price,
+    bedrooms: listing.bedrooms,
+    bathrooms: listing.bathrooms,
+    area,
+    description: listing.description.trim(),
+    contactEmail: listing.contactEmail.trim(),
+    leaseDuration: listingPurpose.value === 'Rent'
+      ? listing.leaseDuration || ''
+      : '',
+    photoNames: selectedFiles.value.map(file => file.name),
+    status: 'Pending Review',
+    date: new Date().toISOString()
+  }
+
+  submissions.value.unshift(newSubmission)
+
+  submitted.value = true
+  submissionType.value = listingPurpose.value.toLowerCase()
+
+  resetListing()
+}
+
+onBeforeUnmount(() => {
+  previewImages.value.forEach(revokePreview)
+})
+</script>
+
+<template>
+  <div class="sell-page">
+    <section class="sell-hero">
+      <div class="hero-content">
+        <p class="eyebrow">SELL OR RENT WITH PRIMA ESTATE</p>
+        <h1>Your property deserves the right opportunity.</h1>
+        <p class="hero-description">
+          Whether you want to sell, rent, or understand your property's value,
+          Prima Estate is here to help.
+        </p>
+
+        <div class="hero-stats">
+          <div>
+            <strong>Trusted</strong>
+            <span>Property guidance</span>
+          </div>
+          <div>
+            <strong>Simple</strong>
+            <span>Submission process</span>
+          </div>
+          <div>
+            <strong>Personal</strong>
+            <span>Seller assistance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <p class="eyebrow gold-text">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Every property has a story.</h2>
+        <p>Let us help you find the right direction for yours.</p>
+        <div class="note-line"></div>
+        <span>PRIMA ESTATE · PROPERTY SERVICES</span>
+      </div>
+    </section>
+
+    <section class="submission-section">
+      <div class="section-heading">
+        <p class="eyebrow dark-eyebrow">GET STARTED</p>
+        <h2>How would you like to proceed?</h2>
+        <p>Choose the service that best matches your property goals.</p>
+      </div>
+
+      <div v-if="!activeOption" class="option-grid">
+        <button
+          type="button"
+          class="option-card"
+          @click="chooseOption('valuation')"
+        >
+          <span class="option-number">01 / VALUATION</span>
+          <span class="option-title">Request a Valuation</span>
+          <span class="option-description">
+            Find out more about your property's estimated market value.
+          </span>
+          <span class="option-link">Get a property estimate →</span>
+        </button>
+
+        <button
+          v-if="canListProperty"
+          type="button"
+          class="option-card"
+          @click="chooseOption('listing')"
+        >
+          <span class="option-number">02 / SALE LISTING</span>
+          <span class="option-title">List Property for Sale</span>
+          <span class="option-description">
+            Submit your property for review by the Prima Estate team.
+          </span>
+          <span class="option-link">List for sale →</span>
+        </button>
+
+        <button
+          v-if="canListProperty"
+          type="button"
+          class="option-card featured-option"
+          @click="chooseOption('listing'); listingPurpose = 'Rent'"
+        >
+          <span class="option-number">03 / RENTAL LISTING</span>
+          <span class="option-title">List Property for Rent</span>
+          <span class="option-description">
+            Offer your property as a rental and specify its monthly price
+            and lease terms.
+          </span>
+          <span class="option-link">List for rent →</span>
+        </button>
+      </div>
+
+      <div v-else class="form-container">
+        <button
+          type="button"
+          class="back-button"
+          @click="chooseOption('')"
+        >
+          ← Back to services
+        </button>
+
+        <div v-if="submitted" class="success-panel">
+          <div class="success-icon">✓</div>
+          <p class="eyebrow dark-eyebrow">SUBMISSION RECEIVED</p>
+
+          <h2>
+            <template v-if="submissionType === 'valuation'">
+              Your valuation request has been saved.
+            </template>
+            <template v-else>
+              Your {{ submissionType }} listing is awaiting review.
+            </template>
+          </h2>
+
+          <p v-if="submissionType === 'valuation'">
+            Your request is saved in this browser's demonstration data.
+            No actual agent has been notified yet.
+          </p>
+
+          <p v-else>
+            Your property submission has been recorded with a
+            <strong>Pending Review</strong> status. It will not appear
+            publicly until it is approved and published by an administrator.
+          </p>
+
+          <button
+            type="button"
+            class="submit-button success-button"
+            @click="chooseOption('')"
+          >
+            Back to services
+          </button>
+        </div>
+
+        <template v-else-if="activeOption === 'valuation'">
+          <div class="form-heading">
+            <p class="eyebrow dark-eyebrow">PROPERTY VALUATION</p>
+            <h2>What is your property worth?</h2>
+            <p>Share a few details so we can understand your property.</p>
+          </div>
+
+          <form @submit.prevent="submitValuation">
+            <div class="form-group">
+              <label for="propertyAddress">Property address</label>
+              <input
+                id="propertyAddress"
+                v-model="propertyAddress"
+                type="text"
+                placeholder="Street, neighborhood, or city"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propertyType">Property type</label>
+                <select id="propertyType" v-model="propertyType" required>
+                  <option value="" disabled>Select type</option>
+                  <option>House</option>
+                  <option>Condominium</option>
+                  <option>Townhouse</option>
+                  <option>Lot / Land</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bedrooms">Bedrooms</label>
+                <select id="bedrooms" v-model="bedrooms" required>
+                  <option value="" disabled>Select</option>
+                  <option>Studio</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                v-model="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <p v-if="error" class="form-error">{{ error }}</p>
+
+            <button type="submit" class="submit-button">
+              Request my valuation →
+            </button>
+
+            <p class="privacy-note">
+              This is a frontend demonstration. No actual valuation is performed.
+            </p>
+          </form>
+        </template>
+
+        <template v-else-if="activeOption === 'listing' && canListProperty">
+          <div class="form-heading">
+            <p class="eyebrow dark-eyebrow">
+              {{ listingPurpose === 'Rent' ? 'RENTAL PROPERTY SUBMISSION' : 'SALE PROPERTY SUBMISSION' }}
+            </p>
+            <h2>
+              {{ listingPurpose === 'Rent'
+                ? 'List your property for rent.'
+                : 'List your property for sale.' }}
+            </h2>
+            <p>Provide the property details and upload photos for review.</p>
+          </div>
+
+          <form @submit.prevent="submitListing">
+            <div class="form-group">
+              <label for="listingPurpose">Listing purpose</label>
+              <select id="listingPurpose" v-model="listingPurpose" required>
+                <option value="Sale">For Sale</option>
+                <option value="Rent">For Rent</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="listingTitle">Property title</label>
+              <input
+                id="listingTitle"
+                v-model="listing.title"
+                placeholder="e.g. Modern Family Home"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="listingAddress">Property address</label>
+              <input
+                id="listingAddress"
+                v-model="listing.address"
+                placeholder="Street, barangay, city, province"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="listingType">Property type</label>
+                <select id="listingType" v-model="listing.type" required>
+                  <option value="" disabled>Select type</option>
+                  <option>House</option>
+                  <option>Condominium</option>
+                  <option>Townhouse</option>
+                  <option>Lot / Land</option>
+                  <option>Commercial</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="listingPrice">
+                  {{ listingPurpose === 'Rent' ? 'Monthly rental price (PHP)' : 'Asking price (PHP)' }}
+                </label>
+                <input
+                  id="listingPrice"
+                  v-model="listing.price"
+                  type="number"
+                  min="1"
+                  :placeholder="listingPurpose === 'Rent' ? 'e.g. 15000 per month' : 'e.g. 4500000'"
+                  required
+                />
+              </div>
+            </div>
+
+            <div v-if="listingPurpose === 'Rent'" class="form-group">
+              <label for="leaseDuration">Lease duration (optional)</label>
+              <select id="leaseDuration" v-model="listing.leaseDuration">
+                <option value="">Not specified</option>
+                <option>6 months</option>
+                <option>1 year</option>
+                <option>2 years</option>
+                <option>Flexible / Negotiable</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-row three-columns">
+              <div class="form-group">
+                <label for="listingBedrooms">Bedrooms</label>
+                <select id="listingBedrooms" v-model="listing.bedrooms" required>
+                  <option value="" disabled>Select</option>
+                  <option>Studio</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5+</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="listingBathrooms">Bathrooms</label>
+                <select id="listingBathrooms" v-model="listing.bathrooms" required>
+                  <option value="" disabled>Select</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5+</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="listingArea">Floor area (sqm)</label>
+                <input
+                  id="listingArea"
+                  v-model="listing.area"
+                  type="number"
+                  min="1"
+                  placeholder="e.g. 150"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="listingDescription">Property description</label>
+              <textarea
+                id="listingDescription"
+                v-model="listing.description"
+                rows="5"
+                placeholder="Describe your property's features, condition, and amenities..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Contact email</label>
+              <input
+                id="contactEmail"
+                v-model="listing.contactEmail"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="upload-section">
+              <div class="upload-heading">
+                <div>
+                  <label>Property photos</label>
+                  <p>Upload up to 10 clear property photos.</p>
+                </div>
+                <span>{{ selectedFiles.length }} / 10</span>
+              </div>
+
+              <label class="upload-box" for="propertyPhotos">
+                <span class="upload-symbol">+</span>
+                <strong>Add property photos</strong>
+                <span>JPG, PNG, or WEBP · Maximum 5 MB each</span>
+                <input
+                  id="propertyPhotos"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  @change="handleFileUpload"
+                />
+              </label>
+
+              <div v-if="previewImages.length" class="preview-grid">
+                <div
+                  v-for="(photo, index) in previewImages"
+                  :key="photo.url"
+                  class="preview-card"
+                >
+                  <img :src="photo.url" :alt="photo.name" />
+                  <button
+                    type="button"
+                    class="remove-photo"
+                    aria-label="Remove photo"
+                    @click="removePhoto(index)"
+                  >
+                    ×
+                  </button>
+                  <span>{{ photo.name }}</span>
+                </div>
+              </div>
+
+              <p class="upload-note">
+                At least one photo is required. Photos are previewed locally
+                and are not uploaded to a server yet.
+              </p>
+            </div>
+
+            <p v-if="error" class="form-error">{{ error }}</p>
+
+            <div class="review-notice">
+              <strong>What happens next?</strong>
+              <p>
+                Your submission will be marked Pending Review. An administrator
+                must approve and publish it before it appears on the Buy or Rent page.
+              </p>
+            </div>
+
+            <button type="submit" class="submit-button">
+              Submit {{ listingPurpose === 'Rent' ? 'rental' : 'sale' }} property for review →
+            </button>
+          </form>
+        </template>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.sell-page {
+  background: var(--cream);
+  min-height: 75vh;
+  padding: 48px 5% 80px;
+}
+
+.sell-hero {
+  max-width: 1200px;
+  min-height: 570px;
+  margin: 0 auto;
+  padding: 65px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  align-items: center;
+  gap: 55px;
+  background:
+    linear-gradient(90deg, rgba(12, 30, 51, 0.95), rgba(12, 30, 51, 0.7)),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600')
+    center/cover;
+}
+
+.hero-content {
+  color: white;
+  max-width: 520px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero-description {
+  color: #e0e5eb;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hero-stats strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.hero-stats span {
+  color: #c7d0dc;
+  font-size: 11px;
+}
+
+.hero-note {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+}
+
+.gold-text {
+  color: #b78631;
+}
+
+.hero-note h2 {
+  color: var(--navy);
+  font: 32px/1.2 'Playfair Display', serif;
+  margin-bottom: 14px;
+}
+
+.hero-note > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.note-line {
+  width: 55px;
+  height: 2px;
+  background: var(--gold);
+  margin: 28px 0 18px;
+}
+
+.hero-note > span {
+  color: var(--navy);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.submission-section {
+  max-width: 1100px;
+  margin: 75px auto 0;
+}
+
+.section-heading,
+.form-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.dark-eyebrow {
+  color: #b78631;
+}
+
+.section-heading h2,
+.form-heading h2,
+.success-panel h2 {
+  color: var(--navy);
+  font: 36px/1.2 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+
+.section-heading > p:last-child,
+.form-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.option-card {
+  text-align: left;
+  min-height: 250px;
+  padding: 28px;
+  border: 1px solid #e7e2d9;
+  border-radius: 9px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.option-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(20, 34, 56, 0.08);
+}
+
+.featured-option {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.option-number {
+  color: #b78631;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.option-title {
+  color: var(--navy);
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+
+.featured-option .option-title {
+  color: white;
+}
+
+.option-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.featured-option .option-description {
+  color: #d3dce6;
+}
+
+.option-link {
+  color: #b78631;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.form-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow: 0 12px 40px rgba(20, 34, 56, 0.06);
+}
+
+.back-button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.back-button:hover {
+  color: var(--navy);
+}
+
+.form-heading {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.form-heading h2 {
+  font-size: 31px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label,
+.upload-heading label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e1e5e9;
+  border-radius: 5px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214, 163, 74, 0.12);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.submit-button {
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.submit-button:hover {
+  background: #c38e35;
+  transform: translateY(-1px);
+}
+
+.form-error {
+  color: #b42318;
+  background: #fff1f0;
+  padding: 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.privacy-note,
+.upload-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.upload-section {
+  margin: 28px 0;
+}
+
+.upload-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.upload-heading p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.upload-heading > span {
+  color: #b78631;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.upload-box {
+  min-height: 155px;
+  border: 1px dashed #c8cdd3;
+  border-radius: 7px;
+  background: #faf9f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upload-box:hover {
+  border-color: var(--gold);
+  background: #fffdf8;
+}
+
+.upload-symbol {
+  color: #b78631;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.upload-box strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.upload-box > span:last-of-type {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.preview-card {
+  min-width: 0;
+  position: relative;
+}
+
+.preview-card img {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.preview-card > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.remove-photo {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #b42318;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+}
+
+.review-notice {
+  background: #f7f5ef;
+  border-left: 3px solid var(--gold);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.review-notice strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.review-notice p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+.success-panel {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.success-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf7ef;
+  color: #25633a;
+  font-size: 25px;
+  margin: 0 auto 22px;
+}
+
+.success-panel h2 {
+  font-size: 30px;
+}
+
+.success-panel > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 25px;
+}
+
+.success-button {
+  max-width: 280px;
+}
+
+@media (max-width: 850px) {
+  .sell-hero {
+    grid-template-columns: 1fr;
+    padding: 45px 35px;
+    gap: 35px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-note {
+    max-width: 520px;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sell-page {
+    padding: 20px 12px 55px;
+  }
+
+  .sell-hero {
+    padding: 35px 22px;
+  }
+
+  .hero-stats {
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .hero-note {
+    padding: 27px;
+  }
+
+  .submission-section {
+    margin-top: 50px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-card {
+    min-height: 220px;
+    padding: 27px;
+  }
+
+  .form-container {
+    padding: 25px 18px;
+  }
+
+  .form-row,
+  .three-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
