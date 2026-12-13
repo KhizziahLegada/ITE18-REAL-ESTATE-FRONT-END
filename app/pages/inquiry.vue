@@ -245,7 +245,7 @@ const formatPrice = price =>
 .inquiry-page {
   min-height: 80vh;
   padding: 60px 20px;
-  background: #f8f7f3;
+  background: #F8FAFC;
 }
 
 .inquiry-container {
@@ -254,13 +254,13 @@ const formatPrice = price =>
 }
 
 .back-link {
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
   text-decoration: none;
 }
 
 .back-link:hover {
-  color: #bd8731;
+  color: #F59E0B;
 }
 
 .inquiry-heading {
@@ -268,20 +268,20 @@ const formatPrice = price =>
 }
 
 .details-eyebrow {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .inquiry-heading h1 {
-  color: #142238;
+  color: #0F172A;
   font: 34px 'Playfair Display', serif;
   margin: 12px 0;
 }
 
 .inquiry-heading > p:last-child {
-  color: #7c8795;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -289,7 +289,7 @@ const formatPrice = price =>
   background: white;
   padding: 30px;
   border-radius: 8px;
-  box-shadow: 0 5px 25px #14223812;
+  box-shadow: 0 5px 25px #0F172A12;
 }
 
 .selected-property {
@@ -298,7 +298,7 @@ const formatPrice = price =>
   gap: 20px;
   padding-bottom: 25px;
   margin-bottom: 25px;
-  border-bottom: 1px solid #e9ebee;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .selected-property img {
@@ -309,7 +309,7 @@ const formatPrice = price =>
 }
 
 .selected-property h2 {
-  color: #142238;
+  color: #0F172A;
   font-size: 17px;
   margin: 7px 0;
 }
@@ -318,19 +318,19 @@ const formatPrice = price =>
 .selected-property small {
   display: block;
   margin-top: 7px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
 }
 
 .selected-property strong {
   display: block;
   margin-top: 8px;
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 14px;
 }
 
 .property-type {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -361,7 +361,7 @@ const formatPrice = price =>
 
 .inquiry-form input:focus,
 .inquiry-form textarea:focus {
-  border-color: #bd8731;
+  border-color: #F59E0B;
 }
 
 .inquiry-form textarea {
@@ -373,7 +373,7 @@ const formatPrice = price =>
   padding: 15px;
   border: none;
   border-radius: 5px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -415,11 +415,11 @@ const formatPrice = price =>
 
 .missing-property p {
   margin: 12px 0;
-  color: #7c8795;
+  color: #64748B;
 }
 
 .missing-property a {
-  color: #bd8731;
+  color: #F59E0B;
 }
 
 @media (max-width: 500px) {
