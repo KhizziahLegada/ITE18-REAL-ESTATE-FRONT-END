@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
         <h1>Your property deserves the right opportunity.</h1>
         <p class="hero-description">
           Whether you want to sell, rent, or understand your property's value,
-          Prima Estate is here to help.
+          Prima Estate is here to help you take the next step with confidence.
         </p>
 
         <div class="hero-stats">
@@ -260,12 +260,16 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="hero-note">
-        <p class="eyebrow gold-text">YOUR NEXT CHAPTER STARTS HERE</p>
-        <h2>Every property has a story.</h2>
-        <p>Let us help you find the right direction for yours.</p>
-        <div class="note-line"></div>
-        <span>PRIMA ESTATE · PROPERTY SERVICES</span>
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=90"
+          alt="Bright contemporary home with a welcoming living space"
+        />
+        <div class="hero-image-caption">
+          <p>YOUR NEXT CHAPTER STARTS HERE</p>
+          <h2>Every property has a story.</h2>
+          <span>PRIMA ESTATE · PROPERTY SERVICES</span>
+        </div>
       </div>
     </section>
 
@@ -1360,5 +1364,126 @@ onBeforeUnmount(() => {
   .option-grid { grid-template-columns: 1fr; }
   .option-grid.guest-options { max-width: none; }
   .option-card { min-height: 220px; }
+}
+
+
+/* Open, full-width editorial hero: no navy panel or faded photo overlay */
+.sell-page {
+  padding: 34px 0 0;
+  background: #F8FAFC;
+}
+.sell-hero {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 35px 7% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 38px;
+  border-radius: 0;
+  background: transparent;
+}
+.hero-content {
+  width: 100%;
+  max-width: 920px;
+  color: #0F172A;
+}
+.hero-content .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #64748B;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+}
+.hero-content .eyebrow::before {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: #F59E0B;
+}
+.hero-content h1 {
+  max-width: 850px;
+  margin: 0 0 20px;
+  color: #0F172A;
+  font: 500 clamp(42px, 6vw, 70px)/1.08 'Playfair Display', serif;
+  letter-spacing: -1.4px;
+}
+.hero-description {
+  max-width: 650px;
+  color: #64748B;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 70px);
+  margin-top: 32px;
+}
+.hero-stats div { gap: 5px; }
+.hero-stats strong {
+  color: #0F172A;
+  font-size: 19px;
+}
+.hero-stats span { color: #64748B; }
+.hero-image {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 37vw, 470px);
+  overflow: hidden;
+  background: #E2E8F0;
+}
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.hero-image-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 65px 7% 30px;
+  background: linear-gradient(0deg, rgba(15, 23, 42, .78), rgba(15, 23, 42, 0));
+  color: #FFFFFF;
+}
+.hero-image-caption p {
+  margin: 0 0 9px;
+  color: #FBBF24;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.hero-image-caption h2 {
+  margin: 0 0 9px;
+  color: #FFFFFF;
+  font: 500 clamp(27px, 3vw, 39px)/1.15 'Playfair Display', serif;
+}
+.hero-image-caption span {
+  color: #E2E8F0;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+@media (max-width: 850px) {
+  .sell-page { padding-top: 25px; }
+  .sell-hero { padding: 30px 5% 0; gap: 30px; }
+  .hero-content h1 { max-width: 720px; }
+  .hero-image { height: 340px; }
+}
+@media (max-width: 600px) {
+  .sell-page { padding-top: 12px; }
+  .sell-hero { padding: 28px 6% 0; gap: 25px; }
+  .hero-content h1 { font-size: clamp(38px, 11vw, 50px); }
+  .hero-description { font-size: 14px; }
+  .hero-stats { gap: 20px 28px; margin-top: 25px; }
+  .hero-stats strong { font-size: 17px; }
+  .hero-image { height: 285px; }
+  .hero-image-caption { padding: 55px 6% 22px; }
 }
 </style>
