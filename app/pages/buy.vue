@@ -165,18 +165,18 @@ function handleFavorite(propertyId) {
 <style scoped>
 .catalog-page {
   min-height: 75vh;
-  background: #f8f7f3;
+  background: #F8FAFC;
 }
 
 .catalog-heading {
   padding: 75px 7% 65px;
-  background: #142238;
+  background: #0F172A;
   color: white;
 }
 
 .eyebrow,
 .section-label {
-  color: #d6a34a;
+  color: #F59E0B;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -208,13 +208,13 @@ function handleFavorite(propertyId) {
 }
 
 .section-top h2 {
-  color: #142238;
+  color: #0F172A;
   font: 400 35px 'Playfair Display', serif;
   margin-top: 10px;
 }
 
 .section-top > span {
-  color: #7c8795;
+  color: #64748B;
   font-size: 10px;
   letter-spacing: 1.5px;
 }
@@ -228,7 +228,7 @@ function handleFavorite(propertyId) {
 .catalog-card {
   background: white;
   overflow: hidden;
-  box-shadow: 0 5px 25px #1422380c;
+  box-shadow: 0 5px 25px #0F172A0c;
 }
 
 .property-image {
@@ -252,8 +252,8 @@ function handleFavorite(propertyId) {
   position: absolute;
   top: 16px;
   left: 16px;
-  background: #f8f7f3;
-  color: #142238;
+  background: #F8FAFC;
+  color: #0F172A;
   padding: 8px 11px;
   font-size: 9px;
   font-weight: 700;
@@ -269,7 +269,7 @@ function handleFavorite(propertyId) {
   border: none;
   border-radius: 50%;
   background: white;
-  color: #142238;
+  color: #0F172A;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -287,7 +287,7 @@ function handleFavorite(propertyId) {
 }
 
 .heart-button.active {
-  color: #bd8731;
+  color: #F59E0B;
 }
 
 .catalog-content {
@@ -295,19 +295,19 @@ function handleFavorite(propertyId) {
 }
 
 .property-price {
-  color: #bd8731;
+  color: #F59E0B;
   font-weight: 700;
   font-size: 16px;
 }
 
 .catalog-content h3 {
-  color: #142238;
+  color: #0F172A;
   font: 400 21px 'Playfair Display', serif;
   margin: 12px 0 8px;
 }
 
 .property-location {
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
 }
 
@@ -325,7 +325,7 @@ function handleFavorite(propertyId) {
   justify-content: space-between;
   align-items: center;
   padding: 13px 15px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   text-decoration: none;
   font-size: 11px;
@@ -337,19 +337,19 @@ function handleFavorite(propertyId) {
 }
 
 .property-button span {
-  color: #d6a34a;
+  color: #F59E0B;
 }
 
 .empty-listings {
   padding: 55px 20px;
   text-align: center;
   background: white;
-  color: #142238;
+  color: #0F172A;
 }
 
 .empty-listings p {
   margin-top: 10px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
 }
 
