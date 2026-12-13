@@ -11,7 +11,7 @@ const agents = [
     role: 'Property Consultant',
     location: 'Butuan City',
     initials: 'MS',
-    summary: 'Sample residential property consultant profile for the Prima Estate demonstration.'
+    summary: 'Sample residential property consultant profile for the Atelier Estate demonstration.'
   },
   {
     id: 5,
@@ -27,7 +27,7 @@ const agents = [
     role: 'Property Specialist',
     location: 'Butuan City',
     initials: 'AC',
-    summary: 'Sample property specialist profile for the Prima Estate demonstration.'
+    summary: 'Sample property specialist profile for the Atelier Estate demonstration.'
   }
 ]
 </script>
