@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="footer-main">
       <div class="footer-brand-block">
-        <NuxtLink to="/" class="footer-logo">PRIMA<span>.</span></NuxtLink>
+        <NuxtLink to="/" class="footer-logo">ATELIER<span>.</span></NuxtLink>
         <p class="footer-tagline">Thoughtful spaces. Meaningful beginnings.</p>
         <p class="footer-description">Discover a place to call home with Atelier Estate. Explore properties, connect with our team, and take your next step with confidence.</p>
       </div>
@@ -16,7 +16,7 @@
       </div>
 
       <div class="footer-column">
-        <span class="footer-label">YOUR PRIMA</span>
+        <span class="footer-label">YOUR ACCOUNT</span>
         <NuxtLink to="/login">Sign In</NuxtLink>
         <NuxtLink to="/register">Create an Account</NuxtLink>
         <NuxtLink to="/favorites">Saved Properties</NuxtLink>
