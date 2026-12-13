@@ -145,11 +145,11 @@ function handleLogout() {
   .menu-toggle { display:flex; align-items:center; gap:10px; border:0; background:transparent; color:#0F172A; font-size:10px; font-weight:800; letter-spacing:1.3px; }
   .menu-icon { display:flex; flex-direction:column; gap:5px; }
   .menu-icon i { width:20px; height:2px; background:#F59E0B; }
-  .nav-links { display:none; position:absolute; top:100%; left:0; right:0; padding:12px 6% 18px; background:white; border-top:1px solid #E2E8F0; box-shadow:0 16px 25px rgba(15,23,42,.08); flex-direction:column; align-items:stretch; gap:0; }
+  .nav-links { display:none; position:static; order:3; flex:0 0 100%; width:100%; padding:12px 0 8px; background:white; border-top:1px solid #E2E8F0; box-shadow:none; flex-direction:column; align-items:stretch; gap:0; }
   .nav-links.nav-open { display:flex; }
   .nav-links a { padding:14px 0; border-bottom:1px solid #F1F5F9; font-size:13px; }
   .nav-links a::after { display:none; }
-  .nav-right { display:none; position:absolute; top:calc(100% + 265px); left:0; right:0; padding:16px 6% 22px; background:white; border-top:1px solid #E2E8F0; }
+  .nav-right { display:none; position:static; order:4; flex:0 0 100%; width:100%; padding:15px 0 20px; background:white; border-top:1px solid #E2E8F0; }
   .nav-right.nav-right-open { display:block; }
   .guest-actions { align-items:stretch; flex-direction:column; gap:12px; }
   .sign-in,.get-started { justify-content:center; text-align:center; padding:13px; }
