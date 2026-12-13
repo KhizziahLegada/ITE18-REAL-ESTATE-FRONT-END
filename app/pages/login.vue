@@ -41,7 +41,7 @@ function submitLogin() {
     <section class="auth-card">
       <div class="auth-heading">
         <p class="eyebrow">WELCOME BACK</p>
-        <h1>Welcome to Prima Estate.</h1>
+        <h1>Welcome to Atelier Estate.</h1>
         <p>Sign in to continue exploring your property journey.</p>
       </div>
 
