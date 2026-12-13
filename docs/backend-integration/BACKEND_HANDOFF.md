@@ -1,4 +1,4 @@
-# Prima Estate — backend integration handoff
+# Atelier Estate — backend integration handoff
 
 Last reviewed: 2026-12-13
 
