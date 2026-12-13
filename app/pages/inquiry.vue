@@ -27,7 +27,7 @@ const publishedSellerProperties = computed(() =>
       description: item.description,
       images: [fallbackImage],
       agent: {
-        name: 'Prima Estate Seller',
+        name: 'Atelier Estate Seller',
         role: 'Property Owner',
         email: item.contactEmail || '',
         phone: ''
@@ -149,7 +149,7 @@ const formatPrice = price =>
             </strong>
 
             <small>
-              Contact: {{ property.agent?.name || 'Prima Estate' }}
+              Contact: {{ property.agent?.name || 'Atelier Estate' }}
             </small>
           </div>
         </div>
