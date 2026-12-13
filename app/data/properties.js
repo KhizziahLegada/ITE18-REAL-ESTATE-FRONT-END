@@ -11,6 +11,7 @@ export const properties = [
     area: 150,
     description: 'A modern family residence with comfortable living spaces and a convenient location.',
     agent: {
+      id: 4,
       name: 'Maria Santos',
       role: 'Property Consultant',
       email: 'maria@example.com',
@@ -33,6 +34,7 @@ export const properties = [
     area: 95,
     description: 'A contemporary home suitable for individuals or small families.',
     agent: {
+      id: 5,
       name: 'John Reyes',
       role: 'Real Estate Agent',
       email: 'john@example.com',
@@ -55,6 +57,7 @@ export const properties = [
     area: 180,
     description: 'A spacious modern home with several rooms and generous living areas.',
     agent: {
+      id: 6,
       name: 'Angela Cruz',
       role: 'Property Specialist',
       email: 'angela@example.com',
