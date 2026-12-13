@@ -52,7 +52,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
         <div class="hero-index"><strong>01</strong><span> / 03</span></div>
         <div class="hero-accent"></div>
       </div>
-      <div class="hero-side-note">PRIMA ESTATE <span>·</span> PROPERTY, CONSIDERED</div>
+      <div class="hero-side-note">ATELIER ESTATE <span>·</span> PROPERTY, CONSIDERED</div>
     </section>
 
     <section class="home-search-wrap" aria-label="Find a property">
@@ -79,7 +79,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
 
     <section id="featured-homes" class="home-featured">
       <div class="home-section-heading">
-        <div><p class="home-kicker dark"><span></span> THE PRIMA COLLECTION</p><h2>Find your <em>place.</em></h2></div>
+        <div><p class="home-kicker dark"><span></span> THE ATELIER COLLECTION</p><h2>Find your <em>place.</em></h2></div>
         <p>Explore homes chosen to help you take the next step, whether you're looking to settle in or start fresh.</p>
       </div>
       <div v-if="filteredProperties.length" class="home-property-grid">
@@ -106,13 +106,13 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
 
     <section class="home-story">
       <div class="story-image"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400" alt="Sunlit modern home interior"><span>DESIGNED AROUND THE WAY YOU LIVE</span></div>
-      <div class="story-copy"><p class="home-kicker"><span></span> A MORE PERSONAL PROPERTY JOURNEY</p><h2>Not just a house.<br><em>Your next beginning.</em></h2><p>Finding a property is about more than square meters and listing prices. It's about the life you want to build. Prima Estate brings property seekers and real estate professionals together in one welcoming place.</p><NuxtLink to="/agents" class="home-outline-btn">Get to know our team <span>↗</span></NuxtLink></div>
+      <div class="story-copy"><p class="home-kicker"><span></span> A MORE PERSONAL PROPERTY JOURNEY</p><h2>Not just a house.<br><em>Your next beginning.</em></h2><p>Finding a property is about more than square meters and listing prices. It's about the life you want to build. Atelier Estate brings property seekers and real estate professionals together in one welcoming place.</p><NuxtLink to="/agents" class="home-outline-btn">Get to know our team <span>↗</span></NuxtLink></div>
     </section>
 
     <section class="home-cta">
       <div><p class="home-kicker"><span></span> YOUR NEXT CHAPTER STARTS HERE</p><h2>Let's find somewhere<br>you'll love coming home to.</h2></div>
       <div class="home-cta-actions"><NuxtLink to="/buy" class="home-primary-btn">Browse properties <span>↗</span></NuxtLink><NuxtLink to="/register" class="home-cta-secondary">Create an account</NuxtLink></div>
-      <span class="cta-watermark">PRIMA.</span>
+      <span class="cta-watermark">ATELIER.</span>
     </section>
   </main>
 </template>
