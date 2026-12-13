@@ -1,6 +1,6 @@
-# Prima Estate — Real Estate Frontend
+# Atelier Estate — Real Estate Frontend
 
-Prima Estate is a responsive real-estate web frontend built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It demonstrates property discovery, sale and rental listings, customer accounts, seller submissions, agent profiles, inquiries, reviews, and administrator workflows.
+Atelier Estate is a responsive real-estate web frontend built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It demonstrates property discovery, sale and rental listings, customer accounts, seller submissions, agent profiles, inquiries, reviews, and administrator workflows.
 
 > **Project status:** Frontend demonstration / backend-integration-ready foundation. The NestJS API is still being developed by the backend team. The current account and workflow data is demo data stored in the browser; this is not a production authentication or persistence system.
 
