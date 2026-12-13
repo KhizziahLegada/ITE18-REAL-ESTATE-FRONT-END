@@ -7,7 +7,7 @@
  * Authentication is intentionally transport-neutral until the NestJS team
  * confirms whether it uses bearer tokens, cookies, or another strategy.
  */
-export function usePrimaApi() {
+export function useAtelierApi() {
   const config = useRuntimeConfig()
 
   async function request(path, options = {}) {
