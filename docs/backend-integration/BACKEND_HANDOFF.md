@@ -45,7 +45,7 @@ const result = await api.post('/inquiries', {
 })
 ```
 
-The client sends cookies with requests (`credentials: 'include'`). For cross-origin deployments, configure CORS and cookie attributes deliberately. Prefer same-site secure HttpOnly session cookies; do not store access tokens in LocalStorage.
+The client uses the configurable `NUXT_PUBLIC_API_CREDENTIALS` setting, which currently defaults to `same-origin`. If the NestJS API is hosted on a different origin and uses cookie sessions, set this to `include` and configure exact-origin CORS plus secure HttpOnly cookie attributes. Do not store access tokens in LocalStorage.
 
 ## Proposed REST contract
 
@@ -139,14 +139,22 @@ Use database foreign keys, unique constraints, indexes for search/status/owner l
 7. Add loading, empty, validation and API error states to each page; remove demo-only copy and demo credentials.
 8. Test each role against the API, including direct unauthorized requests (not only UI navigation).
 
-## Decisions required before backend implementation
+## Confirmed backend architecture and remaining decisions
 
-- Backend stack and database (e.g. Laravel + MySQL, Express/Nest + PostgreSQL, or Supabase).
-- Is Agent a separately provisioned role? Who can assign agents to listings?
-- Can anyone request a valuation, or must the user sign in?
-- Who is eligible to review a property or agent, and when?
-- Which fields and images may a Seller edit after approval/publication?
-- What is the required inquiry status workflow?
+The project team has confirmed:
+- Backend framework: NestJS
+- Database: PostgreSQL hosted on Neon
+- Backend deployment: Render
+
+The backend team still needs to confirm:
+- Render API base URL, API prefix, Swagger/OpenAPI URL, and deployment readiness.
+- Whether Agent accounts are provisioned by Admin and how agents are assigned to listings.
+- Whether valuation requests are public or require a signed-in account.
+- Who is eligible to review a property or agent, and when.
+- Which fields and images a Seller may edit after approval or publication.
+- Which inquiry status transitions are available to Agents versus Admin.
+- Image storage provider, upload limits, and moderation requirements.
+- Exact response shapes, pagination, validation errors, and canonical role identifiers.
 
 ## Acceptance checklist
 
