@@ -195,3 +195,89 @@ button { cursor: pointer; }
   .footer-brand { align-items: flex-start; flex-direction: column; gap: 6px; }
   .footer-copy { text-align: left; }
 }
+
+
+/* =========================================
+   PRIMA DESIGN SYSTEM — cross-page polish
+   Keep every page aligned to the same palette.
+========================================= */
+:root {
+  --navy-light: #1E293B;
+  --orange-hover: #FBBF24;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(245,158,11,.45);
+  outline-offset: 3px;
+}
+
+/* Buy catalogue */
+.catalog-page { background: var(--offwhite) !important; }
+.catalog-heading { background: var(--navy) !important; }
+.catalog-heading .eyebrow, .section-label { color: var(--orange) !important; }
+.catalog-section { max-width: 1440px; margin: 0 auto; }
+.section-top h2 { color: var(--navy) !important; }
+.catalog-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(15,23,42,.06) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.catalog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow) !important; }
+.sale-label { background: var(--orange) !important; color: var(--navy) !important; }
+.catalog-content h3 { color: var(--navy) !important; }
+.property-price, .heart-button.active { color: #D97706 !important; }
+.property-button { background: var(--navy) !important; border-radius: 4px; }
+.property-button:hover { background: var(--orange) !important; color: var(--navy) !important; }
+.property-button span { color: var(--orange) !important; }
+.property-button:hover span { color: var(--navy) !important; }
+
+/* Rent catalogue */
+.rent-page { background: var(--offwhite) !important; color: var(--navy) !important; }
+.rent-intro, .rentals-section { background: var(--offwhite) !important; }
+.intro-content h1, .section-heading h2, .rental-info h3 { color: var(--navy) !important; }
+.rent-page .eyebrow, .rental-location span, .rental-price { color: #D97706 !important; }
+.intro-description, .section-heading > div > p:last-child,
+.rental-location, .lease-duration { color: var(--muted) !important; }
+.intro-image { border-radius: 8px; overflow: hidden; }
+.rental-card {
+  background: white !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(15,23,42,.055);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.rental-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.rental-info { background: white !important; }
+.property-tag { background: var(--orange) !important; color: var(--navy) !important; }
+.details-link { color: var(--navy) !important; border-color: var(--orange) !important; }
+.details-link span { color: #D97706 !important; }
+.rent-closing { background: var(--navy) !important; }
+.rent-closing .eyebrow { color: var(--orange) !important; }
+.rent-closing a { color: var(--orange) !important; border-color: var(--orange) !important; }
+
+/* Login and registration */
+.auth-page { background: var(--offwhite) !important; }
+.auth-card {
+  border: 1px solid var(--line);
+  border-radius: 10px !important;
+  box-shadow: 0 20px 55px rgba(15,23,42,.09) !important;
+}
+.auth-heading h1 { color: var(--navy) !important; }
+.auth-page .eyebrow { color: #D97706 !important; }
+.auth-button {
+  background: var(--orange) !important;
+  color: var(--navy) !important;
+  border-radius: 4px !important;
+  transition: background .2s ease, transform .2s ease;
+}
+.auth-button:hover { background: var(--orange-hover) !important; transform: translateY(-1px); }
+.auth-switch a { color: #B45309 !important; }
+.account-type.selected { border-color: var(--orange) !important; background: #FFFBEB !important; }
+.account-icon, .selected-label { color: #B45309 !important; }
+.form-group input:focus, .password-field:focus-within { border-color: var(--orange) !important; box-shadow: 0 0 0 3px rgba(245,158,11,.12); }
+
+@media (max-width: 600px) {
+  .catalog-card, .rental-card { border-radius: 7px; }
+  .auth-card { padding: 30px 22px !important; }
+}
