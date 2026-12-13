@@ -214,5 +214,6 @@ Read these documents before connecting the API:
 1. [Backend handoff and proposed REST contract](docs/backend-integration/BACKEND_HANDOFF.md)
 2. [Nuxt ↔ NestJS integration plan](docs/backend-integration/NESTJS_API_INTEGRATION_PLAN.md)
 3. [Frontend demonstration and release checklist](docs/FRONTEND_FINALIZATION.md)
+4. [Final rubric mapping and QA acceptance record](docs/FINAL_QA_AND_RUBRIC.md)
 
 **Important:** Proposed endpoints in the handoff documents are suggestions for coordination. The backend team must confirm the actual contract before frontend requests are wired to them.

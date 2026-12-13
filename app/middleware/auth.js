@@ -1,12 +1,10 @@
+export default defineNuxtRouteMiddleware((to) => {
+  if (import.meta.server) return
 
-export default defineNuxtRouteMiddleware(() => {
   const { user, ready } = useAuth()
 
-  if (import.meta.server) {
-    return
-  }
-
   if (!ready.value || !user.value) {
-    return navigateTo('/login')
+    const redirect = encodeURIComponent(to.fullPath)
+    return navigateTo(`/login?redirect=${redirect}`)
   }
 })

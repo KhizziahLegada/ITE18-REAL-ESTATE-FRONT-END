@@ -62,6 +62,7 @@ function statusMessage(status) {
 <template>
   <main class="submissions-page">
     <div class="page-heading">
+      <NuxtLink to="/seller/dashboard" class="back-link">← Back to Dashboard</NuxtLink>
       <p class="eyebrow">MY ACCOUNT</p>
       <h1>My Property Submissions</h1>
       <p>Track your submitted properties and review their latest status.</p>
@@ -160,6 +161,7 @@ function statusMessage(status) {
 
 <style scoped>
 .submissions-page{min-height:80vh;padding:60px 6%;background:#F8FAFC;color:#0F172A}
+.back-link{display:inline-block;margin-bottom:18px;color:#B45309;font-size:10px;font-weight:800}.back-link:hover{color:#92400E}
 .page-heading{max-width:1100px;margin:0 auto 28px;padding-bottom:24px;border-bottom:1px solid #E2E8F0}.eyebrow{color:#D97706;font-size:9px;font-weight:800;letter-spacing:2px}
 .page-heading h1{font:500 clamp(32px,4vw,44px) 'Playfair Display',serif;margin:12px 0}.page-heading>p:last-child{font-size:12px;color:#64748B}
 .submission-list{max-width:1100px;margin:auto;display:grid;gap:16px}.submission-card{padding:24px;background:white;border:1px solid #E2E8F0}
