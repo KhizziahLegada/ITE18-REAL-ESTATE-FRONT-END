@@ -193,8 +193,8 @@ function handleFavorite(propertyId) {
 
 <style scoped>
 .rent-page {
-  background: #f8f7f3;
-  color: #142238;
+  background: #F8FAFC;
+  color: #0F172A;
 }
 
 .rent-intro {
@@ -211,7 +211,7 @@ function handleFavorite(propertyId) {
 }
 
 .eyebrow {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -226,12 +226,12 @@ function handleFavorite(propertyId) {
 }
 
 .intro-content h1 em {
-  color: #bd8731;
+  color: #F59E0B;
   font-weight: 400;
 }
 
 .intro-description {
-  color: #7c8795;
+  color: #64748B;
   max-width: 390px;
   font-size: 14px;
   line-height: 1.9;
@@ -243,8 +243,8 @@ function handleFavorite(propertyId) {
   align-items: center;
   margin-top: 35px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #bd8731;
-  color: #142238;
+  border-bottom: 1px solid #F59E0B;
+  color: #0F172A;
   text-decoration: none;
   font-size: 11px;
   font-weight: 700;
@@ -252,7 +252,7 @@ function handleFavorite(propertyId) {
 }
 
 .explore-link span {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 17px;
 }
 
@@ -276,7 +276,7 @@ function handleFavorite(propertyId) {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  background: #142238d9;
+  background: #0F172Ad9;
   color: white;
   font-size: 9px;
   letter-spacing: 1.5px;
@@ -303,12 +303,12 @@ function handleFavorite(propertyId) {
 }
 
 .section-heading > div > p:last-child {
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
 }
 
 .listing-count {
-  color: #7c8795;
+  color: #64748B;
   font-size: 10px;
   letter-spacing: 1.5px;
   padding-bottom: 8px;
@@ -323,7 +323,7 @@ function handleFavorite(propertyId) {
 .rental-card {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  background: #f8f7f3;
+  background: #F8FAFC;
   overflow: hidden;
 }
 
@@ -349,8 +349,8 @@ function handleFavorite(propertyId) {
   position: absolute;
   top: 18px;
   left: 18px;
-  background: #f8f7f3;
-  color: #142238;
+  background: #F8FAFC;
+  color: #0F172A;
   padding: 9px 12px;
   font-size: 9px;
   font-weight: 700;
@@ -366,7 +366,7 @@ function handleFavorite(propertyId) {
   border: none;
   border-radius: 50%;
   background: white;
-  color: #142238;
+  color: #0F172A;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -384,7 +384,7 @@ function handleFavorite(propertyId) {
 }
 
 .heart-button.active {
-  color: #bd8731;
+  color: #F59E0B;
 }
 
 .image-number {
@@ -392,7 +392,7 @@ function handleFavorite(propertyId) {
   bottom: 15px;
   left: 18px;
   color: white;
-  background: #142238b8;
+  background: #0F172Ab8;
   padding: 7px 10px;
   font-size: 10px;
   letter-spacing: 1px;
@@ -414,19 +414,19 @@ function handleFavorite(propertyId) {
 }
 
 .rental-type {
-  color: #7c8795;
+  color: #64748B;
   font-size: 9px;
   letter-spacing: 1.3px;
 }
 
 .rental-price {
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 19px;
   font-weight: 700;
 }
 
 .rental-price small {
-  color: #7c8795;
+  color: #64748B;
   font-size: 10px;
   font-weight: 400;
 }
@@ -439,21 +439,21 @@ function handleFavorite(propertyId) {
 }
 
 .rental-location {
-  color: #7c8795;
+  color: #64748B;
   font-size: 12px;
   line-height: 1.8;
 }
 
 .rental-location span {
   display: block;
-  color: #bd8731;
+  color: #F59E0B;
   font-size: 9px;
   letter-spacing: 1.5px;
   margin-bottom: 4px;
 }
 
 .lease-duration {
-  color: #7c8795;
+  color: #64748B;
   font-size: 11px;
   margin-top: 10px;
 }
@@ -481,37 +481,37 @@ function handleFavorite(propertyId) {
 }
 
 .details-link {
-  color: #142238;
+  color: #0F172A;
   text-decoration: none;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
   padding-bottom: 5px;
-  border-bottom: 1px solid #bd8731;
+  border-bottom: 1px solid #F59E0B;
 }
 
 .details-link span {
-  color: #bd8731;
+  color: #F59E0B;
   margin-left: 5px;
 }
 
 .empty-rentals {
   padding: 55px 20px;
   text-align: center;
-  background: #f8f7f3;
-  color: #142238;
+  background: #F8FAFC;
+  color: #0F172A;
 }
 
 .empty-rentals p {
   margin-top: 10px;
-  color: #7c8795;
+  color: #64748B;
   font-size: 13px;
 }
 
 .rent-closing {
   text-align: center;
   padding: 85px 20px;
-  background: #142238;
+  background: #0F172A;
   color: white;
 }
 
