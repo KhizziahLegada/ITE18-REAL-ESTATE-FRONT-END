@@ -1,55 +1,162 @@
-# Backend handoff
+# Prima Estate — backend integration handoff
 
-Based on a partial source review. All endpoints below are PROPOSED; none exist.
+Last reviewed: 2026-12-13
 
-## Current state
-- Nuxt 4.7 (not Nuxt 3), Vue 3, plain CSS. Tailwind is not installed.
-- Authentication is a demo: no password is checked or stored. Anyone typing admin@prima.test gets Admin.
-- Persistence is browser LocalStorage, not a database:
-  - `prima-auth-user` (session), `prima-accounts` (registered profiles)
-  - `prima-demo-account` (favorites, inquiries, valuation requests; shared by all users of one browser)
-  - `prima-property-submissions`
-- `app/data/properties.js` holds 3 sample listings; agent contacts are sample values.
-- Saved `Agent` sessions are converted to Seller, and nothing creates an Agent, so `/agent` is unreachable.
+This document describes the current Nuxt frontend and the contract a backend should implement. **The API routes below are proposed; this repository does not currently contain a backend server.** Do not treat browser-side demo behavior as secure or persistent.
 
-## Proposed endpoints
-| Method and path | Access |
-|---|---|
-| POST /auth/register, /auth/login, /auth/logout; GET /auth/me | public / signed in |
-| GET, PATCH /profile (role is never writable) | owner |
-| GET /properties, /properties/:id, /agents, /agents/:id | public |
-| GET, PUT, DELETE /favorites/:propertyId | customer |
-| GET, POST /inquiries | owner |
-| PATCH /inquiries/:id | admin |
-| GET, POST /submissions | seller |
-| PATCH /admin/submissions/:id | admin |
-| POST /valuations | to decide: public or signed in |
-| GET, POST /reviews | public read, eligible user write |
+## Frontend stack
 
-Example `POST /inquiries` body: `{"propertyId": 1, "message": "Is a viewing possible?"}`
-Response 201: `{"id": 10, "propertyId": 1, "status": "Pending"}`. Errors: 401, 404, 422.
+- Nuxt 4.7 / Vue 3.
+- Tailwind CSS v4 via `@tailwindcss/vite`, plus scoped CSS.
+- Brand tokens: navy `#0F172A`, orange `#F59E0B`, off-white `#F8FAFC`, white `#FFFFFF`, slate `#334155`.
+- API client: `app/composables/usePrimaApi.js`.
+- API base URL: `NUXT_PUBLIC_API_BASE`, exposed as `runtimeConfig.public.apiBase`. Defaults to `/api`.
+- Set `NUXT_PUBLIC_API_BASE=https://your-api-host.example/api` in the frontend deployment environment when the API is hosted separately. Never put private secrets in a `NUXT_PUBLIC_*` variable.
 
-## Proposed entities
-users (id, email unique, password_hash, role), profiles (user_id FK), properties (id, owner_id FK, agent_id FK, title, type, price, location, status), property_images, favorites (user_id + property_id), inquiries, submissions, valuation_requests, reviews (author_id, target_type, target_id, rating 1-5, moderation_status), activity_logs.
+## Current demo-only data and security limitations
 
-## Integration order
-1. Authentication and server-side role checks (replace `useAuth.js`).
-2. Properties and image storage (replace `data/properties.js`).
-3. Submissions and admin approval (`usePropertySubmissions.js`).
-4. Favorites, inquiries, valuations (`useDemoAccount.js`).
-5. Profiles and reviews.
+| Frontend area | Current implementation | Backend replacement |
+|---|---|---|
+| Authentication / roles | `useAuth.js`, LocalStorage demo accounts and special demo email addresses | Server sessions or secure HttpOnly cookies; server-owned roles |
+| Customer favorites / inquiries / valuations | `useDemoAccount.js`, shared LocalStorage state | User-scoped database records |
+| Seller submissions | `usePropertySubmissions.js`, LocalStorage | Seller-owned submissions and admin review |
+| Property catalogue | `app/data/properties.js` plus published demo submissions | Property API and image storage |
+| Reviews | `useReviews.js`, LocalStorage | Server eligibility checks and moderation |
+| Profile photo | Browser-generated data URL | Validated image upload and object storage |
 
-## Checklist and tests
-- [ ] Sign-in verifies passwords; admin role is assigned only by the server.
-- [ ] Each user sees only their own favorites and inquiries.
-- [ ] Averages are calculated from reviews; self-reviews are rejected.
-- Compile check of edited files: PASS. Production build: FAIL to start here (native package mismatch). All browser workflows and responsive layouts: NOT TESTED.
+Important:
+- Demo registration currently does not send or store a password. Demo login does not verify a password.
+- Demo role checks run in the browser and are not authorization. A real backend must verify role and ownership on every protected request.
+- The current demo favorites, inquiries and submissions can be shared across accounts in the same browser because they use browser storage.
+- Seller-uploaded photo files are not persisted as actual image assets. The demo records filenames and uses a fallback image.
+- Demo agent data maps the sample Agent account to the sample agent record; real agent profiles and listing assignments must come from the backend.
+- Do not deploy the demo authentication or LocalStorage permissions as a production security model.
 
-## To decide
-Should Agent be a real role? Who can submit valuations? Who is eligible to review?
+## API client usage
 
-## Update: profiles, agent area, reviews
-- `/profile` edits name, phone, bio, photo and role fields, stored in `prima-accounts`. Backend: PATCH /profile and image upload.
-- `agent@prima.test` is a demo Agent mapped to the sample agent Maria Santos. Real listing assignment is needed.
-- Property and agent reviews are stored in `prima-reviews` with Pending, Approved or Rejected status. Checks are client-side only. Seller reviews are not built.
-- Proposed: PATCH /admin/reviews/:id (admin).
+Use `const api = usePrimaApi()` in Nuxt setup code. Example:
+
+```js
+const api = usePrimaApi()
+const properties = await api.get('/properties')
+const result = await api.post('/inquiries', {
+  propertyId: 123,
+  message: 'I would like to arrange a viewing.'
+})
+```
+
+The client sends cookies with requests (`credentials: 'include'`). For cross-origin deployments, configure CORS and cookie attributes deliberately. Prefer same-site secure HttpOnly session cookies; do not store access tokens in LocalStorage.
+
+## Proposed REST contract
+
+All endpoints are relative to the configured API base URL. Return JSON consistently. Use standard status codes: 200/201 success, 400 malformed request, 401 unauthenticated, 403 forbidden, 404 missing resource, 409 conflict, 422 validation error, 500 unexpected server error.
+
+### Authentication and profile
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| POST | `/auth/register` | Public | Create Customer or Seller account |
+| POST | `/auth/login` | Public | Verify credentials and create session |
+| POST | `/auth/logout` | Signed in | Revoke session |
+| GET | `/auth/me` | Signed in | Return current user and server-assigned role |
+| GET | `/profile` | Signed in | Read own profile |
+| PATCH | `/profile` | Signed in | Update own editable profile fields |
+
+Never accept a role from public registration or profile updates. Only trusted server-side administration may assign Admin or Agent roles.
+
+### Properties, images and agents
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/properties` | Public | Search/filter published listings |
+| GET | `/properties/:id` | Public | Read published property details |
+| GET | `/agents` | Public | Browse active agent profiles |
+| GET | `/agents/:id` | Public | Read agent profile |
+| POST | `/uploads/property-images` | Seller / Admin | Upload validated image and return stored asset metadata |
+
+Suggested property fields: `id`, `ownerId`, `agentId`, `title`, `description`, `listingPurpose` (Sale or Rent), `propertyType`, `price`, `currency`, `address`, `city`, `bedrooms`, `bathrooms`, `areaSqm`, `status`, `images[]`, `createdAt`, `updatedAt`.
+
+### Customer actions
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/favorites` | Customer | List own favorites |
+| PUT | `/favorites/:propertyId` | Customer | Save a property (idempotent) |
+| DELETE | `/favorites/:propertyId` | Customer | Remove a saved property |
+| GET | `/inquiries` | Customer / Admin | Customer sees own; Admin sees all |
+| POST | `/inquiries` | Customer | Submit inquiry |
+| PATCH | `/inquiries/:id` | Admin | Update status |
+| POST | `/valuations` | Public or signed-in (decide policy) | Request valuation |
+
+Inquiry creation should derive customer identity from the authenticated session, not trust a client-supplied `userId`. Example body: `{ "propertyId": 123, "message": "Can I arrange a viewing?" }`.
+
+### Seller and admin workflows
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/seller/submissions` | Seller | List own submissions |
+| POST | `/seller/submissions` | Seller | Create a pending listing submission |
+| GET | `/seller/submissions/:id` | Owning Seller / Admin | Read submission |
+| PATCH | `/seller/submissions/:id` | Owning Seller (editable fields only) | Update draft / requested revisions |
+| GET | `/admin/submissions` | Admin | List submissions |
+| PATCH | `/admin/submissions/:id` | Admin | Approve, reject, request revision or publish |
+
+Recommended status lifecycle: `Pending Review` → `Under Review` → `Approved` → `Published`; alternatively `Rejected` or `Needs Revision`. The backend must validate allowed transitions and write an audit trail.
+
+### Reviews
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/reviews?targetType=property&targetId=123` | Public | Read approved reviews |
+| POST | `/reviews` | Signed in, eligibility rules | Submit review |
+| PATCH | `/admin/reviews/:id` | Admin | Approve or reject |
+
+The server must enforce one-review rules, rating range 1–5, target validity, self-review restrictions and moderation state.
+
+## Suggested relational model
+
+- `users`: id, email (unique), password_hash, role, created_at, disabled_at
+- `profiles`: user_id (FK), first_name, last_name, phone, bio, avatar_url, role-specific public fields
+- `properties`: id, owner_id (FK), agent_id (FK nullable), title, description, purpose, type, price, address fields, specs, status, timestamps
+- `property_images`: id, property_id (FK), storage_key, public_url, sort_order
+- `favorites`: user_id (FK), property_id (FK), unique(user_id, property_id)
+- `inquiries`: id, customer_id (FK), property_id (FK), message, status, timestamps
+- `submissions`: id, seller_id (FK), property fields, status, admin_feedback, reviewed_by, timestamps
+- `valuation_requests`: id, requester_id (FK nullable), contact fields, property details, status, timestamps
+- `reviews`: id, author_id (FK), target_type, target_id, rating, body, moderation_status, timestamps
+- `activity_logs`: id, actor_id, action, entity_type, entity_id, metadata, created_at
+
+Use database foreign keys, unique constraints, indexes for search/status/owner lookups, and transactions for moderation/publishing.
+
+## Integration sequence
+
+1. Agree on the backend framework, database, hosting and API origin.
+2. Implement secure session authentication and server-side role/ownership checks. Replace the demo behavior in `useAuth.js`.
+3. Implement properties and image storage; replace static/demo listing sources.
+4. Implement seller submissions and admin moderation.
+5. Implement customer favorites, inquiries and valuation requests.
+6. Implement profiles, agent assignment and reviews.
+7. Add loading, empty, validation and API error states to each page; remove demo-only copy and demo credentials.
+8. Test each role against the API, including direct unauthorized requests (not only UI navigation).
+
+## Decisions required before backend implementation
+
+- Backend stack and database (e.g. Laravel + MySQL, Express/Nest + PostgreSQL, or Supabase).
+- Is Agent a separately provisioned role? Who can assign agents to listings?
+- Can anyone request a valuation, or must the user sign in?
+- Who is eligible to review a property or agent, and when?
+- Which fields and images may a Seller edit after approval/publication?
+- What is the required inquiry status workflow?
+
+## Acceptance checklist
+
+- [ ] Passwords are hashed by the backend; no password is stored in browser storage.
+- [ ] Session is secure, revocable and checked by the server.
+- [ ] Admin/Agent roles cannot be self-selected during registration.
+- [ ] Every protected API endpoint enforces role and record ownership.
+- [ ] Favorites and inquiries are isolated by authenticated user.
+- [ ] Only published properties are publicly visible.
+- [ ] Property images are uploaded to persistent object storage.
+- [ ] Admin moderation and publication are audited.
+- [ ] API errors and loading states are handled in the UI.
+- [ ] Production build and end-to-end role workflows pass.
