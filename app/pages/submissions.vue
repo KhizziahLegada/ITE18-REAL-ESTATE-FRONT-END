@@ -171,7 +171,7 @@ function statusMessage(status) {
 }
 
 .eyebrow {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -198,7 +198,7 @@ function statusMessage(status) {
 .submission-card {
   background: white;
   padding: 28px;
-  border: 1px solid #e9e5dd;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
 }
 
@@ -210,7 +210,7 @@ function statusMessage(status) {
 }
 
 .property-type {
-  color: #b78631;
+  color: #F59E0B;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -344,7 +344,7 @@ function statusMessage(status) {
 
 .feedback-note {
   background: #fff8eb;
-  border-left: 3px solid #b78631;
+  border-left: 3px solid #F59E0B;
 }
 
 .status-note strong,
