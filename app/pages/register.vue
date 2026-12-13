@@ -57,7 +57,7 @@ function submitRegistration() {
   <div class="auth-page">
     <section class="auth-card">
       <div class="auth-heading">
-        <p class="eyebrow">JOIN PRIMA ESTATE</p>
+        <p class="eyebrow">JOIN ATELIER ESTATE</p>
         <h1>Create your account.</h1>
         <p>Start your next property journey with us.</p>
       </div>
