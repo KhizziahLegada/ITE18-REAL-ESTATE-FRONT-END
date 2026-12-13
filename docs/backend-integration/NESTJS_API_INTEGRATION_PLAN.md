@@ -1,111 +1,141 @@
-# Atelier Estate frontend ↔ NestJS API integration plan
+# Atelier Estate — Nuxt frontend and NestJS integration plan
 
-## Confirmed project stack
+Last reviewed: 2026-12-13
 
-- Frontend: Nuxt 4 / Vue 3 / Tailwind CSS
+## 1. Confirmed project stack
+
+- Frontend: Nuxt 4, Vue 3, Tailwind CSS v4
 - Backend: NestJS
 - Database: PostgreSQL hosted on Neon
 - Backend deployment: Render
 
-The backend is still under development. This document is a frontend integration checklist and a proposed API contract, **not a claim that these endpoints already exist**. The backend team should confirm endpoint names, payloads, response shapes, validation rules, and authentication before implementation.
+The backend is still under development. This is an integration plan, not a statement that the API already exists. The route names and payload examples in the companion handoff are proposals and must be confirmed by the backend team.
 
-## Integration principles
+## 2. Integration principles
 
-1. Keep the current Nuxt pages and user experience.
-2. Keep the existing LocalStorage demo workflows usable until the API is deployed.
-3. Put HTTP requests in composables/service modules, not directly throughout page templates.
-4. Do not trust frontend role checks for security. NestJS must authenticate users and enforce role, ownership, and permissions on every protected operation.
-5. Do not store passwords in the browser. Use the authentication/session approach agreed by the backend team.
-6. Do not put database credentials, JWT signing secrets, or private API keys in Nuxt public runtime config or a `.env` file committed to Git.
+1. Preserve the approved Atelier Estate page layouts and user experience while replacing demo data sources.
+2. Keep demo workflows usable until the backend contract is ready, then migrate one feature at a time.
+3. Put HTTP calls in composables/service modules rather than duplicating fetch logic in page components.
+4. Treat NestJS as the authority for authentication, roles, ownership, and validation.
+5. Never store plaintext passwords, database credentials, JWT signing secrets, or private API keys in the browser.
+6. Keep the difference between demo mode and live API mode clear in code and documentation.
 
-## Frontend configuration
+## 3. Frontend API configuration
 
-The frontend has a shared client at `app/composables/usePrimaApi.js`.
+The shared HTTP client is `app/composables/useAtelierApi.js`.
 
-Local environment example:
+Environment variables:
 
 ```env
-NUXT_PUBLIC_API_BASE=https://your-render-service.onrender.com/api
-NUXT_PUBLIC_API_CREDENTIALS=same-origin
+NUXT_PUBLIC_API_BASE=https://YOUR-RENDER-SERVICE.onrender.com/api
+NUXT_PUBLIC_API_CREDENTIALS=include
 ```
 
-The API base URL must include the route prefix confirmed by the NestJS team (the example uses `/api`). The credentials setting is configurable and currently defaults to `same-origin`. For cross-origin cookie sessions, set `NUXT_PUBLIC_API_CREDENTIALS=include` and configure exact-origin CORS plus secure HttpOnly cookie attributes. For bearer-token authentication, the client can attach an Authorization header once the agreed login/refresh flow is known. For bearer-token authentication, the client can attach an Authorization header once the agreed login/refresh flow is known.
+The API base URL must include the prefix agreed with the NestJS team. The default for local demo mode is `/api`.
 
-## Proposed feature-to-API map
+For cross-origin cookie sessions:
+- Set credentials to `include`.
+- Configure CORS for the exact deployed frontend origin and allow credentials.
+- Use secure, HttpOnly, appropriately scoped cookies and the agreed CSRF protection.
+- Do not use wildcard CORS for credentialed requests.
 
-These are suggested resource routes only. The NestJS team must confirm or adjust them.
+If the backend chooses bearer-token authentication instead, document token expiry, refresh, storage, and logout behavior before implementing it. Do not casually store long-lived access or refresh tokens in LocalStorage.
 
-| Atelier Estate feature | Suggested operations |
-| --- | --- |
-| Authentication | register, login, current user, logout, refresh/session |
-| Profile | get and update current user's profile |
-| Properties | list/search/filter, property details, create/update, publish status |
-| Agents | list agents, agent details |
-| Favorites | list current user's favorites, add favorite, remove favorite |
-| Inquiries | create inquiry, list own inquiries, admin/agent inquiry queue, update status |
-| Seller submissions | create submission, list own submissions, edit/cancel submission |
-| Admin moderation | list pending submissions, approve/reject/publish |
-| Valuation | submit valuation request, list own requests |
-| Reviews | list reviews, submit review, moderation/approval |
+## 4. Feature migration map
 
-Possible REST shape (illustrative only):
+| Frontend feature | Current demo source | API work |
+|---|---|---|
+| Login, registration, current user | `useAuth.js` | Register, login, logout, current-user/session |
+| Profile | `useAuth.js` and demo state | Read/update authenticated profile |
+| Property list/detail | Sample catalogue and demo submissions | Public property list, filters, detail |
+| Favorites | `useDemoAccount.js` | List/add/remove current user's favorites |
+| Inquiries | `useDemoAccount.js` | Create inquiry, list authorized inquiries, update permitted status |
+| Seller submissions | `usePropertySubmissions.js` | Create/list/update own submissions; Admin review |
+| Agent workspace | Sample agent data and demo assignment | Agent profile, listing assignments, authorized inquiry queue |
+| Reviews | `useReviews.js` | List approved, submit eligible, Admin moderate |
+| Valuation | Demo form/state | Create valuation request; ownership/access policy to confirm |
+| Property images | Sample URLs and browser file selection | Upload validated files and persist storage metadata |
 
-- `GET /properties`
-- `GET /properties/:id`
-- `GET /agents`
-- `GET /agents/:id`
-- `POST /auth/register`
-- `POST /auth/login`
-- `GET /auth/me`
-- `POST /auth/logout`
-- `GET /users/me`
-- `PATCH /users/me`
-- `GET /favorites`
-- `POST /favorites`
-- `DELETE /favorites/:propertyId`
-- `POST /inquiries`
-- `GET /inquiries/mine`
-- `PATCH /inquiries/:id/status`
-- `POST /property-submissions`
-- `GET /property-submissions/mine`
-- `GET /admin/property-submissions`
-- `PATCH /admin/property-submissions/:id/review`
-- `POST /valuations`
-- `GET /reviews`
-- `POST /reviews`
+## 5. Recommended implementation order
 
-## Data contract questions for the backend team
+### Phase 1 — agree on the contract
+Backend team supplies:
+- Render API URL and Swagger/OpenAPI URL
+- API prefix and endpoint inventory
+- Authentication method and current-user response
+- Canonical role names/IDs and permission matrix
+- DTOs, validation rules, error format, pagination, and filtering conventions
+- Image upload provider and limits
+- CORS and deployment settings
 
-Before connecting a feature, obtain:
+### Phase 2 — authentication and profile
+- Implement secure registration and login.
+- Return the authenticated user and server-assigned role.
+- Implement logout/session revocation and current-user lookup.
+- Replace the demo `useAuth.js` behavior.
+- Confirm direct URL navigation and unauthorized API access are denied server-side.
 
-- Render base URL and Swagger/OpenAPI URL.
-- Authentication type and exact login, logout, refresh, and current-user behavior.
-- User roles and the canonical role names/IDs.
-- Property fields, image upload approach, listing statuses, and sale/rent values.
-- Pagination, sorting, filtering, and search query conventions.
-- Request/response examples and validation/error response format.
-- CORS origins allowed for the deployed Nuxt frontend.
-- Whether IDs are numeric or UUID strings.
-- Which role can access each operation.
+### Phase 3 — public property discovery
+- Connect property list, search/filter, and property detail.
+- Standardize Sale/Rent purpose values and listing statuses.
+- Connect image metadata and persistent image URLs.
+- Ensure only Published listings are public.
 
-## Current demo-mode boundary
+### Phase 4 — customer and seller workflows
+- Connect profile updates, favorites, and inquiries.
+- Connect seller submissions and seller-owned submission history.
+- Add Admin review, feedback, approval/rejection, and publication actions.
+- Confirm ownership and allowed status transitions.
 
-The existing authentication, favorites, inquiries, submissions, valuation requests, and reviews still use browser-side demo/localStorage state. The shared API client is a transport foundation only; pages have not yet been migrated to live API calls. Keep this distinction clear during demos and documentation.
+### Phase 5 — agents, valuations, and reviews
+- Connect agent profiles and listing assignments.
+- Define which inquiry actions Agents may perform.
+- Connect valuation request creation.
+- Implement review eligibility, submission, and moderation.
 
-## Suggested integration order
+### Phase 6 — verification and release
+- Add loading, empty, validation, retry, and server-error states.
+- Test each role with separate accounts.
+- Test direct API calls with missing/incorrect roles and non-owned record IDs.
+- Verify CORS, secure cookies or token handling, and production environment variables.
+- Run production build and end-to-end tests.
 
-1. Confirm API base URL, authentication, and user response shape.
-2. Connect login/register/current-user and verify protected-route behavior.
-3. Connect property list and property detail.
-4. Connect favorites and inquiries.
-5. Connect seller submissions and admin moderation.
-6. Connect profiles, valuation requests, agents, and reviews.
-7. Test permissions and ownership using separate customer, seller, agent, and admin accounts.
+## 6. Contract and ownership rules
 
-## Definition of done
+Use the route proposal and schema guidance in [BACKEND_HANDOFF.md](BACKEND_HANDOFF.md). Agree on one canonical route and response shape per feature before writing frontend integration code.
 
-- Demo mode still works when no API URL is configured.
-- Live mode uses the confirmed NestJS endpoints.
-- Loading, empty, validation, and server-error states are handled.
-- Protected API operations are enforced by NestJS, not only Nuxt middleware.
-- No passwords, signing secrets, or database credentials are stored in frontend code.
+Minimum security expectations:
+- Public registration may create Customer or Seller only.
+- Admin and Agent roles are assigned by trusted staff/server processes.
+- The server derives user identity from the authenticated session.
+- Customers can access only their own private profile, favorites, and inquiries.
+- Sellers can access only their own submissions.
+- Agents can access only assigned properties and explicitly permitted inquiries.
+- Admin actions are authorized and audited.
+- Reviews are validated and moderated server-side.
+
+## 7. Demo-mode boundary
+
+Until live endpoints are implemented, the following remain browser-side demonstrations:
+- Authentication and role selection
+- Profile changes
+- Favorites and inquiries
+- Seller submissions and moderation state
+- Review creation/moderation
+- Sample property and agent data
+
+The shared API client is ready as a transport foundation, but it does not make these workflows live. Existing legacy LocalStorage keys are retained to avoid losing demo data during the rebrand.
+
+## 8. Definition of done
+
+- [ ] Backend API URL, Swagger docs, and contract are confirmed.
+- [ ] Login/register/current-user/logout use real NestJS authentication.
+- [ ] All role and ownership checks are enforced by NestJS.
+- [ ] Public property pages use published API data.
+- [ ] Customer favorites and inquiries are persistent and user-scoped.
+- [ ] Seller submissions and Admin moderation are persistent and audited.
+- [ ] Agent assignments and review eligibility are enforced server-side.
+- [ ] Image upload uses persistent object storage and server validation.
+- [ ] Frontend handles loading, empty, validation, and server-error responses.
+- [ ] Unauthorized direct API requests are rejected.
+- [ ] Production build and end-to-end role workflows pass.
