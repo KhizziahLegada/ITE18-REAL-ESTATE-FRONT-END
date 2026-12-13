@@ -25,11 +25,11 @@ The frontend has a shared client at `app/composables/usePrimaApi.js`.
 Local environment example:
 
 ```env
-NUXT_PUBLIC_API_BASE=https://your-render-service.onrender.com
+NUXT_PUBLIC_API_BASE=https://your-render-service.onrender.com/api
 NUXT_PUBLIC_API_CREDENTIALS=same-origin
 ```
 
-The credentials setting is configurable. Keep the default until the backend team confirms its session strategy. For cross-origin cookie sessions, the backend must configure CORS and cookie attributes correctly, and the frontend may need `include`. For bearer-token authentication, the client can attach an Authorization header once the agreed login/refresh flow is known.
+The API base URL must include the route prefix confirmed by the NestJS team (the example uses `/api`). The credentials setting is configurable and currently defaults to `same-origin`. For cross-origin cookie sessions, set `NUXT_PUBLIC_API_CREDENTIALS=include` and configure exact-origin CORS plus secure HttpOnly cookie attributes. For bearer-token authentication, the client can attach an Authorization header once the agreed login/refresh flow is known. For bearer-token authentication, the client can attach an Authorization header once the agreed login/refresh flow is known.
 
 ## Proposed feature-to-API map
 
