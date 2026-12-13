@@ -162,7 +162,7 @@ function statusClass(status) {
     </div>
 
     <div class="dashboard-footer">
-      <p>Prima Estate · Your trusted property partner.</p>
+      <p>Atelier Estate · Your trusted property partner.</p>
       <button @click="logout">Sign Out</button>
     </div>
   </section>
