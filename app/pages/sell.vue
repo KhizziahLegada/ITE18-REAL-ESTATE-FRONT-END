@@ -69,7 +69,8 @@ function submitValuation() {
   if (
     !propertyAddress.value.trim() ||
     !propertyType.value ||
-    !bedrooms.value ||
+    bedrooms.value === '' ||
+    bedrooms.value === null ||
     !email.value.trim()
   ) {
     error.value = 'Please complete all fields.'
@@ -166,7 +167,8 @@ function submitListing() {
     !listing.address.trim() ||
     !listing.type ||
     !listing.price ||
-    !listing.bedrooms ||
+    listing.bedrooms === '' ||
+    listing.bedrooms === null ||
     !listing.bathrooms ||
     !listing.area ||
     !listing.description.trim() ||
@@ -518,15 +520,16 @@ onBeforeUnmount(() => {
             <div class="form-row three-columns">
               <div class="form-group">
                 <label for="listingBedrooms">Bedrooms</label>
-                <select id="listingBedrooms" v-model="listing.bedrooms" required>
-                  <option value="" disabled>Select</option>
-                  <option>Studio</option>
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                  <option>5+</option>
-                </select>
+                <input
+                  id="listingBedrooms"
+                  v-model.number="listing.bedrooms"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="1"
+                  placeholder="Enter number of bedrooms (0 for studio)"
+                  required
+                />
               </div>
 
               <div class="form-group">
