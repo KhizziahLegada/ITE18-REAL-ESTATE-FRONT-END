@@ -97,136 +97,15 @@ function submitLogin() {
 </template>
 
 <style scoped>
-.auth-page {
-  min-height: 75vh;
-  background: var(--cream);
-  padding: 65px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 470px;
-  padding: 45px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 15px 45px rgba(20, 34, 56, 0.08);
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.auth-heading h1 {
-  color: var(--navy);
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  margin-bottom: 12px;
-}
-
-.auth-heading > p:last-child {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 30px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #e1e5e9;
-  border-radius: 5px;
-  outline: none;
-  font: inherit;
-  font-size: 13px;
-}
-
-.form-group input:focus {
-  border-color: var(--gold);
-}
-
-.password-field {
-  display: flex;
-  align-items: center;
-  border: 1px solid #e1e5e9;
-  border-radius: 5px;
-}
-
-.password-field input {
-  border: none;
-}
-
-.show-password {
-  border: none;
-  background: none;
-  color: var(--navy);
-  cursor: pointer;
-  padding: 10px;
-  font-size: 12px;
-}
-
-.auth-button {
-  width: 100%;
-  padding: 15px;
-  background: var(--navy);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 5px;
-}
-
-.auth-button:hover {
-  background: var(--navy-light);
-}
-
-.auth-switch {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 25px;
-}
-
-.auth-switch a {
-  color: #b78631;
-  font-weight: 700;
-}
-
-.demo-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 22px;
-}
-
-.error-message {
-  color: #b42318;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 500px) {
-  .auth-card {
-    padding: 30px 22px;
-  }
-}
+.auth-page{min-height:78vh;padding:55px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F8FAFC 0%,#EEF2F7 100%)}
+.auth-card{width:100%;max-width:470px;padding:42px;background:white;border:1px solid #E2E8F0;box-shadow:0 22px 65px #0F172A12}
+.eyebrow{color:#D97706;font-size:9px;letter-spacing:2px;font-weight:900;margin-bottom:13px}
+.auth-heading h1{color:#0F172A;font:500 34px/1.15 'Playfair Display',serif;margin-bottom:11px}.auth-heading>p:last-child{color:#64748B;font-size:11px;line-height:1.7;margin-bottom:27px}
+.form-group{margin-bottom:17px}.form-group label{display:block;color:#334155;font-size:10px;font-weight:800;margin-bottom:7px}
+.form-group input{width:100%;padding:13px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:inherit;font-size:11px;outline:none}.form-group input:focus{border-color:#F59E0B;box-shadow:0 0 0 3px #F59E0B20}
+.password-field{display:flex;align-items:center;border:1px solid #CBD5E1;background:#F8FAFC}.password-field input{border:0;background:transparent}.show-password{padding:10px;border:0;background:transparent;color:#B45309;font-size:10px;font-weight:800;cursor:pointer}
+.auth-button{width:100%;padding:14px;background:#F59E0B;color:#0F172A;border:0;font-size:10px;font-weight:900;cursor:pointer;transition:.2s}.auth-button:hover{background:#FBBF24}
+.auth-switch{text-align:center;color:#64748B;font-size:10px;margin-top:22px}.auth-switch a{color:#B45309;font-weight:900}.demo-note{text-align:center;color:#94A3B8;font-size:9px;line-height:1.6;margin-top:17px}
+.error-message{padding:10px;background:#FEF2F2;color:#991B1B;font-size:10px;margin-bottom:12px}
+@media(max-width:500px){.auth-card{padding:28px 21px}.auth-heading h1{font-size:29px}}
 </style>
