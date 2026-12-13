@@ -68,7 +68,7 @@ const agents = [
 }
 
 .agents-heading > p {
-  color: #bd8731;
+  color: #F59E0B;
   letter-spacing: 3px;
   font-size: 12px;
   font-weight: 700;
@@ -76,12 +76,12 @@ const agents = [
 
 .agents-heading h1 {
   font: 42px 'Playfair Display', serif;
-  color: #142238;
+  color: #0F172A;
   margin: 12px 0;
 }
 
 .agents-heading span {
-  color: #7c8795;
+  color: #64748B;
 }
 
 .agents-grid {
@@ -95,7 +95,7 @@ const agents = [
   padding: 35px 20px;
   text-align: center;
   border-radius: 8px;
-  box-shadow: 0 5px 25px #14223812;
+  box-shadow: 0 5px 25px #0F172A12;
 }
 
 .agent-avatar {
@@ -106,22 +106,22 @@ const agents = [
   margin: 0 auto 20px;
   border-radius: 50%;
   background: #e9dfce;
-  color: #142238;
+  color: #0F172A;
   font: 25px 'Playfair Display', serif;
 }
 
 .agent-card h2 {
-  color: #142238;
+  color: #0F172A;
   font-size: 19px;
 }
 
 .agent-card p {
-  color: #bd8731;
+  color: #F59E0B;
   margin: 8px 0;
 }
 
 .agent-card small {
-  color: #7c8795;
+  color: #64748B;
 }
 
 .agent-card button {
@@ -129,7 +129,7 @@ const agents = [
   width: 100%;
   margin-top: 22px;
   padding: 12px;
-  background: #142238;
+  background: #0F172A;
   color: white;
   border: none;
   border-radius: 4px;
