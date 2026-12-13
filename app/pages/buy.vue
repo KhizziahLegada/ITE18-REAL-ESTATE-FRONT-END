@@ -24,7 +24,7 @@ const publishedProperties = computed(() =>
       description: item.description,
       images: [properties[0]?.images?.[0]],
       agent: {
-        name: 'Prima Estate Seller',
+        name: 'Atelier Estate Seller',
         role: 'Property Owner',
         email: item.contactEmail,
         phone: ''
@@ -80,7 +80,7 @@ function handleFavorite(propertyId) {
     <section class="catalog-section">
       <div class="section-top">
         <div>
-          <p class="section-label">PRIMA ESTATE COLLECTION</p>
+          <p class="section-label">ATELIER ESTATE COLLECTION</p>
           <h2>Properties for Sale</h2>
         </div>
 
