@@ -22,7 +22,7 @@ const pendingInquiries = computed(() => inquiries.value.filter(item => (item.sta
   <main class="agent-dashboard">
     <header class="agent-welcome">
       <div>
-        <p class="agent-kicker">PRIMA ESTATE / PROFESSIONAL PORTAL</p>
+        <p class="agent-kicker">ATELIER ESTATE / PROFESSIONAL PORTAL</p>
         <h1>Good day, {{ user?.firstName || 'Agent' }}.</h1>
         <p>Your assigned property activity and customer inquiries at a glance.</p>
       </div>
