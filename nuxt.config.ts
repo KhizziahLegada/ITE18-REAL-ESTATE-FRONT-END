@@ -16,7 +16,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || '/api',
-      apiCredentials: process.env.NUXT_PUBLIC_API_CREDENTIALS || 'same-origin'
+      apiCredentials: process.env.NUXT_PUBLIC_API_CREDENTIALS || 'same-origin',
+      authMode: process.env.NUXT_PUBLIC_AUTH_MODE || 'demo'
     }
   },
   vite: {
