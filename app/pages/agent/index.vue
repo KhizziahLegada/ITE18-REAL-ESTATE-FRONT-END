@@ -116,7 +116,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
       <div v-else class="agent-empty"><strong>No inquiries yet</strong><p>Customer messages about your assigned listings will appear here.</p></div>
     </section>
 
-    <section class="agent-panel agent-reviews">
+    <section v-if="!backendEnabled" class="agent-panel agent-reviews">
       <div class="agent-section-head"><div><p class="agent-kicker">CLIENT FEEDBACK</p><h2>Agent reviews</h2></div></div>
       <ReviewSection target="agent:Maria Santos" own />
     </section>
