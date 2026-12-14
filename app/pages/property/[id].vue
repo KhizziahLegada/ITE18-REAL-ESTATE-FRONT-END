@@ -5,7 +5,7 @@ import { properties as demoProperties } from '~/data/properties'
 const route = useRoute()
 const { properties: catalogProperties, loading: catalogLoading, error: catalogError, isBackendMode, refresh: refreshProperties } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
-const { isFavorite, toggleFavorite } = useDemoAccount()
+const { isFavorite, toggleFavorite } = useFavoriteProperties()
 const { isLoggedIn, user } = useAuth()
 const ownListing = computed(() => submissions.value.some(item =>
   `seller-${item.id}` === String(route.params.id) && item.userId === user.value?.id))
