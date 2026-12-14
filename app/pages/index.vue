@@ -1,17 +1,16 @@
 <script setup>
-import { properties } from '~/data/properties'
+import { properties as demoProperties } from '~/data/properties'
 
+const { properties: catalogProperties, loading, error, isBackendMode } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
 const search = ref('')
 const category = ref('All')
 
-// Only administrator-published seller submissions are visible to visitors.
+// Seller submissions remain local demonstration data, not backend listings.
 const publishedSellerProperties = computed(() =>
   submissions.value
-    .filter(item =>
-      item.status?.trim() === 'Published' &&
-      ['Sale', 'Rent', undefined, null, ''].includes(item.listingPurpose)
-    )
+    .filter(item => item.status?.trim() === 'Published' &&
+      ['Sale', 'Rent', undefined, null, ''].includes(item.listingPurpose))
     .map(item => ({
       id: `seller-${item.id}`,
       title: item.title,
@@ -21,37 +20,28 @@ const publishedSellerProperties = computed(() =>
       bedrooms: item.bedrooms,
       bathrooms: item.bathrooms,
       area: item.area,
-      images: [properties[0]?.images?.[0]],
+      images: [demoProperties[0]?.images?.[0]],
       description: item.description
     }))
 )
 
 const allProperties = computed(() => {
-  const uniqueSellerProperties = publishedSellerProperties.value.filter(
-    sellerProperty =>
-      !properties.some(staticProperty =>
-        staticProperty.title?.trim().toLowerCase() ===
-          sellerProperty.title?.trim().toLowerCase() &&
-        staticProperty.location?.trim().toLowerCase() ===
-          sellerProperty.location?.trim().toLowerCase()
-      )
+  if (isBackendMode.value) return catalogProperties.value
+  const uniqueSellerProperties = publishedSellerProperties.value.filter(sellerProperty =>
+    !demoProperties.some(staticProperty =>
+      staticProperty.title?.trim().toLowerCase() === sellerProperty.title?.trim().toLowerCase() &&
+      staticProperty.location?.trim().toLowerCase() === sellerProperty.location?.trim().toLowerCase()
+    )
   )
-
-  return [...properties, ...uniqueSellerProperties]
+  return [...demoProperties, ...uniqueSellerProperties]
 })
 
 const filteredProperties = computed(() => {
   const keyword = search.value.trim().toLowerCase()
-
   return allProperties.value.filter(property => {
-    const matchesSearch =
-      property.title.toLowerCase().includes(keyword) ||
+    const matchesSearch = property.title.toLowerCase().includes(keyword) ||
       property.location.toLowerCase().includes(keyword)
-
-    const matchesCategory =
-      category.value === 'All' ||
-      property.type === category.value
-
+    const matchesCategory = category.value === 'All' || property.type === category.value
     return matchesSearch && matchesCategory
   })
 })
