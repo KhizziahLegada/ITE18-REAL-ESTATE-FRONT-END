@@ -13,11 +13,11 @@ node_modules
 logs
 *.log
 
+# Local environment files (keep only the example template)
+!.env.example
+
 # Misc
 .DS_Store
 .fleet
 .idea
-
-# Local env files
-!.env.example
 config.bat
