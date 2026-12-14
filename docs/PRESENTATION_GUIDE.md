@@ -43,11 +43,12 @@ Use one browser and the same browser storage throughout the demonstration. Do no
 1. Log out, then sign in using the Admin demo account listed in the README.
 2. Open the Admin Dashboard.
 3. Review the Seller submission and optionally add feedback.
-4. Choose **Approve**.
-5. Show that approval does not immediately make the listing public.
-6. Select **Publish** for the approved submission.
-7. Open the public homepage, Buy, or Rent page and locate the published Seller listing.
-8. Open Admin Inquiry Management and update the Customer inquiry status.
+4. Choose **Mark Under Review** to demonstrate the review-in-progress status.
+5. Open the submission again and choose **Approve**.
+6. Show that approval does not immediately make the listing public.
+7. Select **Publish** for the approved submission.
+8. Open the public homepage, Buy, or Rent page and locate the published Seller listing.
+9. Open Admin Inquiry Management and update the Customer inquiry status.
 
 ### E. Return to Customer (optional)
 

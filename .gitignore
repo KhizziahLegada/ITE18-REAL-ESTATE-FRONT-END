@@ -14,8 +14,6 @@ logs
 *.log
 
 # Local environment files (keep only the example template)
-.env
-.env.*
 !.env.example
 
 # Misc
