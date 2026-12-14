@@ -26,7 +26,8 @@ const form = reactive({
   parking_spaces: '',
   year_built: '',
   is_furnished: false,
-  amenities: ''
+  amenities: '',
+  image_url: ''
 })
 
 async function loadLookups() {
@@ -79,9 +80,16 @@ async function createListing() {
     }, { token: accessToken.value })
 
     const created = response?.data || response
+    const propertyId = created?.id || created?.property_id
+    if (form.image_url.trim() && propertyId) {
+      await api.post('/properties/' + propertyId + '/images', {
+        url: form.image_url.trim(),
+        is_primary: true
+      }, { token: accessToken.value })
+    }
     success.value = 'Property listing created successfully.'
     await refreshProperties()
-    await navigateTo('/property/' + (created?.id || created?.property_id || ''))
+    if (propertyId) await navigateTo('/property/' + propertyId)
   } catch (cause) {
     error.value = cause?.data?.message || cause?.message || 'Unable to create this property listing.'
   } finally {
@@ -110,6 +118,7 @@ onMounted(loadLookups)
         <h2>Property information</h2>
         <label>Listing title <input v-model.trim="form.title" required maxlength="150"></label>
         <label>Full address <input v-model.trim="form.address" required maxlength="255"></label>
+        <label>Primary image URL (optional) <input v-model.trim="form.image_url" type="url" placeholder="https://example.com/property-photo.jpg"></label>
         <label>Description <textarea v-model.trim="form.description" required rows="5"></textarea></label>
         <div class="form-grid">
           <label>Price (PHP) <input v-model.number="form.price" type="number" min="0" step="0.01" required></label>
