@@ -5,7 +5,7 @@ definePageMeta({
   role: 'Admin'
 })
 
-const { user, logout } = useAuth()
+const { user, logout, backendEnabled } = useAuth()
 const { submissions } = usePropertySubmissions()
 
 const selectedSubmission = ref(null)
@@ -120,7 +120,9 @@ function listingPurpose(item) {
       </NuxtLink>
     </nav>
 
-    <section class="stats-grid">
+    <p v-if="backendEnabled" class="backend-notice" role="status">The connected API currently supports account and inquiry operations, but does not provide seller submission review, publishing, or review-moderation endpoints. Those demo-only controls are hidden in backend mode.</p>
+
+    <section v-if="!backendEnabled" class="stats-grid">
       <article class="stat-card">
         <span>Total Submissions</span>
         <strong>{{ submissions.length }}</strong>
@@ -157,7 +159,7 @@ function listingPurpose(item) {
       </article>
     </section>
 
-    <section class="submissions-section">
+    <section v-if="!backendEnabled" class="submissions-section">
       <div class="section-heading">
         <div>
           <p class="eyebrow">PROPERTY MANAGEMENT</p>
@@ -243,7 +245,7 @@ function listingPurpose(item) {
       </div>
     </section>
 
-    <section v-if="selectedSubmission" class="review-panel">
+    <section v-if="!backendEnabled && selectedSubmission" class="review-panel">
       <div class="review-heading">
         <div>
           <p class="eyebrow">SUBMISSION REVIEW</p>
@@ -321,11 +323,12 @@ function listingPurpose(item) {
         Approved properties must be published separately before becoming public listings.
       </p>
     </section>
-    <ReviewModeration />
+    <ReviewModeration v-if="!backendEnabled" />
   </main>
 </template>
 
 <style scoped>
+.backend-notice{max-width:1220px;margin:0 auto 22px;padding:15px;background:#FFFBEB;border-left:3px solid #F59E0B;color:#78350F;font-size:11px;line-height:1.7}
 .admin-page{min-height:85vh;padding:58px 6%;background:#F8FAFC;color:#0F172A}
 .admin-header,.admin-navigation,.stats-grid,.submissions-section{max-width:1220px;margin-left:auto;margin-right:auto}
 .admin-header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
