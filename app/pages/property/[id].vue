@@ -3,7 +3,7 @@
 import { properties as demoProperties } from '~/data/properties'
 
 const route = useRoute()
-const { properties: catalogProperties, loading: catalogLoading, error: catalogError, isBackendMode } = usePropertyCatalog()
+const { properties: catalogProperties, loading: catalogLoading, error: catalogError, isBackendMode, refresh: refreshProperties } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
 const { isFavorite, toggleFavorite } = useDemoAccount()
 const { isLoggedIn, user } = useAuth()
@@ -82,7 +82,7 @@ watch(() => route.params.id, () => { selectedImage.value = 0 })
   <section v-else-if="isBackendMode && catalogError" class="not-found">
     <h1>Unable to load property</h1>
     <p>{{ catalogError }}</p>
-    <button type="button" @click="() => usePropertyCatalog().refresh()">Try again</button>
+    <button type="button" @click="refreshProperties">Try again</button>
   </section>
 
   <section v-else-if="property" class="details-page">
