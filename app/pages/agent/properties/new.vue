@@ -81,13 +81,18 @@ async function createListing() {
 
     const created = response?.data || response
     const propertyId = created?.id || created?.property_id
+    let imageWarning = ''
     if (form.image_url.trim() && propertyId) {
-      await api.post('/properties/' + propertyId + '/images', {
-        url: form.image_url.trim(),
-        is_primary: true
-      }, { token: accessToken.value })
+      try {
+        await api.post('/properties/' + propertyId + '/images', {
+          url: form.image_url.trim(),
+          is_primary: true
+        }, { token: accessToken.value })
+      } catch (imageError) {
+        imageWarning = ' The listing was created, but its image could not be saved: ' + (imageError?.data?.message || imageError?.message || 'Please check the image URL.')
+      }
     }
-    success.value = 'Property listing created successfully.'
+    success.value = 'Property listing created successfully.' + imageWarning
     await refreshProperties()
     if (propertyId) await navigateTo('/property/' + propertyId)
   } catch (cause) {
