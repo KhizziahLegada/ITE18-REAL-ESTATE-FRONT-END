@@ -58,7 +58,7 @@ function statusClass(status) { return (status || 'Pending').toLowerCase().replac
       <p>Review the property inquiries you have submitted.</p>
     </div>
 
-    <div v-if="inquiryHistory.length" class="history-list">
+    <p v-if="error" role="alert">{{ error }}</p><p v-if="loading" role="status">Loading your inquiries...</p><div v-if="inquiryHistory.length" class="history-list">
       <article
         v-for="inquiry in inquiryHistory"
         :key="inquiry.id"
@@ -93,7 +93,7 @@ function statusClass(status) { return (status || 'Pending').toLowerCase().replac
       </article>
     </div>
 
-    <div v-else class="empty-state">
+    <div v-else-if="!loading" class="empty-state">
       <h2>No inquiry records yet</h2>
       <p>Your submitted inquiries will appear here.</p>
       <NuxtLink to="/buy">Browse Properties</NuxtLink>
