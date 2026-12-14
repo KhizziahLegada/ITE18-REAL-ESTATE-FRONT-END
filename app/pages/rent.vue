@@ -1,40 +1,13 @@
 
 <script setup>
-import { properties } from '~/data/properties'
-
-const { submissions } = usePropertySubmissions()
+const { properties: catalogProperties, loading, error } = usePropertyCatalog()
 const { isFavorite, toggleFavorite } = useDemoAccount()
 const { isLoggedIn } = useAuth()
 
-const fallbackImage = properties.find(
-  property => property.type === 'For Rent'
-)?.images?.[0] || properties[0]?.images?.[0]
+const fallbackImage = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
+const rentalProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Rent'))
 
-const publishedSellerRentals = computed(() =>
-  submissions.value
-    .filter(item =>
-      item.listingPurpose === 'Rent' &&
-      item.status?.trim() === 'Published'
-    )
-    .map(item => ({
-      id: `seller-${item.id}`,
-      title: item.title,
-      location: item.address,
-      price: Number(item.price),
-      bedrooms: item.bedrooms,
-      bathrooms: item.bathrooms,
-      area: item.area,
-      images: [fallbackImage],
-      leaseDuration: item.leaseDuration || ''
-    }))
-)
-
-const rentalProperties = computed(() => [
-  ...properties.filter(property => property.type === 'For Rent'),
-  ...publishedSellerRentals.value
-])
-
-const formatPrice = (price) =>
+const formatPrice = price =>
   new Intl.NumberFormat('en-PH', {
     style: 'currency',
     currency: 'PHP',
@@ -42,10 +15,7 @@ const formatPrice = (price) =>
   }).format(price)
 
 function handleFavorite(propertyId) {
-  if (!isLoggedIn.value) {
-    return navigateTo('/login?redirect=/rent')
-  }
-
+  if (!isLoggedIn.value) return navigateTo('/login?redirect=/rent')
   toggleFavorite(propertyId)
 }
 </script>
