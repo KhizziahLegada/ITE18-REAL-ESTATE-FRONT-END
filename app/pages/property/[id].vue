@@ -205,7 +205,7 @@ watch(() => route.params.id, () => { selectedImage.value = 0 })
         </p>
       </aside>
     </div>
-    <ReviewSection :key="route.params.id" :target="`property:${route.params.id}`" :own="ownListing" />
+    <ReviewSection v-if="!isBackendMode" :key="route.params.id" :target="`property:${route.params.id}`" :own="ownListing" />
   </section>
 
   <section v-else class="not-found">
