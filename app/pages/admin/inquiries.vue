@@ -6,45 +6,80 @@ definePageMeta({
 })
 
 const { account, updateInquiryStatus } = useDemoAccount()
+const { backendEnabled, accessToken } = useAuth()
+const api = useAtelierApi()
+const backendInquiries = ref([])
+const backendStatusOptions = ref([])
+const loading = ref(false)
+const error = ref('')
 
-const inquiries = computed(() =>
-  [...account.value.inquiries].sort(
-    (a, b) => new Date(b.date) - new Date(a.date)
-  )
+async function loadAdminInquiries() {
+  if (!backendEnabled.value || !accessToken.value) return
+  loading.value = true
+  error.value = ''
+  try {
+    const [response, statusResponse] = await Promise.all([
+      api.get('/inquiries', { token: accessToken.value }),
+      api.get('/lookups/inquiry-statuses')
+    ])
+    backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+    backendStatusOptions.value = Array.isArray(statusResponse) ? statusResponse : (statusResponse?.data || [])
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to load customer inquiries.'
+  } finally {
+    loading.value = false
+  }
+}
+
+const inquiries = computed(() => backendEnabled.value
+  ? [...backendInquiries.value].map(item => ({
+      id: item.inq_id,
+      userId: item.user_id,
+      customerName: item.user ? [item.user.first_name, item.user.last_name].filter(Boolean).join(' ') : 'Customer',
+      customerEmail: item.contact_email || item.user?.email || '',
+      propertyTitle: item.property?.title || ('Property #' + item.property_id),
+      message: item.message,
+      date: item.created_at,
+      statusId: item.status_id,
+      status: item.status?.status_name || backendStatusOptions.value.find(option => Number(option.istat_id) === Number(item.status_id))?.status_name || 'Pending'
+    })).sort((a, b) => new Date(b.date) - new Date(a.date))
+  : [...account.value.inquiries].sort((a, b) => new Date(b.date) - new Date(a.date))
 )
 
 const selectedInquiry = ref(null)
+const statusOptions = ['Pending', 'Reviewed', 'Contacted', 'Resolved']
 
-const statusOptions = [
-  'Pending',
-  'Reviewed',
-  'Contacted',
-  'Resolved'
-]
+const pendingCount = computed(() => inquiries.value.filter(item => item.status === 'Pending').length)
+const reviewedCount = computed(() => inquiries.value.filter(item => item.status === 'Reviewed').length)
+const contactedCount = computed(() => inquiries.value.filter(item => item.status === 'Contacted').length)
+const resolvedCount = computed(() => inquiries.value.filter(item => item.status === 'Resolved').length)
 
-const pendingCount = computed(() =>
-  inquiries.value.filter(item => item.status === 'Pending').length
-)
-
-const reviewedCount = computed(() =>
-  inquiries.value.filter(item => item.status === 'Reviewed').length
-)
-
-const contactedCount = computed(() =>
-  inquiries.value.filter(item => item.status === 'Contacted').length
-)
-
-const resolvedCount = computed(() =>
-  inquiries.value.filter(item => item.status === 'Resolved').length
-)
-
-function changeStatus(inquiry, status) {
-  updateInquiryStatus(inquiry.id, status)
-
-  selectedInquiry.value = {
-    ...inquiry,
-    status
+async function changeStatus(inquiry, status) {
+  if (backendEnabled.value) {
+    const selected = backendStatusOptions.value.find(option => option.status_name === status)
+    if (!selected) {
+      error.value = 'The selected inquiry status is unavailable.'
+      return
+    }
+    error.value = ''
+    try {
+      await api.patch('/inquiries/' + inquiry.id + '/status', {
+        status_id: Number(selected.istat_id)
+      }, { token: accessToken.value })
+      backendInquiries.value = backendInquiries.value.map(item =>
+        Number(item.inq_id) === Number(inquiry.id)
+          ? { ...item, status_id: Number(selected.istat_id), status: selected }
+          : item
+      )
+      selectedInquiry.value = { ...inquiry, statusId: Number(selected.istat_id), status }
+    } catch (cause) {
+      error.value = cause?.data?.message || cause?.message || 'Unable to update inquiry status.'
+    }
+    return
   }
+
+  updateInquiryStatus(inquiry.id, status)
+  selectedInquiry.value = { ...inquiry, status }
 }
 
 function formatDate(date) {
@@ -62,6 +97,8 @@ function formatDate(date) {
 function statusClass(status) {
   return (status || 'pending').toLowerCase()
 }
+
+onMounted(loadAdminInquiries)
 </script>
 
 <template>
@@ -83,6 +120,9 @@ function statusClass(status) {
         Customer Inquiries
       </NuxtLink>
     </nav>
+
+    <p v-if="loading" role="status" class="admin-feedback">Loading inquiries...</p>
+    <p v-if="error" role="alert" class="admin-feedback admin-error">{{ error }}</p>
 
     <section class="stats-grid">
       <article class="stat-card">
@@ -225,7 +265,7 @@ function statusClass(status) {
             @change="changeStatus(selectedInquiry, $event.target.value)"
           >
             <option
-              v-for="status in statusOptions"
+              v-for="status in (backendEnabled ? backendStatusOptions.map(option => option.status_name) : statusOptions)"
               :key="status"
               :value="status"
             >
@@ -246,6 +286,7 @@ function statusClass(status) {
 </template>
 
 <style scoped>
+.admin-feedback{max-width:1220px;margin:15px auto;padding:11px 13px;background:#F1F5F9;color:#475569;font-size:10px}.admin-error{background:#FEF2F2;color:#991B1B}
 .inquiries-page{min-height:85vh;background:#F8FAFC;padding:58px 6%;color:#0F172A}
 .page-heading,.admin-navigation,.stats-grid,.inquiries-section{max-width:1220px;margin-left:auto;margin-right:auto}
 .eyebrow{color:#D97706;font-size:9px;font-weight:800;letter-spacing:2px}.page-heading h1{font:500 clamp(32px,4vw,44px) 'Playfair Display',serif;margin:12px 0}.page-heading p:last-child{font-size:12px;color:#64748B}
