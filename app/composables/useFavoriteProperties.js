@@ -15,21 +15,33 @@ export function useFavoriteProperties() {
   async function load() {
     if (!backendEnabled.value || !accessToken.value || !isCustomer.value) return
     const userId = user.value?.id
+    const requestToken = accessToken.value
     if (loading.value || loadedForUser.value === userId) return
     if (loadedForUser.value !== userId) ids.value = []
     loading.value = true
     error.value = ''
     try {
-      const response = await api.get('/favorites/me', { token: accessToken.value })
+      const response = await api.get('/favorites/me', { token: requestToken })
+      // Ignore a response belonging to an account that has since signed out or changed.
+      if (user.value?.id !== userId || accessToken.value !== requestToken) return
       const rows = Array.isArray(response) ? response : (response?.data || [])
       ids.value = rows.map(row => Number(row.property_id)).filter(Number.isFinite)
       loadedForUser.value = userId
     } catch (cause) {
-      error.value = cause?.data?.message || cause?.message || 'Unable to load saved properties.'
+      if (user.value?.id === userId && accessToken.value === requestToken) {
+        error.value = cause?.data?.message || cause?.message || 'Unable to load saved properties.'
+      }
     } finally {
       loading.value = false
     }
   }
+
+  watch(() => user.value?.id, (nextUserId, previousUserId) => {
+    if (!backendEnabled.value || nextUserId === previousUserId) return
+    ids.value = []
+    loadedForUser.value = null
+    error.value = ''
+  })
 
   async function toggleFavorite(propertyId) {
     if (!backendEnabled.value) return toggleDemoFavorite(propertyId)
