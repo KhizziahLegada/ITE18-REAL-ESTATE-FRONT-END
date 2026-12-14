@@ -1,46 +1,53 @@
 
 <script setup>
-definePageMeta({
-  middleware: ['auth', 'role'],
-  role: 'Customer'
-})
-
-import { properties } from '~/data/properties'
-
-const { user } = useAuth()
+definePageMeta({ middleware: ['auth', 'role'], role: 'Customer' })
+import { properties as demoProperties } from '~/data/properties'
+const { user, accessToken, backendEnabled } = useAuth()
 const { account } = useDemoAccount()
 const { submissions } = usePropertySubmissions()
+const { properties: catalogProperties } = usePropertyCatalog()
+const api = useAtelierApi()
+const backendInquiries = ref([])
+const loading = ref(false)
+const error = ref('')
 
-const inquiryHistory = computed(() =>
-  account.value.inquiries
-    .filter(inquiry => inquiry.userId === user.value?.id)
-    .slice()
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
+async function loadInquiries() {
+  if (!backendEnabled.value || !accessToken.value) return
+  loading.value = true
+  error.value = ''
+  try {
+    const response = await api.get('/inquiries', { token: accessToken.value })
+    backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to load inquiry history.'
+  } finally {
+    loading.value = false
+  }
+}
+
+const inquiryHistory = computed(() => {
+  if (backendEnabled.value) return backendInquiries.value.map(item => ({
+    id: item.inq_id, propertyId: item.property_id,
+    propertyTitle: item.property?.title || ('Property #' + item.property_id),
+    message: item.message, status: item.status?.status_name || 'Pending',
+    date: item.created_at,
+    property: catalogProperties.value.find(property => Number(property.id) === Number(item.property_id))
+  })).sort((a, b) => new Date(b.date) - new Date(a.date))
+
+  return account.value.inquiries.filter(inquiry => inquiry.userId === user.value?.id)
+    .slice().sort((a, b) => new Date(b.date) - new Date(a.date))
     .map(inquiry => ({
       ...inquiry,
-      property: properties.find(
-        property => String(property.id) === String(inquiry.propertyId)
-      ) || submissions.value.find(
-        item => `seller-${item.id}` === String(inquiry.propertyId) && item.status?.trim() === 'Published'
-      )
+      property: demoProperties.find(property => String(property.id) === String(inquiry.propertyId)) ||
+        submissions.value.find(item => 'seller-' + item.id === String(inquiry.propertyId) && item.status?.trim() === 'Published')
     }))
-)
+})
 
+if (import.meta.client && backendEnabled.value) onMounted(loadInquiries)
 function formatDate(date) {
-  return new Date(date).toLocaleString('en-PH', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit'
-  })
+  return new Date(date).toLocaleString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 }
-
-function statusClass(status) {
-  return (status || 'Pending')
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-}
+function statusClass(status) { return (status || 'Pending').toLowerCase().replace(/\s+/g, '-') }
 </script>
 
 <template>
