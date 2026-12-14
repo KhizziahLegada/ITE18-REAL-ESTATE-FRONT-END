@@ -296,6 +296,14 @@ function listingPurpose(item) {
       />
 
       <div class="review-actions">
+        <button
+          v-if="selectedSubmission.status === 'Pending Review'"
+          class="review-button"
+          @click="updateStatus('Under Review')"
+        >
+          Mark Under Review
+        </button>
+
         <button class="approve-button" @click="updateStatus('Approved')">
           Approve
         </button>

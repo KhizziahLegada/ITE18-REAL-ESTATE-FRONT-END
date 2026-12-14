@@ -1,13 +1,49 @@
 <script setup>
 import { properties } from '~/data/properties'
 
+const { submissions } = usePropertySubmissions()
 const search = ref('')
 const category = ref('All')
+
+// Only administrator-published seller submissions are visible to visitors.
+const publishedSellerProperties = computed(() =>
+  submissions.value
+    .filter(item =>
+      item.status?.trim() === 'Published' &&
+      ['Sale', 'Rent', undefined, null, ''].includes(item.listingPurpose)
+    )
+    .map(item => ({
+      id: `seller-${item.id}`,
+      title: item.title,
+      type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
+      price: Number(item.price),
+      location: item.address,
+      bedrooms: item.bedrooms,
+      bathrooms: item.bathrooms,
+      area: item.area,
+      images: [properties[0]?.images?.[0]],
+      description: item.description
+    }))
+)
+
+const allProperties = computed(() => {
+  const uniqueSellerProperties = publishedSellerProperties.value.filter(
+    sellerProperty =>
+      !properties.some(staticProperty =>
+        staticProperty.title?.trim().toLowerCase() ===
+          sellerProperty.title?.trim().toLowerCase() &&
+        staticProperty.location?.trim().toLowerCase() ===
+          sellerProperty.location?.trim().toLowerCase()
+      )
+  )
+
+  return [...properties, ...uniqueSellerProperties]
+})
 
 const filteredProperties = computed(() => {
   const keyword = search.value.trim().toLowerCase()
 
-  return properties.filter(property => {
+  return allProperties.value.filter(property => {
     const matchesSearch =
       property.title.toLowerCase().includes(keyword) ||
       property.location.toLowerCase().includes(keyword)
