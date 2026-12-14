@@ -46,7 +46,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
         <h1>Good day, {{ user?.firstName || 'Agent' }}.</h1>
         <p>Your assigned property activity and customer inquiries at a glance.</p>
       </div>
-      <NuxtLink to="/profile" class="agent-profile-link">Edit profile <span>↗</span></NuxtLink>
+      <div class="agent-header-actions"><NuxtLink to="/agent/properties/new" class="agent-profile-link">Create listing <span>＋</span></NuxtLink><NuxtLink to="/profile" class="agent-profile-link">Edit profile <span>↗</span></NuxtLink></div>
     </header>
 
     <section class="agent-stats">
@@ -89,7 +89,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
 .agent-kicker{color:#D97706;font-size:9px;font-weight:800;letter-spacing:2px}
 .agent-welcome h1{font:500 clamp(34px,4vw,48px)/1.15 'Playfair Display',serif;margin:13px 0 8px}
 .agent-welcome>div>p:last-child{color:#64748B;font-size:13px}
-.agent-profile-link{background:#F59E0B;color:#0F172A;padding:13px 17px;font-size:11px;font-weight:800;white-space:nowrap}
+.agent-header-actions{display:flex;gap:10px;flex-wrap:wrap}.agent-profile-link{background:#F59E0B;color:#0F172A;padding:13px 17px;font-size:11px;font-weight:800;white-space:nowrap}
 .agent-profile-link span{margin-left:12px}
 .agent-stats{max-width:1200px;margin:0 auto 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .agent-stats article{padding:22px;background:#fff;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:8px}
