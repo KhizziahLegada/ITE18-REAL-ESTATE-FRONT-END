@@ -40,7 +40,9 @@ function handleFavorite(propertyId) {
         <span>{{ saleProperties.length }} PROPERTIES</span>
       </div>
 
-      <div v-if="saleProperties.length" class="catalog-grid">
+      <p v-if="loading" role="status" class="catalog-feedback">Loading properties...</p>
+      <p v-else-if="error" role="alert" class="catalog-feedback">{{ error }}</p>
+      <div v-else-if="saleProperties.length" class="catalog-grid">
         <article
           v-for="property in saleProperties"
           :key="property.id"
