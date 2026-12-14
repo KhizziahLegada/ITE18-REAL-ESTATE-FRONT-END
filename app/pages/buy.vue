@@ -1,7 +1,7 @@
 
 <script setup>
 const { properties: catalogProperties, loading, error, isBackendMode } = usePropertyCatalog()
-const { isFavorite, toggleFavorite } = useDemoAccount()
+const { isFavorite, toggleFavorite } = useFavoriteProperties()
 const { isLoggedIn } = useAuth()
 
 const saleProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Sale'))
