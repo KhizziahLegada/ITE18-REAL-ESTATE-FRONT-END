@@ -124,6 +124,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
           @submit.prevent="submitInquiry"
           class="inquiry-form"
         >
+          <template v-if="!backendEnabled">
           <label for="fullName">Full Name</label>
 
           <input
@@ -156,6 +157,9 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
             placeholder="Enter your contact number"
             required
           >
+
+          </template>
+          <p v-else class="account-contact-note">Your signed-in account will be associated with this inquiry. The connected API records your contact email and message.</p>
 
           <label for="message">Your Inquiry</label>
 
@@ -215,7 +219,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
 .selected-property h2{font:500 22px 'Playfair Display',serif}.selected-property p,.selected-property small{font-size:10px;color:#CBD5E1}.selected-property strong{font-size:14px;color:#F59E0B}.property-type{font-size:8px;color:#F59E0B;font-weight:800;letter-spacing:1px}
 .inquiry-form{display:flex;flex-direction:column;gap:9px;padding:27px}.inquiry-form label{font-size:10px;font-weight:800;color:#334155;margin-top:4px}
 .inquiry-form input,.inquiry-form textarea{width:100%;padding:12px 13px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:inherit;font-size:11px;outline:none}.inquiry-form input:focus,.inquiry-form textarea:focus{border-color:#F59E0B;box-shadow:0 0 0 3px #F59E0B20}
-.form-error{padding:10px;background:#FEF2F2;color:#991B1B;font-size:10px}.form-success{padding:13px;background:#F0FDF4;color:#166534;font-size:10px}.form-success p{margin:6px 0;line-height:1.6}.form-success a{font-weight:800}
+.form-error{padding:10px;background:#FEF2F2;color:#991B1B;font-size:10px}.account-contact-note{padding:11px;background:#F1F5F9;color:#475569;font-size:10px;line-height:1.6}.form-success{padding:13px;background:#F0FDF4;color:#166534;font-size:10px}.form-success p{margin:6px 0;line-height:1.6}.form-success a{font-weight:800}
 .inquiry-submit{margin-top:8px;padding:14px;background:#F59E0B;border:0;color:#0F172A;font-size:10px;font-weight:900;cursor:pointer}
 .missing-property{padding:45px;background:white;text-align:center;border:1px solid #E2E8F0}.missing-property h2{font:500 24px 'Playfair Display',serif}.missing-property p{margin:10px;color:#64748B;font-size:11px}.missing-property a{color:#B45309;font-size:10px;font-weight:800}
 @media(max-width:700px){.inquiry-page{padding:38px 5%}.inquiry-card{grid-template-columns:1fr}.selected-property{padding:19px}.selected-property img{height:170px}.inquiry-form{padding:20px}}
