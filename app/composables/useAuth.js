@@ -177,7 +177,16 @@ export function useAuth() {
         password: userData.password,
         role
       })
-      return await login(userData.email, userData.password)
+      const registeredUser = await login(userData.email, userData.password)
+      if (userData.phone?.trim()) {
+        const response = await api.put('/users/' + registeredUser.id, {
+          phone: userData.phone.trim()
+        }, { token: accessToken.value })
+        const profile = response?.data ?? response
+        const claims = decodeJwtPayload(accessToken.value)
+        user.value = normalizeBackendUser(profile, claims)
+      }
+      return user.value
     }
 
     const email = userData.email.trim().toLowerCase()
