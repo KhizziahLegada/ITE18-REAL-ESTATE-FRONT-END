@@ -61,7 +61,9 @@ function handleFavorite(propertyId) {
         </span>
       </div>
 
-      <div v-if="rentalProperties.length" class="rental-list">
+      <p v-if="loading" role="status" class="catalog-feedback">Loading rental properties...</p>
+      <p v-else-if="error" role="alert" class="catalog-feedback">{{ error }}</p>
+      <div v-else-if="rentalProperties.length" class="rental-list">
         <article
           v-for="(property, index) in rentalProperties"
           :key="property.id"
