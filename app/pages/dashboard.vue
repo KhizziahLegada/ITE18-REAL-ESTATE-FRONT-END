@@ -5,16 +5,27 @@ definePageMeta({
   role: 'Customer'
 })
 
-const { user, logout } = useAuth()
+const { user, logout, backendEnabled, accessToken } = useAuth()
 const { account } = useDemoAccount()
+const { ids: backendFavoriteIds, load: loadFavorites } = useFavoriteProperties()
+const api = useAtelierApi()
+const backendInquiries = ref([])
+const activityLoading = ref(false)
+const activityError = ref('')
 
-const myInquiries = computed(() =>
-  account.value.inquiries.filter(
-    inquiry => inquiry.userId === user.value?.id
-  )
+const myInquiries = computed(() => backendEnabled.value
+  ? backendInquiries.value.map(item => ({
+      id: item.inq_id,
+      propertyTitle: item.property?.title || ('Property #' + item.property_id),
+      status: item.status?.status_name || 'Pending',
+      date: item.created_at
+    }))
+  : account.value.inquiries.filter(inquiry => inquiry.userId === user.value?.id)
 )
 
-const favoriteCount = computed(() => account.value.favorites.length)
+const favoriteCount = computed(() => backendEnabled.value
+  ? backendFavoriteIds.value.length
+  : account.value.favorites.length)
 const inquiryCount = computed(() => myInquiries.value.length)
 
 const recentInquiries = computed(() =>
@@ -22,6 +33,23 @@ const recentInquiries = computed(() =>
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 3)
 )
+
+async function loadCustomerActivity() {
+  if (!backendEnabled.value || !accessToken.value) return
+  activityLoading.value = true
+  activityError.value = ''
+  try {
+    await loadFavorites()
+    const response = await api.get('/inquiries', { token: accessToken.value })
+    backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+  } catch (cause) {
+    activityError.value = cause?.data?.message || cause?.message || 'Unable to load your account activity.'
+  } finally {
+    activityLoading.value = false
+  }
+}
+
+onMounted(loadCustomerActivity)
 
 const firstName = computed(() => user.value?.firstName || 'Customer')
 
@@ -76,6 +104,9 @@ function statusClass(status) {
       <span>YOUR ACTIVITY</span>
       <div></div>
     </div>
+
+    <p v-if="activityLoading" role="status" class="activity-feedback">Loading your account activity...</p>
+    <p v-if="activityError" role="alert" class="activity-feedback activity-error">{{ activityError }}</p>
 
     <div class="dashboard-stats">
       <NuxtLink to="/favorites" class="stat-card">
@@ -154,7 +185,7 @@ function statusClass(status) {
           <span>→</span>
         </NuxtLink>
 
-        <NuxtLink to="/sell">
+        <NuxtLink v-if="!backendEnabled" to="/sell">
           <span>Request a Property Valuation</span>
           <span>→</span>
         </NuxtLink>
@@ -169,6 +200,7 @@ function statusClass(status) {
 </template>
 
 <style scoped>
+.activity-feedback{margin:0 0 14px;padding:10px 12px;background:#F1F5F9;color:#475569;font-size:10px}.activity-error{background:#FEF2F2;color:#991B1B}
 .dashboard-page{max-width:1180px;min-height:75vh;margin:auto;padding:64px 6%;color:#0F172A;background:#F8FAFC}
 .welcome-section{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
 .eyebrow{color:#D97706;font-size:9px;font-weight:800;letter-spacing:2px}
