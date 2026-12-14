@@ -8,6 +8,7 @@ const { submissions } = usePropertySubmissions()
 const { properties: catalogProperties } = usePropertyCatalog()
 const api = useAtelierApi()
 const backendInquiries = ref([])
+const inquiryStatuses = ref([])
 const loading = ref(false)
 const error = ref('')
 
@@ -16,8 +17,12 @@ async function loadInquiries() {
   loading.value = true
   error.value = ''
   try {
-    const response = await api.get('/inquiries', { token: accessToken.value })
+    const [response, statusResponse] = await Promise.all([
+      api.get('/inquiries', { token: accessToken.value }),
+      api.get('/lookups/inquiry-statuses')
+    ])
     backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+    inquiryStatuses.value = Array.isArray(statusResponse) ? statusResponse : (statusResponse?.data || [])
   } catch (cause) {
     error.value = cause?.data?.message || cause?.message || 'Unable to load inquiry history.'
   } finally {
@@ -29,7 +34,8 @@ const inquiryHistory = computed(() => {
   if (backendEnabled.value) return backendInquiries.value.map(item => ({
     id: item.inq_id, propertyId: item.property_id,
     propertyTitle: item.property?.title || ('Property #' + item.property_id),
-    message: item.message, status: item.status?.status_name || 'Pending',
+    message: item.message,
+    status: item.status?.status_name || inquiryStatuses.value.find(status => Number(status.istat_id) === Number(item.status_id))?.status_name || 'Pending',
     date: item.created_at,
     property: catalogProperties.value.find(property => Number(property.id) === Number(item.property_id))
   })).sort((a, b) => new Date(b.date) - new Date(a.date))
