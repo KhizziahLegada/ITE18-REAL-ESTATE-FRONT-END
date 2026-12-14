@@ -5,7 +5,7 @@ const { account } = useDemoAccount()
 const { submissions } = usePropertySubmissions()
 const { backendEnabled } = useAuth()
 const { properties: catalogProperties } = usePropertyCatalog()
-const { ids: backendFavoriteIds, loading: backendLoading, error: backendError, isFavorite } = useFavoriteProperties()
+const { ids: backendFavoriteIds, loading: backendLoading, error: backendError, isFavorite, toggleFavorite } = useFavoriteProperties()
 
 const favoriteProperties = computed(() => {
   if (backendEnabled.value) {
