@@ -42,9 +42,9 @@ async function submitInquiry() {
   if (!user.value) return navigateTo('/login?redirect=' + encodeURIComponent(route.fullPath))
   submitted.value = false
   if (!property.value) return error.value = 'The selected property could not be found.'
-  if (fullName.value.trim().length < 2) return error.value = 'Please enter your full name.'
-  if (!email.value.trim()) return error.value = 'Please enter your email address.'
-  if (!phone.value.trim()) return error.value = 'Please enter your contact number.'
+  if (!backendEnabled.value && fullName.value.trim().length < 2) return error.value = 'Please enter your full name.'
+  if (!backendEnabled.value && !email.value.trim()) return error.value = 'Please enter your email address.'
+  if (!backendEnabled.value && !phone.value.trim()) return error.value = 'Please enter your contact number.'
   if (message.value.trim().length < 10) return error.value = 'Please provide a message with at least 10 characters.'
 
   submitting.value = true
