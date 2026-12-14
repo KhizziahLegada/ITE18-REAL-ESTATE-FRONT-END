@@ -1,21 +1,41 @@
 <script setup>
-import { properties } from '~/data/properties'
-
+import { properties as demoProperties } from '~/data/properties'
 definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
-
-const { user } = useAuth()
+const { user, accessToken, backendEnabled } = useAuth()
 const { account } = useDemoAccount()
+const { properties: catalogProperties } = usePropertyCatalog()
+const api = useAtelierApi()
+const backendInquiries = ref([])
+const loading = ref(false)
+const error = ref('')
 
-// Demo listings use the same stable agent ID as the sample Agent account.
-// In live mode, retrieve assignments by the authenticated server-side agent ID.
-const listings = computed(() =>
-  properties.filter(property => Number(property.agent?.id) === Number(user.value?.id))
-)
+async function loadAgentData() {
+  if (!backendEnabled.value || !accessToken.value) return
+  loading.value = true
+  error.value = ''
+  try {
+    const response = await api.get('/inquiries', { token: accessToken.value })
+    backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to load agent activity.'
+  } finally {
+    loading.value = false
+  }
+}
+const listings = computed(() => backendEnabled.value
+  ? catalogProperties.value.filter(property => Number(property.agent?.id) === Number(user.value?.id))
+  : demoProperties.filter(property => Number(property.agent?.id) === Number(user.value?.id)))
 const listingIds = computed(() => listings.value.map(property => Number(property.id)))
-const inquiries = computed(() =>
-  account.value.inquiries.filter(item => listingIds.value.includes(Number(item.propertyId)))
-)
+const inquiries = computed(() => backendEnabled.value
+  ? backendInquiries.value.map(item => ({
+      id: item.inq_id, propertyId: item.property_id,
+      propertyTitle: item.property?.title || ('Property #' + item.property_id),
+      customerName: item.user ? [item.user.first_name, item.user.last_name].filter(Boolean).join(' ') : 'Customer',
+      message: item.message, status: item.status?.status_name || 'Pending'
+    }))
+  : account.value.inquiries.filter(item => listingIds.value.includes(Number(item.propertyId))))
 const pendingInquiries = computed(() => inquiries.value.filter(item => (item.status || 'Pending') === 'Pending').length)
+if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
 </script>
 
 <template>
