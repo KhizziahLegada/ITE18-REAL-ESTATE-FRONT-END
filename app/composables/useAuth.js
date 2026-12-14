@@ -36,16 +36,6 @@ export function useAuth() {
     try {
       const savedUser = localStorage.getItem('prima-auth-user')
       user.value = savedUser ? JSON.parse(savedUser) : null
-
-      // Convert old Agent demo accounts to Seller
-      if (user.value?.roleName === 'Agent' && user.value.email !== 'agent@prima.test') {
-        user.value.roleId = 2
-        user.value.roleName = 'Seller'
-        localStorage.setItem(
-          'prima-auth-user',
-          JSON.stringify(user.value)
-        )
-      }
     } catch {
       user.value = null
     }

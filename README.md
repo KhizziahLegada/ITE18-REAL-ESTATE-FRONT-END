@@ -1,8 +1,8 @@
 # Atelier Estate — Real Estate Frontend
 
-A responsive real-estate frontend built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It provides public property discovery and demonstration workspaces for Customers, Sellers, Agents, and Administrators.
+A responsive real-estate frontend prototype built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It provides public property discovery and demo workspaces for Customers, Sellers, Agents, and Administrators.
 
-> **Project status:** This repository contains the frontend and browser-based demonstration workflows. The backend team has identified NestJS, PostgreSQL on Neon, and Render as the target stack, but the live API is not yet connected. Do not treat demo accounts, LocalStorage data, or frontend role checks as production authentication or security.
+> **Project status:** This repository contains the frontend and its browser-based demo workflows. The backend team has identified NestJS, PostgreSQL on Neon, and Render as the planned backend stack; however, the live API is not yet connected. Demo accounts, LocalStorage data, and frontend role checks are not production authentication or security.
 
 ## 1. Technology
 
@@ -120,7 +120,7 @@ These are frontend route expectations. The NestJS API must independently enforce
 
 The sign-in form is a **demo only**. It does not verify a real password; it checks that a password is entered and meets the form's minimum length. Use a throwaway password of at least eight characters. Never enter a real password.
 
-The preferred Atelier demo email addresses are:
+Use these Atelier demo email addresses:
 
 | Role | Demo email |
 |---|---|
@@ -176,7 +176,7 @@ Useful files:
 
 ## 8. Build and preview
 
-Before sharing a release candidate, run:
+To verify the production build locally, run:
 
 ```bash
 npm install
@@ -214,5 +214,6 @@ Read these documents before connecting the API:
 1. [Backend handoff and proposed REST contract](docs/backend-integration/BACKEND_HANDOFF.md)
 2. [Nuxt ↔ NestJS integration plan](docs/backend-integration/NESTJS_API_INTEGRATION_PLAN.md)
 3. [Frontend demonstration and release checklist](docs/FRONTEND_FINALIZATION.md)
+4. [Final rubric mapping and QA acceptance record](docs/FINAL_QA_AND_RUBRIC.md)
 
 **Important:** Proposed endpoints in the handoff documents are suggestions for coordination. The backend team must confirm the actual contract before frontend requests are wired to them.
