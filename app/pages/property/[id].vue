@@ -74,7 +74,18 @@ watch(() => route.params.id, () => { selectedImage.value = 0 })
 </script>
 
 <template>
-  <section v-if="property" class="details-page">
+  <section v-if="isBackendMode && catalogLoading" class="not-found">
+    <h1>Loading property...</h1>
+    <p>Please wait while we retrieve this listing.</p>
+  </section>
+
+  <section v-else-if="isBackendMode && catalogError" class="not-found">
+    <h1>Unable to load property</h1>
+    <p>{{ catalogError }}</p>
+    <button type="button" @click="() => usePropertyCatalog().refresh()">Try again</button>
+  </section>
+
+  <section v-else-if="property" class="details-page">
 
     <NuxtLink
       :to="property.type === 'For Rent' ? '/rent' : '/buy'"
