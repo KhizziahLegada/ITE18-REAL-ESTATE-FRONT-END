@@ -9,7 +9,7 @@ Last reviewed: 2026-12-13
 - Database: PostgreSQL hosted on Neon
 - Backend deployment: Render
 
-The backend is still under development. This is an integration plan, not a statement that the API already exists. The route names and payload examples in the companion handoff are proposals and must be confirmed by the backend team.
+Integration update (2026-12-14): the frontend integration branch now calls a subset of the backend routes reviewed in the actual NestJS repository. This document remains the broader migration plan; its unimplemented route names and payload examples are proposals and must be confirmed by the backend team. See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for the current implemented subset and remaining gaps.
 
 ## 2. Integration principles
 
@@ -116,15 +116,9 @@ Minimum security expectations:
 
 ## 7. Demo-mode boundary
 
-Until live endpoints are implemented, the following remain browser-side demonstrations:
-- Authentication and role selection
-- Profile changes
-- Favorites and inquiries
-- Seller submissions and moderation state
-- Review creation/moderation
-- Sample property and agent data
+The application defaults to demo mode. When `NUXT_PUBLIC_AUTH_MODE=backend` is selected against a verified backend, the frontend uses the supported API routes listed in [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for authentication, supported profile fields, property catalogue and Agent listing management, Customer favorites/inquiries, and Admin inquiry management.
 
-The shared API client is ready as a transport foundation, but it does not make these workflows live. Existing legacy LocalStorage keys are retained to avoid losing demo data during the rebrand.
+Seller submissions/moderation, valuations, reviews/moderation, full agent directory/assignments, and persistent image-file uploads remain demo-only or unavailable because the reviewed backend contract does not expose matching endpoints. Existing legacy LocalStorage keys are retained to avoid losing demo data in demo mode.
 
 ## 8. Definition of done
 
