@@ -45,13 +45,22 @@ Open **http://localhost:3000** in your browser. Keep the terminal running while 
 
 ### If you already have the project
 
-Open PowerShell or a terminal in the project folder:
+The backend integration work is on a separate branch. To use that work, open PowerShell or a terminal in the project folder:
 
 ```bash
-git pull origin main
+git switch feat/backend-integration
+git pull --ff-only origin feat/backend-integration
 npm install
 npm run dev
 ```
+
+If this is a fresh clone and the branch does not exist locally yet, create its tracking branch once:
+
+```bash
+git switch --track origin/feat/backend-integration
+```
+
+The integration branch is separate from `main`; pulling `main` will not bring in these integration changes.
 
 If Git says local changes would be overwritten, preserve them before pulling:
 
@@ -159,17 +168,17 @@ app/
   middleware/           Frontend route checks
   pages/                Route-level pages and dashboards
 docs/
-  backend-integration/  Backend handoff and integration plan
+  backend-integration/  Integration status, backend handoff, and integration plan
 public/                 Static public assets
 ```
 
 Useful files:
 
-- `app/composables/useAuth.js` — browser-only demo authentication and role selection
+- `app/composables/useAuth.js` — demo authentication plus backend authentication/profile integration
 - `app/composables/useDemoAccount.js` — demo customer actions
 - `app/composables/usePropertySubmissions.js` — demo seller/admin submission workflow
 - `app/composables/useReviews.js` — demo review workflow
-- `app/composables/useAtelierApi.js` — shared HTTP client foundation for the future API
+- `app/composables/useAtelierApi.js` — shared HTTP client for supported backend endpoints
 - `app/data/properties.js` — sample property catalogue
 - `nuxt.config.ts` — Nuxt configuration, browser title, metadata, and public API config
 - `.env.example` — safe example frontend environment values
