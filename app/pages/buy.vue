@@ -4,7 +4,7 @@ const { properties: catalogProperties, loading, error, isBackendMode } = useProp
 const { isFavorite, toggleFavorite } = useFavoriteProperties()
 const { isLoggedIn } = useAuth()
 
-const saleProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Sale'))
+const saleProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Sale' && property.status === 'For Sale'))
 
 const formatPrice = price =>
   new Intl.NumberFormat('en-PH', {
