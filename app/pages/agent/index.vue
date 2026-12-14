@@ -6,6 +6,7 @@ const { account } = useDemoAccount()
 const { properties: catalogProperties } = usePropertyCatalog()
 const api = useAtelierApi()
 const backendInquiries = ref([])
+const inquiryStatuses = ref([])
 const loading = ref(false)
 const error = ref('')
 
@@ -14,8 +15,12 @@ async function loadAgentData() {
   loading.value = true
   error.value = ''
   try {
-    const response = await api.get('/inquiries', { token: accessToken.value })
-    backendInquiries.value = Array.isArray(response) ? response : (response?.data || [])
+    const [inquiryResponse, statusResponse] = await Promise.all([
+      api.get('/inquiries', { token: accessToken.value }),
+      api.get('/lookups/inquiry-statuses')
+    ])
+    backendInquiries.value = Array.isArray(inquiryResponse) ? inquiryResponse : (inquiryResponse?.data || [])
+    inquiryStatuses.value = Array.isArray(statusResponse) ? statusResponse : (statusResponse?.data || [])
   } catch (cause) {
     error.value = cause?.data?.message || cause?.message || 'Unable to load agent activity.'
   } finally {
@@ -30,10 +35,27 @@ const inquiries = computed(() => backendEnabled.value
   ? backendInquiries.value.map(item => ({
       id: item.inq_id, propertyId: item.property_id,
       propertyTitle: item.property?.title || ('Property #' + item.property_id),
+      statusId: item.status_id,
       customerName: item.user ? [item.user.first_name, item.user.last_name].filter(Boolean).join(' ') : 'Customer',
       message: item.message, status: item.status?.status_name || 'Pending'
     }))
   : account.value.inquiries.filter(item => listingIds.value.includes(Number(item.propertyId))))
+async function updateInquiryStatus(inquiry, statusId) {
+  if (!backendEnabled.value || !statusId) return
+  error.value = ''
+  try {
+    const nextStatusId = Number(statusId)
+    await api.patch('/inquiries/' + inquiry.id + '/status', { status_id: nextStatusId }, { token: accessToken.value })
+    const selectedStatus = inquiryStatuses.value.find(status => Number(status.istat_id) === nextStatusId)
+    backendInquiries.value = backendInquiries.value.map(item =>
+      Number(item.inq_id) === Number(inquiry.id)
+        ? { ...item, status_id: nextStatusId, status: selectedStatus || item.status }
+        : item
+    )
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to update inquiry status.'
+  }
+}
 const pendingInquiries = computed(() => inquiries.value.filter(item => (item.status || 'Pending') === 'Pending').length)
 if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
 </script>
@@ -49,8 +71,10 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
       <div class="agent-header-actions"><NuxtLink to="/agent/properties/new" class="agent-profile-link">Create listing <span>＋</span></NuxtLink><NuxtLink to="/profile" class="agent-profile-link">Edit profile <span>↗</span></NuxtLink></div>
     </header>
 
+    <p v-if="error" class="agent-error" role="alert">{{ error }}</p>
+    <p v-if="loading" role="status">Loading your assigned activity...</p>
     <section class="agent-stats">
-      <article><span>Assigned listings</span><strong>{{ listings.length }}</strong><small>Sample agent portfolio</small></article>
+      <article><span>Assigned listings</span><strong>{{ listings.length }}</strong><small>Assigned properties</small></article>
       <article><span>Customer inquiries</span><strong>{{ inquiries.length }}</strong><small>Across assigned properties</small></article>
       <article><span>Awaiting review</span><strong>{{ pendingInquiries }}</strong><small>Pending customer messages</small></article>
     </section>
@@ -70,10 +94,15 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
       <div v-if="inquiries.length" class="agent-inquiry-list">
         <article v-for="item in inquiries" :key="item.id">
           <div><strong>{{ item.customerName || 'Customer' }}</strong><span>{{ item.propertyTitle }}</span><p>{{ item.message }}</p></div>
-          <span class="agent-status">{{ item.status || 'Pending' }}</span>
+          <div class="agent-inquiry-actions">
+            <span class="agent-status">{{ item.status || 'Pending' }}</span>
+            <select v-if="backendEnabled" :value="item.statusId" aria-label="Update inquiry status" @change="updateInquiryStatus(item, $event.target.value)">
+              <option v-for="status in inquiryStatuses" :key="status.istat_id" :value="status.istat_id">{{ status.status_name }}</option>
+            </select>
+          </div>
         </article>
       </div>
-      <div v-else class="agent-empty"><strong>No inquiries yet</strong><p>Customer messages about your assigned sample listings will appear here.</p></div>
+      <div v-else class="agent-empty"><strong>No inquiries yet</strong><p>Customer messages about your assigned listings will appear here.</p></div>
     </section>
 
     <section class="agent-panel agent-reviews">
@@ -115,7 +144,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
 .agent-inquiry-list strong{font-size:12px}
 .agent-inquiry-list article>div>span{font-size:10px;color:#D97706;font-weight:700}
 .agent-inquiry-list p{font-size:12px;color:#64748B;line-height:1.6}
-.agent-status{align-self:flex-start;padding:6px 9px;background:#FEF3C7;color:#92400E;font-size:9px;font-weight:800}
+.agent-inquiry-actions{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}.agent-inquiry-actions select{max-width:150px;padding:6px;border:1px solid #CBD5E1;background:white;color:#334155;font-size:9px}.agent-error{max-width:1200px;margin:0 auto 15px;padding:12px;background:#FEE2E2;color:#991B1B;font-size:12px}.agent-status{align-self:flex-start;padding:6px 9px;background:#FEF3C7;color:#92400E;font-size:9px;font-weight:800}
 .agent-empty{padding:25px;background:#F8FAFC;text-align:center}
 .agent-empty p{font-size:11px;color:#64748B;margin-top:7px}
 .agent-reviews{overflow:hidden}
