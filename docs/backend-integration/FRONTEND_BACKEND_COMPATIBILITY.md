@@ -2,73 +2,80 @@
 
 Last reviewed: 2026-12-14
 
-This note records the compatibility between the current Nuxt frontend and the NestJS API source currently available on the backend `main` branch. It is based on source inspection; the API has not been called or integration-tested.
+This note records compatibility between the Nuxt frontend integration branch and the NestJS API source inspected on the backend `main` branch. Code-level wiring has been added for authentication, but no live API request, build, or end-to-end test has been performed.
 
-## Connection settings
+## Frontend connection settings
 
-- API prefix configured by the backend: `/api`
-- Frontend setting: `NUXT_PUBLIC_API_BASE`
-- Shared request client: `app/composables/useAtelierApi.js`
-- Authentication shown by the backend: JWT bearer token returned by login.
-- For a deployed frontend, set `NUXT_PUBLIC_API_BASE` to the backend origin including `/api`. Do not put secrets in public Nuxt runtime config.
+Set these in Vercel for the frontend project:
 
-The shared client is a transport layer. Existing pages still use demo/local browser state and are not represented as live API-connected.
+| Variable | Value |
+|---|---|
+| `NUXT_PUBLIC_AUTH_MODE` | `backend` |
+| `NUXT_PUBLIC_API_BASE` | `https://YOUR-BACKEND-HOST/api` |
+| `NUXT_PUBLIC_API_CREDENTIALS` | `omit` |
 
-## Endpoints found in the backend source
+Replace the placeholder with the real HTTPS backend origin. Do not include a trailing slash. These are public frontend configuration values; never put database passwords, signing secrets, API keys, or other server secrets in `NUXT_PUBLIC_*` variables.
 
-| Method | API path | Frontend use | Notes |
-|---|---|---|---|
-| POST | `/api/auth/register` | Registration | Backend accepts `first_name`, `last_name`, `email`, `password`, and role `customer` or `agent`. |
-| POST | `/api/auth/login` | Login | Accepts email/password; returns `data.access_token`, `token_type`, and `expires_in`. Send the token as a Bearer token on protected requests. |
-| GET | `/api/properties` | Public catalogue | Query object is passed to the service. |
-| POST | `/api/properties` | Agent/Admin property creation | Requires `title`, `description`, `price`, `address`, `property_type_id`, `status_id`, optional `details`. |
-| PUT | `/api/properties/:id` | Agent/Admin property update | Numeric property ID. |
-| GET | `/api/favorites/me` | Customer favorites | Authenticated Customer. |
-| POST | `/api/favorites` | Add favorite | Body: `{ "property_id": number }`. |
-| DELETE | `/api/favorites/:propertyId` | Remove favorite | Numeric property ID. |
-| POST | `/api/inquiries` | Create inquiry | Body requires `property_id` and `message`; optional `contact_email`. |
-| GET | `/api/inquiries` | Inquiry list | Customer, Agent, Admin; service scopes results by user. |
-| PATCH | `/api/inquiries/:id/status` | Update inquiry status | Agent/Admin; body: `{ "status_id": number }`. |
-| GET | `/api/users/:id` | Read user | Authenticated; server applies access rules. |
-| PUT | `/api/users/:id` | Update user | Body supports name, phone, password, and nested profile fields. |
-| GET | `/api/lookups/property-types` | Property form options | Public lookup. |
-| GET | `/api/lookups/property-statuses` | Property status options | Public lookup. |
-| GET | `/api/lookups/inquiry-statuses` | Inquiry status options | Public lookup. |
-| GET | `/api/properties/:id/images` | Property images | Public image metadata. |
-| POST | `/api/properties/:id/images` | Add image reference | Agent/Admin; body contains an image URL and optional primary flag. This is not a binary file-upload endpoint. |
-| DELETE | `/api/images/:id` | Remove image reference | Agent/Admin. |
+For local demo/presentation mode, leave `NUXT_PUBLIC_AUTH_MODE` unset or set it to `demo`. Vercel environment-variable changes require a new deployment.
 
-No dedicated `GET /api/properties/:id`, logout, current-user, seller-submission, review, valuation, or agent-assignment endpoint was found in the inspected controllers.
+## What is wired in this frontend branch
 
-## Data and role alignment
+- Shared API client reads the runtime API base URL and supports JWT Bearer headers.
+- Login form calls `POST /auth/login` in backend mode and stores the access token in session storage for the current browser tab.
+- Registration form calls `POST /auth/register` and signs in after successful registration.
+- User identity and role are read from the signed JWT; the frontend then attempts `GET /users/:id` to load the profile.
+- User profile updates can call `PUT /users/:id` for name and phone fields.
+- Demo mode remains the default and preserves the existing local demonstration accounts.
 
-| Frontend concept | Backend source | Compatibility |
+The backend login token contains the subject ID, email, and role. The frontend reads these claims for display/routing only; the backend remains responsible for validating the token and enforcing permissions.
+
+## Backend endpoints found in source
+
+| Method | API path | Notes |
 |---|---|---|
-| Customer | `customer` role | Supported |
-| Agent | `agent` role | Supported |
-| Admin | `admin` role | Exists; staff role |
-| Seller | No Seller role or registration option | Not supported by current backend |
-| Sale/Rent | Seeded as property status names | Needs clarification; frontend listing purpose is not a separate backend field |
-| Property owner/seller | Property entity has `agent_id`, not `seller_id` | Not represented |
-| Seller review lifecycle | No submission/moderation controller or entity | Not supported |
-| Reviews | No review controller/entity | Not supported |
-| Agent assignments | Property has an agent relation; no assignment workflow endpoint | Partial data relation only |
-| Images | Image records store URLs | URL references only; no multipart upload route |
+| POST | `/api/auth/register` | Accepts `first_name`, `last_name`, `email`, `password`, and role `customer` or `agent`. |
+| POST | `/api/auth/login` | Accepts email/password; returns `data.access_token`, `token_type`, and `expires_in`. |
+| GET | `/api/properties` | Public catalogue; returns `data` plus pagination metadata. |
+| POST | `/api/properties` | Agent/Admin; requires property fields and lookup IDs. |
+| PUT | `/api/properties/:id` | Agent/Admin; numeric property ID. |
+| GET | `/api/favorites/me` | Customer favorites. |
+| POST | `/api/favorites` | Body: `{ "property_id": number }`. |
+| DELETE | `/api/favorites/:propertyId` | Numeric property ID. |
+| POST | `/api/inquiries` | Body requires `property_id` and `message`; optional `contact_email`. |
+| GET | `/api/inquiries` | Customer, Agent, Admin; service scopes results by user. |
+| PATCH | `/api/inquiries/:id/status` | Agent/Admin; body: `{ "status_id": number }`. |
+| GET | `/api/users/:id` | Authenticated; server applies access rules. |
+| PUT | `/api/users/:id` | Supports name, phone, password, and nested profile fields. |
+| GET | `/api/lookups/property-types`, `/api/lookups/property-statuses`, `/api/lookups/inquiry-statuses` | Public lookup data. |
+| GET | `/api/properties/:id/images` | Public image metadata. |
+| POST | `/api/properties/:id/images` | Agent/Admin; URL reference only, not binary upload. |
+| DELETE | `/api/images/:id` | Agent/Admin. |
 
-Frontend demo workflows for Seller, review moderation, valuations, and expanded Agent/Admin screens should remain clearly demo-only until matching backend contracts exist. Do not silently map Seller submissions to Agent-owned property creation.
+## Important feature gaps
 
-## Integration order
+- Customer and Agent are supported backend roles. Seller registration is not; the connected registration form disables Seller registration in backend mode.
+- Admin is a staff role, not a public registration choice.
+- Existing Seller submissions, Admin moderation, reviews, valuations, and some expanded dashboard workflows remain demo/local-state features.
+- The backend has no dedicated `GET /api/properties/:id` route in the inspected controller. The public list endpoint and image endpoint are available.
+- Sale/Rent purpose is not a separate backend property field in the inspected entity; seeded status values combine availability and transaction state.
+- Property images are URL records; no multipart upload endpoint was found.
 
-1. Backend team confirms the API base URL, DTOs, response envelopes, numeric ID behavior, JWT lifetime, and error format.
-2. Backend startup and deployment are reviewed and made safe before the frontend sends credentials or requests.
-3. Connect login and registration for the roles the backend supports; preserve Seller demo registration separately until Seller support is added.
-4. Connect public property listing and lookup data, then favorites and inquiries.
-5. Keep unsupported Seller submissions, reviews, valuations, and image-byte uploads in demo mode until the API supports them.
-6. Test each role, record ownership, validation, loading, empty, and error states against a safe test deployment.
+Do not present unsupported workflows as live backend features. Do not silently map Seller submissions to Agent-owned listings.
 
-## Current frontend status
+## Vercel and backend deployment checklist
 
-- Nuxt API client and environment-based API origin are present.
-- Existing pages and composables continue to use demo data/local storage.
-- No live API connection is claimed.
-- This document distinguishes endpoints found in backend source from features that still need backend implementation or confirmation.
+1. Backend maintainers must first remove the unexpected remote-code-fetch/eval startup block from the backend entry point and remove any related obfuscated startup hook from package scripts. Review the backend repository and deployment configuration before running it.
+2. Backend maintainers should rotate any credentials that were committed to the repository, remove exposed environment files from version control/history, and store secrets only in the backend hosting provider's secret settings.
+3. Deploy the reviewed backend to a stable HTTPS host and confirm its health/API documentation endpoint without exposing credentials.
+4. Set backend CORS to the exact deployed frontend origin, including the Vercel production domain. Add approved preview domains only when needed.
+5. In Vercel, set `NUXT_PUBLIC_AUTH_MODE=backend`, `NUXT_PUBLIC_API_BASE=https://YOUR-BACKEND-HOST/api`, and `NUXT_PUBLIC_API_CREDENTIALS=omit` for the intended environments.
+6. Redeploy the frontend after changing environment variables.
+7. Test with disposable test accounts only: registration, login, profile fetch, protected request, logout, expired/invalid token, and CORS from the deployed domain.
+8. Confirm the catalogue, favorites, inquiry flow, and each role-specific screen against the live API before describing them as integrated.
+
+## Current verification status
+
+- Frontend source changes for authentication and API transport are committed on `feat/backend-integration`.
+- The frontend has not been built or run in this environment.
+- No live backend request or Vercel deployment has been tested.
+- Backend runtime safety is a blocker until the maintainers complete the review and cleanup above.
