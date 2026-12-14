@@ -5,7 +5,7 @@ const { isFavorite, toggleFavorite } = useFavoriteProperties()
 const { isLoggedIn } = useAuth()
 
 const fallbackImage = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
-const rentalProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Rent'))
+const rentalProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Rent' && property.status === 'For Rent'))
 
 const formatPrice = price =>
   new Intl.NumberFormat('en-PH', {
