@@ -1,17 +1,18 @@
 # Atelier Estate — Real Estate Frontend
 
-A responsive real-estate frontend prototype built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It provides public property discovery and demo workspaces for Customers, Sellers, Agents, and Administrators.
+A responsive real-estate frontend built with **Nuxt 4, Vue 3, and Tailwind CSS v4**. It provides public property discovery and workspaces for Customers, Sellers, Agents, and Administrators.
 
-> **Project status:** This repository contains the frontend and its browser-based demo workflows. The backend team has identified NestJS, PostgreSQL on Neon, and Render as the planned backend stack; however, the live API is not yet connected. Demo accounts, LocalStorage data, and frontend role checks are not production authentication or security.
+> **Project status:** The `feat/backend-integration` branch contains API-backed frontend workflows for the NestJS contract currently available (authentication, profiles, property catalogue, agent listing management, customer favorites/inquiries, and Admin inquiry management). The app remains in demo mode by default. Live end-to-end connection to the deployed backend has **not yet been verified**; see [Backend integration status](docs/backend-integration/INTEGRATION_STATUS.md) before enabling backend mode. Seller submissions, valuations, reviews, and moderation are still demo-only because matching backend endpoints are not available.
 
 ## 1. Technology
 
 - Nuxt 4 and Vue 3
 - Tailwind CSS v4 through `@tailwindcss/vite`, plus scoped component styles
 - Nuxt composables, layouts, and route middleware
-- LocalStorage for temporary demo workflows
+- LocalStorage for demo-mode workflows
 - Shared HTTP client: `app/composables/useAtelierApi.js`
-- Planned backend: NestJS + PostgreSQL (Neon), deployed on Render
+- Backend mode configured through Nuxt public runtime settings
+- Backend: NestJS + PostgreSQL (Neon), deployed on Render (live integration pending verification)
 
 ## 2. Requirements
 
@@ -68,9 +69,7 @@ To stop the development server, press **Ctrl + C** in the terminal.
 
 ## 4. Environment configuration
 
-The app can run in demo mode without a live backend. The API client defaults to `/api`.
-
-If you need to configure the API later, copy `.env.example` to `.env`.
+The app runs in **demo mode by default** and does not require a backend. To prepare backend mode, first confirm that the backend service has passed its security review and is reachable. Then set the frontend environment variables in the deployment environment (or local `.env`). Do not enable backend mode against an unreviewed backend.
 
 **Windows PowerShell:**
 
@@ -87,6 +86,7 @@ cp .env.example .env
 Example values:
 
 ```env
+NUXT_PUBLIC_AUTH_MODE=demo
 NUXT_PUBLIC_API_BASE=/api
 NUXT_PUBLIC_API_CREDENTIALS=same-origin
 ```
@@ -118,7 +118,7 @@ These are frontend route expectations. The NestJS API must independently enforce
 
 ## 6. Demo accounts and walkthrough
 
-The sign-in form is a **demo only**. It does not verify a real password; it checks that a password is entered and meets the form's minimum length. Use a throwaway password of at least eight characters. Never enter a real password.
+The sign-in form in **demo mode** is a demonstration only. It does not verify a real password; it checks that a password is entered and meets the form's minimum length. Use a throwaway password of at least eight characters. Never enter a real password. In backend mode, login and registration use the NestJS authentication endpoints.
 
 Use these Atelier demo email addresses:
 
@@ -174,7 +174,21 @@ Useful files:
 - `nuxt.config.ts` — Nuxt configuration, browser title, metadata, and public API config
 - `.env.example` — safe example frontend environment values
 
-## 8. Build and preview
+## 8. Backend integration mode
+
+The integration branch supports the following backend workflows in code:
+
+- Register/login for Customer and Agent accounts; fetch and update supported user profile fields.
+- Read the property catalogue and lookup lists.
+- Agent create, edit, and delete operations for permitted property listings, including image URL metadata.
+- Customer favorites and property inquiries.
+- Customer inquiry history and Admin inquiry status management.
+
+Backend mode is selected with `NUXT_PUBLIC_AUTH_MODE=backend`. Set `NUXT_PUBLIC_API_BASE` to the verified backend origin plus `/api`, and use `NUXT_PUBLIC_API_CREDENTIALS=omit` for the current bearer-token API. The backend must independently enforce authorization and ownership. The frontend's route middleware is not a security boundary.
+
+Not yet supported by the available API: Seller submission/review/publishing, valuation requests, reviews/moderation, agent directory/assignment management, and persistent image-file uploads. These remain demo-only or are hidden in backend mode. See [integration status and API mapping](docs/backend-integration/INTEGRATION_STATUS.md).
+
+## 9. Build and preview
 
 To verify the production build locally, run:
 
@@ -186,7 +200,7 @@ npm run preview
 
 The build command checks whether Nuxt can create a production build. Preview serves that generated build locally. A successful build does not by itself prove that live backend integration, authentication, deployment, or every user workflow is production-ready.
 
-## 9. Known limitations — read before handoff
+## 10. Known limitations — read before handoff
 
 - Login and registration are browser demonstrations. Passwords are not verified or stored by a real authentication service.
 - Role checks and route middleware run in the frontend. They are not security controls.
@@ -196,7 +210,7 @@ The build command checks whether Nuxt can create a production build. Preview ser
 - Seller image selection is a UI demonstration; files are not uploaded to persistent object storage.
 - `useAtelierApi.js` is an HTTP client foundation. The pages have not yet been migrated to confirmed NestJS endpoints.
 
-## 10. Backend handoff
+## 11. Backend handoff
 
 The backend team has identified **NestJS + PostgreSQL (Neon) + Render**. Before frontend integration, agree on:
 
