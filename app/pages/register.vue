@@ -64,6 +64,11 @@ async function submitRegistration() {
               <small>I'm looking to buy or rent a property.</small>
               <span v-if="accountType === 'Customer'" class="selected-label">SELECTED</span>
             </button>
+            <button v-if="backendEnabled" type="button" class="account-type" :class="{ selected: accountType === 'Agent' }" @click="accountType = 'Agent'">
+              <span class="account-icon">⌖</span><strong>Agent</strong>
+              <small>I'm a property agent managing listings.</small>
+              <span v-if="accountType === 'Agent'" class="selected-label">SELECTED</span>
+            </button>
             <button type="button" class="account-type" :class="{ selected: accountType === 'Seller' }" @click="accountType = 'Seller'">
               <span class="account-icon">⌂</span><strong>Seller</strong>
               <small>I want to submit my property for listing.</small>
