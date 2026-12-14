@@ -55,7 +55,22 @@ export function usePropertyCatalog() {
   const loaded = useState('atelier-property-catalog-loaded', () => false)
 
   async function refresh() {
-    if (!isBackendMode.value || loading.value) return
+    if (!isBackendMode.value) return
+    if (loading.value) {
+      await new Promise(resolve => {
+        const stop = watch(loading, isLoading => {
+          if (!isLoading) {
+            stop()
+            resolve()
+          }
+        })
+        if (!loading.value) {
+          stop()
+          resolve()
+        }
+      })
+      return
+    }
     loading.value = true
     error.value = ''
 
