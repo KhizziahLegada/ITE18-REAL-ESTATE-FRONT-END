@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 
 const { addValuationRequest } = useDemoAccount()
-const { user } = useAuth()
+const { user, backendEnabled } = useAuth()
 const { submissions } = usePropertySubmissions()
 
 const canListProperty = computed(
@@ -278,7 +278,9 @@ onBeforeUnmount(() => {
         <p>Choose the service that best matches your property goals.</p>
       </div>
 
-      <div v-if="!activeOption" class="option-grid" :class="{ 'guest-options': !canListProperty }">
+      <p v-if="backendEnabled" class="backend-service-notice" role="status">Property valuation requests and Seller submission/review workflows are not supported by the connected backend yet. These services are available in demo mode only.</p>
+
+      <div v-if="!backendEnabled && !activeOption" class="option-grid" :class="{ 'guest-options': !canListProperty }">
         <button
           type="button"
           class="option-card"
@@ -322,7 +324,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div v-else class="form-container">
+      <div v-else-if="!backendEnabled" class="form-container">
         <button
           type="button"
           class="back-button"
@@ -647,6 +649,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.backend-service-notice{max-width:760px;margin:0 auto;padding:16px 18px;background:#FFFBEB;border-left:3px solid #F59E0B;color:#78350F;font-size:11px;line-height:1.7}
 .sell-page {
   background: var(--cream);
   min-height: 75vh;
