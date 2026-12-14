@@ -1,44 +1,68 @@
 
 <script setup>
-import { properties } from '~/data/properties'
-
-const { account, toggleFavorite } = useDemoAccount()
+import { properties as demoProperties } from '~/data/properties'
+const { account, toggleFavorite: toggleDemoFavorite } = useDemoAccount()
 const { submissions } = usePropertySubmissions()
+const { accessToken, backendEnabled } = useAuth()
+const api = useAtelierApi()
+const { properties: catalogProperties } = usePropertyCatalog()
+const backendFavoriteIds = ref([])
+const backendError = ref('')
+const backendLoading = ref(false)
+
+async function loadFavorites() {
+  if (!backendEnabled.value || !accessToken.value) return
+  backendLoading.value = true
+  backendError.value = ''
+  try {
+    const response = await api.get('/favorites/me', { token: accessToken.value })
+    const rows = Array.isArray(response) ? response : (response?.data || [])
+    backendFavoriteIds.value = rows.map(row => Number(row.property_id)).filter(Number.isFinite)
+  } catch (cause) {
+    backendError.value = cause?.data?.message || cause?.message || 'Unable to load saved properties.'
+  } finally {
+    backendLoading.value = false
+  }
+}
+
+async function toggleFavorite(propertyId) {
+  if (!backendEnabled.value) return toggleDemoFavorite(propertyId)
+  backendError.value = ''
+  const id = Number(propertyId)
+  try {
+    if (backendFavoriteIds.value.includes(id)) {
+      await api.delete('/favorites/' + id, { token: accessToken.value })
+      backendFavoriteIds.value = backendFavoriteIds.value.filter(value => value !== id)
+    } else {
+      await api.post('/favorites', { property_id: id }, { token: accessToken.value })
+      backendFavoriteIds.value = [...backendFavoriteIds.value, id]
+    }
+  } catch (cause) {
+    backendError.value = cause?.data?.message || cause?.message || 'Unable to update saved properties.'
+  }
+}
 
 const favoriteProperties = computed(() => {
+  if (backendEnabled.value) return catalogProperties.value.filter(property => backendFavoriteIds.value.includes(Number(property.id)))
   const savedIds = new Set(account.value.favorites.map(String))
-  const savedStatic = properties.filter(property =>
-    savedIds.has(String(property.id))
-  )
-
-  const savedSellerListings = submissions.value
-    .filter(item =>
-      item.status?.trim() === 'Published' &&
-      savedIds.has(`seller-${item.id}`)
-    )
-    .map(item => ({
-      id: `seller-${item.id}`,
-      title: item.title,
-      type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
-      price: Number(item.price),
-      location: item.address,
-      bedrooms: item.bedrooms,
-      bathrooms: item.bathrooms,
-      area: item.area,
-      images: [properties[0]?.images?.[0]]
-    }))
-
+  const savedStatic = demoProperties.filter(property => savedIds.has(String(property.id)))
+  const savedSellerListings = submissions.value.filter(item =>
+    item.status?.trim() === 'Published' && savedIds.has('seller-' + item.id)
+  ).map(item => ({
+    id: 'seller-' + item.id, title: item.title,
+    type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
+    price: Number(item.price), location: item.address,
+    bedrooms: item.bedrooms, bathrooms: item.bathrooms, area: item.area,
+    images: [demoProperties[0]?.images?.[0]]
+  }))
   return [...savedStatic, ...savedSellerListings]
 })
 
-function formatPrice(price, type) {
-  const formatted = new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    maximumFractionDigits: 0
-  }).format(price)
+if (import.meta.client && backendEnabled.value) onMounted(loadFavorites)
 
-  return type === 'For Rent' ? `${formatted} / month` : formatted
+function formatPrice(price, type) {
+  const formatted = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }).format(price)
+  return type === 'For Rent' ? formatted + ' / month' : formatted
 }
 </script>
 
