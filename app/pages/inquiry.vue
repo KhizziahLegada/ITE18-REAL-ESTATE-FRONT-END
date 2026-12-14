@@ -6,7 +6,7 @@ const route = useRoute()
 const { addInquiry } = useDemoAccount()
 const { user, accessToken, backendEnabled } = useAuth()
 const api = useAtelierApi()
-const { properties: catalogProperties } = usePropertyCatalog()
+const { properties: catalogProperties, loading: catalogLoading, error: catalogError } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
 const fallbackImage = demoProperties[0]?.images?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
 
