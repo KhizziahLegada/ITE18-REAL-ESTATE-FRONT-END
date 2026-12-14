@@ -1,29 +1,31 @@
 /**
- * Atelier Estate REST API client.
+ * Shared Atelier Estate API client.
  *
- * Keep page components independent from the backend transport.
- * Configure the API origin with NUXT_PUBLIC_API_BASE.
+ * Set NUXT_PUBLIC_API_BASE to the backend origin plus /api, for example:
+ * https://your-backend.example.com/api
  *
- * The current NestJS API uses JWT bearer authentication. Callers may pass
- * a short-lived access token as the request option `token`; token storage
- * and session lifecycle remain the responsibility of the auth layer.
+ * Protected requests may pass { token } and receive a JWT Bearer header.
  */
 export function useAtelierApi() {
   const config = useRuntimeConfig()
 
   async function request(path, options = {}) {
     const normalizedPath = path.startsWith('/') ? path : `/${path}`
-    const { headers: requestHeaders, token, ...requestOptions } = options
+    const {
+      headers: requestHeaders = {},
+      token,
+      ...requestOptions
+    } = options
 
     return await $fetch(normalizedPath, {
+      ...requestOptions,
       baseURL: config.public.apiBase,
       credentials: config.public.apiCredentials || 'same-origin',
       headers: {
         Accept: 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...requestHeaders
-      },
-      ...requestOptions
+      }
     })
   }
 
