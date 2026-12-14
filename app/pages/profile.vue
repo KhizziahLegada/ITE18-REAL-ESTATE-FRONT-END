@@ -1,6 +1,6 @@
 <script setup>
 definePageMeta({ middleware: ['auth', 'role'], role: ['Customer', 'Seller', 'Agent', 'Admin'] })
-const { user, updateProfile, homeRoute } = useAuth()
+const { user, updateProfile, homeRoute, backendEnabled } = useAuth()
 
 const extra = {
   Seller: { businessName: 'Business name', businessDescription: 'Business description' },
@@ -39,13 +39,15 @@ async function pickPhoto(event) {
   }
 }
 
-function submit() {
+async function submit() {
   message.value = error.value = ''
   if (!form.firstName.trim()) return (error.value = 'First name is required.')
   if (form.phone && !/^[0-9+\-\s()]{7,20}$/.test(form.phone)) return (error.value = 'Enter a valid phone number.')
   try {
-    updateProfile({ ...form })
-    message.value = 'Profile saved.'
+    await updateProfile({ ...form })
+    message.value = backendEnabled.value
+      ? 'Your name and phone number were saved to your account.'
+      : 'Profile saved.'
   } catch {
     error.value = 'Could not save. Browser storage may be full.'
   }
@@ -82,7 +84,7 @@ function submit() {
         <h2>Personal details</h2>
       </div>
 
-      <label class="photo-field">{{ user?.roleName === 'Seller' ? 'Profile photo or business logo' : 'Profile photo' }}
+      <label v-if="!backendEnabled" class="photo-field">{{ user?.roleName === 'Seller' ? 'Profile photo or business logo' : 'Profile photo' }}
         <input type="file" accept="image/*" @change="pickPhoto">
         <small>Choose an image up to 5 MB. This preview is saved in this browser only.</small>
       </label>
@@ -92,7 +94,7 @@ function submit() {
         <small>Email changes require account verification and are unavailable in this demo.</small>
       </label>
 
-      <label v-for="(label, key) in fields" :key="key">{{ label }}
+      <label v-for="(label, key) in (backendEnabled ? { firstName: fields.firstName, lastName: fields.lastName, phone: fields.phone } : fields)" :key="key">{{ label }}
         <textarea v-if="long.includes(key)" v-model="form[key]" rows="3" />
         <input v-else v-model="form[key]">
       </label>
@@ -107,8 +109,9 @@ function submit() {
     </form>
 
     <aside class="profile-notice">
-      <strong>Demo account notice</strong>
-      <p>Profile edits are stored in this browser for demonstration. Password changes, email verification, secure photo storage, and permanent account updates will be handled by the NestJS backend.</p>
+      <strong>{{ backendEnabled ? 'Connected account' : 'Demo account notice' }}</strong>
+      <p v-if="backendEnabled">Name and phone updates are saved through the account API. Profile photos and additional role-specific fields are not supported by the current backend.</p>
+      <p v-else>Profile edits are stored in this browser for demonstration. Password changes, email verification, secure photo storage, and permanent account updates will be handled by the NestJS backend.</p>
     </aside>
   </section>
 </template>
