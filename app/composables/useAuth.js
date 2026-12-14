@@ -66,6 +66,10 @@ export function useAuth() {
           if (!claims.exp || claims.exp * 1000 > Date.now()) {
             accessToken.value = token
             user.value = normalizeBackendUser(null, claims)
+            // Restore the full backend profile after a browser refresh.
+            loadBackendProfile(token, claims).then(profile => {
+              if (accessToken.value === token) user.value = profile
+            })
           } else {
             sessionStorage.removeItem('atelier-access-token')
           }
