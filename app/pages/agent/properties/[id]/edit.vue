@@ -4,7 +4,7 @@ definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
 const route = useRoute()
 const { user, accessToken, backendEnabled } = useAuth()
 const api = useAtelierApi()
-const { properties, refresh } = usePropertyCatalog()
+const { properties, refresh, error: catalogError } = usePropertyCatalog()
 const propertyTypes = ref([])
 const propertyStatuses = ref([])
 const loading = ref(true)
@@ -24,6 +24,7 @@ async function load() {
   error.value = ''
   try {
     await refresh()
+    if (catalogError.value) throw new Error(catalogError.value)
     const [types, statuses] = await Promise.all([
       api.get('/lookups/property-types'),
       api.get('/lookups/property-statuses')
