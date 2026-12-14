@@ -3,7 +3,7 @@ definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
 
 const { accessToken, backendEnabled } = useAuth()
 const api = useAtelierApi()
-const router = useRouter()
+const { refresh: refreshProperties } = usePropertyCatalog()
 const propertyTypes = ref([])
 const propertyStatuses = ref([])
 const loading = ref(false)
@@ -80,6 +80,7 @@ async function createListing() {
 
     const created = response?.data || response
     success.value = 'Property listing created successfully.'
+    await refreshProperties()
     await navigateTo('/property/' + (created?.id || created?.property_id || ''))
   } catch (cause) {
     error.value = cause?.data?.message || cause?.message || 'Unable to create this property listing.'
