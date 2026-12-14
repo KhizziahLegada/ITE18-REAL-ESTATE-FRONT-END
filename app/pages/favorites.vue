@@ -44,7 +44,7 @@ function formatPrice(price, type) {
       </p>
     </div>
 
-    <div v-if="favoriteProperties.length" class="results-heading">
+    <p v-if="backendError" role="alert" class="favorite-error">{{ backendError }}</p><p v-if="backendLoading" role="status">Loading saved properties...</p><div v-if="favoriteProperties.length" class="results-heading">
       <span>{{ favoriteProperties.length }} Saved Properties</span>
       <span>YOUR SHORTLIST</span>
     </div>
