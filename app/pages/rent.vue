@@ -1,7 +1,7 @@
 
 <script setup>
 const { properties: catalogProperties, loading, error } = usePropertyCatalog()
-const { isFavorite, toggleFavorite } = useDemoAccount()
+const { isFavorite, toggleFavorite } = useFavoriteProperties()
 const { isLoggedIn } = useAuth()
 
 const fallbackImage = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
