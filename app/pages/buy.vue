@@ -1,54 +1,10 @@
 
 <script setup>
-import { properties } from '~/data/properties'
-
+const { properties: catalogProperties, loading, error, isBackendMode } = usePropertyCatalog()
 const { isFavorite, toggleFavorite } = useDemoAccount()
 const { isLoggedIn } = useAuth()
-const { submissions } = usePropertySubmissions()
 
-const publishedProperties = computed(() =>
-  submissions.value
-    .filter(item =>
-      item.status?.trim() === 'Published' &&
-      (!item.listingPurpose || item.listingPurpose === 'Sale')
-    )
-    .map(item => ({
-      id: `seller-${item.id}`,
-      title: item.title,
-      type: 'For Sale',
-      price: Number(item.price),
-      location: item.address,
-      bedrooms: item.bedrooms,
-      bathrooms: item.bathrooms,
-      area: item.area,
-      description: item.description,
-      images: [properties[0]?.images?.[0]],
-      agent: {
-        name: 'Atelier Estate Seller',
-        role: 'Property Owner',
-        email: item.contactEmail,
-        phone: ''
-      }
-    }))
-)
-
-const saleProperties = computed(() => {
-  const staticProperties = properties.filter(
-    property => property.type === 'For Sale'
-  )
-
-  const uniqueSellerProperties = publishedProperties.value.filter(
-    sellerProperty =>
-      !staticProperties.some(staticProperty =>
-        staticProperty.title?.trim().toLowerCase() ===
-          sellerProperty.title?.trim().toLowerCase() &&
-        staticProperty.location?.trim().toLowerCase() ===
-          sellerProperty.location?.trim().toLowerCase()
-      )
-  )
-
-  return [...staticProperties, ...uniqueSellerProperties]
-})
+const saleProperties = computed(() => catalogProperties.value.filter(property => property.type === 'For Sale'))
 
 const formatPrice = price =>
   new Intl.NumberFormat('en-PH', {
@@ -58,10 +14,7 @@ const formatPrice = price =>
   }).format(price)
 
 function handleFavorite(propertyId) {
-  if (!isLoggedIn.value) {
-    return navigateTo('/login?redirect=/buy')
-  }
-
+  if (!isLoggedIn.value) return navigateTo('/login?redirect=/buy')
   toggleFavorite(propertyId)
 }
 </script>
