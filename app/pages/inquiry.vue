@@ -1,125 +1,80 @@
 
 <script setup>
 definePageMeta({ middleware: ['auth'] })
-
-import { properties } from '~/data/properties'
-
+import { properties as demoProperties } from '~/data/properties'
 const route = useRoute()
-
 const { addInquiry } = useDemoAccount()
-const { user } = useAuth()
+const { user, accessToken, backendEnabled } = useAuth()
+const api = useAtelierApi()
+const { properties: catalogProperties } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
+const fallbackImage = demoProperties[0]?.images?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
 
-const fallbackImage =
-  properties[0]?.images?.[0] ||
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900'
-
-const publishedSellerProperties = computed(() =>
-  submissions.value
-    .filter(item => item.status?.trim() === 'Published')
-    .map(item => ({
-      id: `seller-${item.id}`,
-      title: item.title,
-      type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
-      price: Number(item.price),
-      location: item.address,
-      bedrooms: item.bedrooms,
-      bathrooms: item.bathrooms,
-      area: item.area,
-      description: item.description,
-      images: [fallbackImage],
-      agent: {
-        name: 'Atelier Estate Seller',
-        role: 'Property Owner',
-        email: item.contactEmail || '',
-        phone: ''
-      }
-    }))
-)
+const publishedSellerProperties = computed(() => submissions.value.filter(item =>
+  item.status?.trim() === 'Published'
+).map(item => ({
+  id: 'seller-' + item.id, title: item.title,
+  type: item.listingPurpose === 'Rent' ? 'For Rent' : 'For Sale',
+  price: Number(item.price), location: item.address,
+  bedrooms: item.bedrooms, bathrooms: item.bathrooms, area: item.area,
+  description: item.description, images: [fallbackImage],
+  agent: { name: 'Atelier Estate Seller', role: 'Property Owner', email: item.contactEmail || '', phone: '' }
+})))
 
 const property = computed(() => {
-  const propertyId = String(route.query.property || '')
-
-  if (!propertyId) return null
-
-  return (
-    properties.find(item => String(item.id) === propertyId) ||
-    publishedSellerProperties.value.find(
-      item => String(item.id) === propertyId
-    ) ||
-    null
-  )
+  const id = String(route.query.property || '')
+  if (!id) return null
+  if (backendEnabled.value) return catalogProperties.value.find(item => String(item.id) === id) || null
+  return demoProperties.find(item => String(item.id) === id) ||
+    publishedSellerProperties.value.find(item => String(item.id) === id) || null
 })
 
-const fullName = ref(
-  `${user.value?.firstName || ''} ${user.value?.lastName || ''}`.trim()
-)
-
+const fullName = ref((user.value?.firstName || '') + ' ' + (user.value?.lastName || ''))
 const email = ref(user.value?.email || '')
-const phone = ref('')
+const phone = ref(user.value?.phone || '')
 const message = ref('')
-
 const submitted = ref(false)
+const submitting = ref(false)
 const error = ref('')
 
-function submitInquiry() {
+async function submitInquiry() {
   error.value = ''
-
-  if (!user.value) {
-    return navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
-  }
+  if (!user.value) return navigateTo('/login?redirect=' + encodeURIComponent(route.fullPath))
   submitted.value = false
+  if (!property.value) return error.value = 'The selected property could not be found.'
+  if (fullName.value.trim().length < 2) return error.value = 'Please enter your full name.'
+  if (!email.value.trim()) return error.value = 'Please enter your email address.'
+  if (!phone.value.trim()) return error.value = 'Please enter your contact number.'
+  if (message.value.trim().length < 10) return error.value = 'Please provide a message with at least 10 characters.'
 
-  if (!property.value) {
-    error.value = 'The selected property could not be found.'
-    return
+  submitting.value = true
+  try {
+    if (backendEnabled.value) {
+      await api.post('/inquiries', {
+        property_id: Number(property.value.id),
+        message: message.value.trim(),
+        contact_email: email.value.trim()
+      }, { token: accessToken.value })
+    } else {
+      const saved = addInquiry({
+        propertyId: property.value.id, propertyTitle: property.value.title,
+        customerName: fullName.value.trim(), customerEmail: email.value.trim(),
+        customerPhone: phone.value.trim(), message: message.value.trim()
+      })
+      if (!saved) throw new Error('Please sign in before submitting an inquiry.')
+    }
+    submitted.value = true
+    message.value = ''
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to submit your inquiry.'
+  } finally {
+    submitting.value = false
   }
-
-  if (fullName.value.trim().length < 2) {
-    error.value = 'Please enter your full name.'
-    return
-  }
-
-  if (!email.value.trim()) {
-    error.value = 'Please enter your email address.'
-    return
-  }
-
-  if (!phone.value.trim()) {
-    error.value = 'Please enter your contact number.'
-    return
-  }
-
-  if (message.value.trim().length < 10) {
-    error.value = 'Please provide a message with at least 10 characters.'
-    return
-  }
-
-  const savedInquiry = addInquiry({
-    propertyId: property.value.id,
-    propertyTitle: property.value.title,
-    customerName: fullName.value.trim(),
-    customerEmail: email.value.trim(),
-    customerPhone: phone.value.trim(),
-    message: message.value.trim()
-  })
-
-  if (!savedInquiry) {
-    error.value = 'Please sign in before submitting an inquiry.'
-    return
-  }
-
-  submitted.value = true
-
-  message.value = ''
 }
 
-const formatPrice = price =>
-  new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    maximumFractionDigits: 0
-  }).format(Number(price) || 0)
+const formatPrice = price => new Intl.NumberFormat('en-PH', {
+  style: 'currency', currency: 'PHP', maximumFractionDigits: 0
+}).format(Number(price) || 0)
 </script>
 
 <template>
