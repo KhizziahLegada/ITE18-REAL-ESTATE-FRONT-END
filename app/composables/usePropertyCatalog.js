@@ -30,6 +30,7 @@ function mapBackendProperty(item) {
     area: Number(details.floor_area_sqm || details.lot_area_sqm) || 0,
     description: item.description || '',
     images,
+    agentId: Number(item.agent?.user_id ?? item.agent_id) || null,
     agent: item.agent
       ? {
           id: item.agent.user_id,
