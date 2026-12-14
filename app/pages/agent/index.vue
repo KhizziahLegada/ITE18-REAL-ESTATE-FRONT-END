@@ -3,7 +3,7 @@ import { properties as demoProperties } from '~/data/properties'
 definePageMeta({ middleware: ['auth', 'role'], role: 'Agent' })
 const { user, accessToken, backendEnabled } = useAuth()
 const { account } = useDemoAccount()
-const { properties: catalogProperties } = usePropertyCatalog()
+const { properties: catalogProperties, refresh: refreshProperties } = usePropertyCatalog()
 const api = useAtelierApi()
 const backendInquiries = ref([])
 const inquiryStatuses = ref([])
@@ -40,6 +40,17 @@ const inquiries = computed(() => backendEnabled.value
       message: item.message, status: item.status?.status_name || 'Pending'
     }))
   : account.value.inquiries.filter(item => listingIds.value.includes(Number(item.propertyId))))
+async function deleteListing(property) {
+  if (!backendEnabled.value || !accessToken.value) return
+  if (!import.meta.client || !window.confirm('Delete "' + property.title + '"? This cannot be undone.')) return
+  error.value = ''
+  try {
+    await api.delete('/properties/' + property.id, { token: accessToken.value })
+    await refreshProperties()
+  } catch (cause) {
+    error.value = cause?.data?.message || cause?.message || 'Unable to delete this listing.'
+  }
+}
 async function updateInquiryStatus(inquiry, statusId) {
   if (!backendEnabled.value || !statusId) return
   error.value = ''
@@ -84,7 +95,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
       <div class="agent-listings">
         <article v-for="property in listings" :key="property.id" class="agent-listing">
           <img :src="property.images?.[0]" :alt="property.title">
-          <div class="agent-listing-copy"><span>{{ property.type }}</span><h3>{{ property.title }}</h3><p>{{ property.location }}</p><NuxtLink :to="`/property/${property.id}`">Open property <b>↗</b></NuxtLink></div>
+          <div class="agent-listing-copy"><span>{{ property.type }}</span><h3>{{ property.title }}</h3><p>{{ property.location }}</p><NuxtLink :to="`/property/${property.id}`">Open property <b>↗</b></NuxtLink><div v-if="backendEnabled" class="listing-actions"><NuxtLink :to="`/agent/properties/${property.id}/edit`">Edit</NuxtLink><button type="button" @click="deleteListing(property)">Delete</button></div></div>
         </article>
       </div>
     </section>
@@ -137,7 +148,7 @@ if (import.meta.client && backendEnabled.value) onMounted(loadAgentData)
 .agent-listing-copy h3{font:500 17px 'Playfair Display',serif}
 .agent-listing-copy p{font-size:10px;color:#64748B}
 .agent-listing-copy a{font-size:10px;font-weight:800;color:#0F172A;margin-top:5px}
-.agent-listing-copy a b{color:#D97706;margin-left:5px}
+.agent-listing-copy a b{color:#D97706;margin-left:5px}.listing-actions{display:flex;gap:12px;margin-top:7px}.listing-actions a,.listing-actions button{font-size:10px;font-weight:800;color:#92400E;background:none;border:0;padding:0;cursor:pointer}
 .agent-inquiry-list{display:flex;flex-direction:column}
 .agent-inquiry-list article{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #E2E8F0}
 .agent-inquiry-list article>div{display:flex;flex-direction:column;gap:6px}
