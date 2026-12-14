@@ -1,9 +1,9 @@
 
 <script setup>
-import { properties } from '~/data/properties'
+import { properties as demoProperties } from '~/data/properties'
 
 const route = useRoute()
-
+const { properties: catalogProperties, loading: catalogLoading, error: catalogError, isBackendMode } = usePropertyCatalog()
 const { submissions } = usePropertySubmissions()
 const { isFavorite, toggleFavorite } = useDemoAccount()
 const { isLoggedIn, user } = useAuth()
@@ -12,23 +12,15 @@ const ownListing = computed(() => submissions.value.some(item =>
 
 const property = computed(() => {
   const id = String(route.params.id)
+  if (isBackendMode.value) return catalogProperties.value.find(item => String(item.id) === id) || null
 
-  const staticProperty = properties.find(
-    item => String(item.id) === id
-  )
-
+  const staticProperty = demoProperties.find(item => String(item.id) === id)
   if (staticProperty) return staticProperty
-
   if (!id.startsWith('seller-')) return null
 
   const submissionId = Number(id.replace('seller-', ''))
-
-  const submission = submissions.value.find(
-    item =>
-      Number(item.id) === submissionId &&
-      item.status?.trim() === 'Published'
-  )
-
+  const submission = submissions.value.find(item =>
+    Number(item.id) === submissionId && item.status?.trim() === 'Published')
   if (!submission) return null
 
   return {
@@ -41,7 +33,7 @@ const property = computed(() => {
     bathrooms: submission.bathrooms,
     area: submission.area,
     description: submission.description,
-    images: [properties[0]?.images?.[0]],
+    images: [demoProperties[0]?.images?.[0]],
     agent: {
       name: 'Atelier Estate Seller',
       role: 'Property Owner',
@@ -52,57 +44,33 @@ const property = computed(() => {
 })
 
 const selectedImage = ref(0)
-
-const propertyImages = computed(() =>
-  property.value?.images?.length
-    ? property.value.images
-    : []
-)
-
-const formatPrice = (price) =>
-  new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    maximumFractionDigits: 0
-  }).format(price)
-
+const propertyImages = computed(() => property.value?.images || [])
+const formatPrice = price => new Intl.NumberFormat('en-PH', {
+  style: 'currency',
+  currency: 'PHP',
+  maximumFractionDigits: 0
+}).format(price)
 const displayPrice = computed(() => {
   if (!property.value) return ''
-
   const price = formatPrice(property.value.price)
-
-  return property.value.type === 'For Rent'
-    ? `${price} / month`
-    : price
+  return property.value.type === 'For Rent' ? `${price} / month` : price
 })
 
 function handleFavorite() {
   if (!property.value) return
-
-  if (!isLoggedIn.value) {
-    return navigateTo(
-      `/login?redirect=${encodeURIComponent(route.fullPath)}`
-    )
-  }
-
+  if (!isLoggedIn.value) return navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
   toggleFavorite(property.value.id)
 }
 
 function handleInquiry() {
   if (!property.value) return
-
   if (!isLoggedIn.value) {
-    return navigateTo(
-      `/login?redirect=${encodeURIComponent(`/inquiry?property=${property.value.id}`)}`
-    )
+    return navigateTo(`/login?redirect=${encodeURIComponent(`/inquiry?property=${property.value.id}`)}`)
   }
-
   navigateTo(`/inquiry?property=${property.value.id}`)
 }
 
-watch(() => route.params.id, () => {
-  selectedImage.value = 0
-})
+watch(() => route.params.id, () => { selectedImage.value = 0 })
 </script>
 
 <template>
