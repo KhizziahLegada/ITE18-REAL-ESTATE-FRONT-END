@@ -16,6 +16,7 @@ export function useFavoriteProperties() {
     if (!backendEnabled.value || !accessToken.value || !isCustomer.value) return
     const userId = user.value?.id
     if (loading.value || loadedForUser.value === userId) return
+    if (loadedForUser.value !== userId) ids.value = []
     loading.value = true
     error.value = ''
     try {
