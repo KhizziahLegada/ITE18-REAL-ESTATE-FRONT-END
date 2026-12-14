@@ -95,7 +95,7 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
         <p>Send us a message to express your interest.</p>
       </div>
 
-      <div v-if="property" class="inquiry-card">
+      <p v-if="catalogLoading" role="status">Loading property details...</p><p v-else-if="catalogError" class="form-error" role="alert">{{ catalogError }}</p><div v-if="property" class="inquiry-card">
 
         <div class="selected-property">
           <img
@@ -179,21 +179,20 @@ const formatPrice = price => new Intl.NumberFormat('en-PH', {
           >
             <strong>Inquiry submitted successfully!</strong>
             <p>
-              Your inquiry has been saved to your account and is
-              available for review in the Admin inquiry management.
+              Your inquiry has been submitted and is available in your inquiry history.
             </p>
             <NuxtLink to="/inquiries">
               View My Inquiries →
             </NuxtLink>
           </div>
 
-          <button type="submit" class="inquiry-submit">
-            Submit Inquiry
+          <button type="submit" class="inquiry-submit" :disabled="submitting">
+            {{ submitting ? "Submitting..." : "Submit Inquiry" }}
           </button>
         </form>
       </div>
 
-      <div v-else class="missing-property">
+      <div v-else-if="!catalogLoading" class="missing-property">
         <h2>Property Not Found</h2>
 
         <p>
