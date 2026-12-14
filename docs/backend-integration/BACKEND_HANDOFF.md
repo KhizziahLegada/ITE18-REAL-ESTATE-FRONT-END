@@ -12,7 +12,7 @@ This document gives the backend team a practical starting point for connecting t
 - Database: PostgreSQL hosted on Neon
 - Backend deployment: Render
 
-**Important:** The backend is still being developed. The routes and data shapes below are proposals for coordination, not existing or verified endpoints. The frontend currently uses browser-based demo data. No page workflow should be described as connected to the live API yet.
+**Integration update (2026-12-14):** The frontend branch `feat/backend-integration` now contains API wiring for the backend routes confirmed during repository review. This does not establish that the deployed backend is safe, reachable, or end-to-end verified. See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for the exact wired routes, unsupported features, configuration, and release checklist. The route proposals later in this handoff remain proposals unless they are explicitly listed as implemented in that status document.
 
 ## 2. Frontend connection details
 
@@ -48,14 +48,18 @@ The client provides `request`, `get`, `post`, `patch`, `put`, and `delete`. It i
 
 ## 3. What is currently demo-only
 
-| Feature | Current frontend implementation | Production replacement |
+The integration branch wires the supported routes listed in [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md): authentication, supported profile fields, property catalogue/lookups, Agent listing management, Customer favorites/inquiries, and Admin inquiry management. The following features still use demo data or are unavailable in backend mode because the reviewed API does not provide the required endpoints:
+
+| Feature | Current status | Backend work still required |
 |---|---|---|
-| Authentication and roles | `useAuth.js`, LocalStorage demo accounts | NestJS authentication, server-owned roles |
-| Customer profile/actions | `useDemoAccount.js`, browser storage | Authenticated profile, favorite, inquiry, valuation endpoints |
-| Seller submissions | `usePropertySubmissions.js`, browser storage | Seller-owned submission records and Admin review |
-| Property catalogue | `app/data/properties.js` and demo submissions | Public property API and persistent image storage |
-| Reviews | `useReviews.js`, browser storage | Server-side eligibility, moderation, persistence |
-| Agent directory/assignments | Sample records | Server-managed agent profiles and listing assignments |
+| Seller submissions and history | Demo-only / unavailable in backend mode | Seller-owned submission endpoints and status lifecycle |
+| Admin submission review and publishing | Demo-only / unavailable in backend mode | Admin review, feedback, approval, and publication endpoints |
+| Valuations | Demo-only / unavailable in backend mode | Valuation request endpoint and access policy |
+| Reviews and moderation | Demo-only / unavailable in backend mode | Review creation, eligibility, persistence, and moderation endpoints |
+| Agent directory and assignments | Sample records / not API-integrated | Public agent endpoints and server-managed assignments |
+| Persistent image file uploads | URL reference only | Validated upload and object-storage integration |
+
+The app defaults to demo mode. A green frontend build does not prove live API connectivity; the backend must pass its security review and the end-to-end checklist before backend mode is enabled.
 
 Security and data notes:
 - Demo passwords are not verified by an authentication service.
