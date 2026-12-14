@@ -28,7 +28,7 @@ async function loadAgentData() {
   }
 }
 const listings = computed(() => backendEnabled.value
-  ? catalogProperties.value.filter(property => Number(property.agent?.id) === Number(user.value?.id))
+  ? catalogProperties.value.filter(property => Number(property.agent?.id ?? property.agentId) === Number(user.value?.id))
   : demoProperties.filter(property => Number(property.agent?.id) === Number(user.value?.id)))
 const listingIds = computed(() => listings.value.map(property => Number(property.id)))
 const inquiries = computed(() => backendEnabled.value
