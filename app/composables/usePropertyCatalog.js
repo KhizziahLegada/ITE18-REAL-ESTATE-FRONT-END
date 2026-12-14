@@ -1,7 +1,7 @@
 import { properties as demoProperties } from '~/data/properties'
 
-const SALE_STATUSES = new Set(['for sale'])
-const RENT_STATUSES = new Set(['for rent'])
+const SALE_STATUSES = new Set(['for sale', 'sold'])
+const RENT_STATUSES = new Set(['for rent', 'rented'])
 
 function mapBackendProperty(item) {
   const statusName = String(item.status?.name || item.status?.status_name || '').trim()
